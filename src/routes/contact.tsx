@@ -1,14 +1,17 @@
 import { getServicesPageData } from "@/lib/public-data.functions";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
+import { Check, Copy } from "lucide-react";
 import { z } from "zod";
 import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
-import { PageHero } from "@/components/portfolio/PageHero";
+import { FadeUp, normalizePowerBi } from "@/components/portfolio/EditorialMotion";
 import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/seo";
 import { enquirySchema, budgetOptions, type Enquiry } from "@/lib/enquiry";
 import { submitLead } from "@/lib/leads.functions";
+
 export const Route = createFileRoute("/contact")({
   loader: () => getServicesPageData(),
   validateSearch: (search) =>
@@ -21,6 +24,7 @@ export const Route = createFileRoute("/contact")({
     ),
   component: Contact,
 });
+
 const initial: Enquiry = {
   intent: "employment",
   name: "",
@@ -34,6 +38,10 @@ const initial: Enquiry = {
   message: "",
   website: "",
 };
+
+const inputBaseClass =
+  "w-full rounded border border-outline bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 transition-colors duration-200 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+
 function Contact() {
   const profile = useSiteContent();
   const { services } = Route.useLoaderData();
@@ -42,27 +50,48 @@ function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (search.intent) setForm((prev) => ({ ...prev, intent: search.intent! }));
   }, [search.intent]);
+
   const update = (name: keyof Enquiry, value: string) => {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: "" }));
     setStatus(null);
   };
-  const field = (name: keyof Enquiry, label: string, type = "text", required = false) => (
-    <div className="field" key={name}>
-      <label htmlFor={name}>
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
+  const field = (
+    name: keyof Enquiry,
+    label: string,
+    type = "text",
+    required = false,
+    placeholder?: string,
+  ) => (
+    <div className="flex flex-col gap-1.5" key={name}>
+      <label htmlFor={name} className="font-label text-label-md font-medium text-on-surface">
         {label}
-        {!required && <span> (optional)</span>}
+        {!required && <span className="font-body font-normal text-on-surface-variant"> (optional)</span>}
       </label>
       <input
         id={name}
         name={name}
         type={type}
         required={required}
+        placeholder={placeholder}
         value={form[name]}
         onChange={(event) => update(name, event.target.value)}
         maxLength={name === "email" ? 320 : name === "jobUrl" ? 1000 : 200}
@@ -77,14 +106,16 @@ function Contact() {
         }
         aria-invalid={Boolean(errors[name])}
         aria-describedby={errors[name] ? name + "-error" : undefined}
+        className={`${inputBaseClass} ${errors[name] ? "border-error focus:border-error focus:ring-error" : ""}`}
       />
       {errors[name] && (
-        <p className="field-error" id={name + "-error"}>
+        <p className="font-body text-body-sm text-error" id={name + "-error"}>
           {errors[name]}
         </p>
       )}
     </div>
   );
+
   async function send(event: FormEvent) {
     event.preventDefault();
     if (sending) return;
@@ -120,94 +151,159 @@ function Contact() {
       requestAnimationFrame(() => statusRef.current?.focus());
     }
   }
+
   return (
     <>
       <Header />
-      <main className="public-page public-page--contact" id="main-content" tabIndex={-1}>
-        <PageHero
-          eyebrow="Get in touch"
-          title="Let’s talk about what’s next."
-          description="An employment opportunity or a defined data project—tell me what you have in mind."
-        />
-        <section className="section">
-          <div className="container contact-grid">
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        {/* Editorial Page Header */}
+        <section className="mx-auto max-w-[1200px] px-6 pb-10 pt-14 lg:px-8 lg:pt-16">
+          <FadeUp className="flex max-w-2xl flex-col gap-3">
+            <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
+              Get in touch
+            </span>
+            <h1 className="font-display text-display-lg-mobile font-medium text-on-surface text-balance md:text-display-lg">
+              Let’s talk about <em className="italic text-accent">what’s next.</em>
+            </h1>
+            <p className="font-body text-body-lg text-on-surface-variant text-pretty">
+              An employment opportunity or a defined data project—tell me what you have in mind.
+            </p>
+          </FadeUp>
+        </section>
+
+        {/* 7/5 Split Layout */}
+        <section className="mx-auto max-w-[1200px] px-6 pb-16 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+            {/* Left Column: Intent-Split Form Card (7 cols) */}
             <form
-              className="enquiry-form"
+              className="flex flex-col gap-6 rounded-xl border border-outline bg-surface-container-low p-6 md:p-8 lg:col-span-7"
               noValidate
               onSubmit={send}
               ref={formRef}
               aria-busy={sending}
             >
-              <fieldset disabled={sending}>
-                <legend>I’m getting in touch about</legend>
-                <div className="intent-options">
+              <fieldset disabled={sending} className="border-0 p-0">
+                <legend className="mb-2 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
+                  I’m getting in touch about
+                </legend>
+                <div
+                  role="radiogroup"
+                  aria-label="Enquiry type"
+                  className="grid grid-cols-1 gap-1 rounded-lg border border-outline bg-surface-container p-1 sm:grid-cols-2"
+                >
                   {(
                     [
                       ["employment", "Employment opportunity"],
                       ["freelance", "Freelance project"],
                     ] as const
-                  ).map(([value, label]) => (
-                    <label className="intent-option" key={value}>
-                      <input
-                        type="radio"
-                        name="intent"
-                        value={value}
-                        checked={form.intent === value}
-                        onChange={() => update("intent", value)}
-                      />
-                      {label}
-                    </label>
-                  ))}
+                  ).map(([value, label]) => {
+                    const active = form.intent === value;
+                    return (
+                      <label
+                        key={value}
+                        className={`relative flex cursor-pointer items-center justify-center rounded px-4 py-2.5 text-center font-label text-label-md transition-colors duration-200 ${
+                          active
+                            ? "font-semibold text-on-primary"
+                            : "font-medium text-on-surface-variant hover:text-on-surface"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="intent"
+                          value={value}
+                          checked={active}
+                          onChange={() => update("intent", value)}
+                          className="sr-only"
+                        />
+                        {active && (
+                          <motion.span
+                            layoutId="contact-intent-pill"
+                            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                            className="absolute inset-0 rounded bg-primary"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="relative z-10">{label}</span>
+                      </label>
+                    );
+                  })}
                 </div>
               </fieldset>
+
               {status && (
                 <div
                   ref={statusRef}
                   tabIndex={-1}
                   role={status.ok ? "status" : "alert"}
-                  className={"status-box" + (status.ok ? "" : " error")}
+                  className={`rounded-lg border px-4 py-3 font-body text-body-sm ${
+                    status.ok
+                      ? "border-success/30 bg-success/10 text-success"
+                      : "border-error/30 bg-error/10 text-error"
+                  }`}
                 >
                   {status.text}
                 </div>
               )}
-              <fieldset disabled={sending}>
-                <div className="form-grid">
-                  {field("name", "Your name", "text", true)}
-                  {field("email", "Email address", "email", true)}
+
+              <fieldset disabled={sending} className="flex flex-col gap-5 border-0 p-0">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {field("name", "Your name", "text", true, "Elena Weber")}
+                  {field("email", "Email address", "email", true, "elena@company.at")}
                 </div>
-                <div className="form-section">{field("company", "Company or organisation")}</div>
+
+                {field("company", "Company or organisation", "text", false, "Alpen Analytics GmbH")}
+
                 {form.intent === "employment" ? (
-                  <div className="form-grid">
-                    {field("role", "Role title")}
-                    {field("jobUrl", "Job description link", "url")}
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    {field("role", "Role title", "text", false, "Senior BI Analyst")}
+                    {field("jobUrl", "Job description link", "url", false, "https://...")}
                   </div>
                 ) : (
                   <>
-                    <div className="form-grid">
-                      <div className="field">
-                        <label htmlFor="service">
-                          Area of work <span>(optional)</span>
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div className="flex flex-col gap-1.5">
+                        <label
+                          htmlFor="service"
+                          className="font-label text-label-md font-medium text-on-surface"
+                        >
+                          Area of work{" "}
+                          <span className="font-body font-normal text-on-surface-variant">
+                            (optional)
+                          </span>
                         </label>
                         <select
                           id="service"
+                          name="service"
                           value={form.service}
                           onChange={(event) => update("service", event.target.value)}
+                          className={inputBaseClass}
                         >
                           <option value="">Choose an area</option>
                           {services.map((service) => (
-                            <option key={service.id}>{service.title}</option>
+                            <option key={service.id} value={service.title}>
+                              {normalizePowerBi(service.title)}
+                            </option>
                           ))}
-                          <option>Something else</option>
+                          <option value="Something else">Something else</option>
                         </select>
                       </div>
-                      <div className="field">
-                        <label htmlFor="budget">
-                          Budget range <span>(optional)</span>
+
+                      <div className="flex flex-col gap-1.5">
+                        <label
+                          htmlFor="budget"
+                          className="font-label text-label-md font-medium text-on-surface"
+                        >
+                          Budget range{" "}
+                          <span className="font-body font-normal text-on-surface-variant">
+                            (optional)
+                          </span>
                         </label>
                         <select
                           id="budget"
+                          name="budget"
                           value={form.budget}
                           onChange={(event) => update("budget", event.target.value)}
+                          className={inputBaseClass}
                         >
                           <option value="">Prefer to discuss</option>
                           {budgetOptions.map((option) => (
@@ -218,110 +314,200 @@ function Contact() {
                         </select>
                       </div>
                     </div>
-                    <div className="form-section">{field("timeline", "Expected timeline")}</div>
+
+                    {field("timeline", "Expected timeline", "text", false, "e.g. Next 4–6 weeks")}
                   </>
                 )}
-                <div className="field form-section">
-                  <label htmlFor="message">
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="message"
+                    className="font-label text-label-md font-medium text-on-surface"
+                  >
                     {form.intent === "employment"
                       ? "Tell me about the opportunity"
                       : "Tell me about the data problem"}
                   </label>
                   <textarea
                     id="message"
+                    name="message"
+                    rows={4}
                     required
                     minLength={10}
                     maxLength={5000}
+                    placeholder={
+                      form.intent === "employment"
+                        ? "Share team context, location/remote setup, or key responsibilities..."
+                        : "Share your data sources, reporting goals, or current bottlenecks..."
+                    }
                     value={form.message}
                     onChange={(event) => update("message", event.target.value)}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? "message-error" : "message-help"}
+                    className={`${inputBaseClass} ${errors.message ? "border-error focus:border-error focus:ring-error" : ""}`}
                   />
                   {errors.message ? (
-                    <p id="message-error" className="field-error">
+                    <p id="message-error" className="font-body text-body-sm text-error">
                       {errors.message}
                     </p>
                   ) : (
-                    <p id="message-help" className="form-help">
+                    <p id="message-help" className="font-body text-body-sm text-on-surface-variant">
                       A short overview is enough. Please leave confidential datasets out of the
                       enquiry.
                     </p>
                   )}
                 </div>
+
+                {/* Anti-spam honeypot: preserved identically */}
                 <div className="honeypot" aria-hidden="true">
                   <label htmlFor="website">Website</label>
                   <input
                     id="website"
+                    name="website"
                     tabIndex={-1}
                     autoComplete="off"
                     value={form.website}
                     onChange={(event) => update("website", event.target.value)}
                   />
                 </div>
-                <button type="submit" className="button button-primary">
-                  {sending ? "Sending…" : "Send enquiry"}
-                </button>
-                <p className="form-help">
-                  Your details are used to respond to this enquiry.{" "}
-                  <a href="#privacy">How enquiries are handled</a>.
-                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <motion.button
+                    whileTap={{ scale: 0.98 }}
+                    type="submit"
+                    className="inline-flex items-center justify-center rounded bg-primary px-6 py-3 font-label text-label-lg font-semibold text-on-primary transition-colors duration-200 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    {sending ? "Sending…" : "Send enquiry"}
+                  </motion.button>
+                  <a
+                    href="#privacy"
+                    className="font-mono text-mono-sm text-on-surface-variant transition-colors hover:text-accent"
+                  >
+                    How enquiries are handled
+                  </a>
+                </div>
               </fieldset>
             </form>
-            <aside className="contact-aside">
-              <p className="eyebrow">Direct contact</p>
-              <h2>Prefer a conversation?</h2>
-              <p>
-                <a className="text-link" href={"mailto:" + profile.email}>
-                  {profile.email}
-                </a>
-              </p>
-              <p>
-                {profile.location}
-                <br />
-                Central European time
-              </p>
-              <div className="actions">
-                <a
-                  className="button button-outline"
-                  href={profile.calendar}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Choose a time on Calendly ↗
-                </a>
-              </div>
-              <p className="form-help">
-                Available times and call duration are shown on the booking page.
-              </p>
-              <div className="actions">
-                <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn ↗
-                </a>
-                <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">
-                  GitHub ↗
-                </a>
-              </div>
-              <div className="actions">
-                <a className="button button-outline" href={profile.resume} download>
-                  Download resume
-                </a>
+
+            {/* Right Column: Sticky Direct Contact Sidebar (5 cols) */}
+            <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-5">
+              <div className="flex flex-col gap-6 rounded-xl border border-outline bg-surface-container-low p-6 md:p-8">
+                {/* Direct Email with Copy-to-Clipboard */}
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
+                    Direct Email
+                  </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="truncate font-mono text-mono-md text-on-surface transition-colors hover:text-accent"
+                    >
+                      {profile.email}
+                    </a>
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-outline bg-surface text-on-surface transition-colors duration-200 hover:border-accent hover:text-accent"
+                    >
+                      {copiedEmail ? (
+                        <Check size={16} className="text-success" aria-hidden="true" />
+                      ) : (
+                        <Copy size={16} aria-hidden="true" />
+                      )}
+                    </motion.button>
+                  </div>
+                  {copiedEmail && (
+                    <span className="font-mono text-mono-sm text-success" role="status">
+                      Copied to clipboard
+                    </span>
+                  )}
+                </div>
+
+                {/* Timezone */}
+                <div className="flex flex-col gap-1 border-t border-outline pt-5">
+                  <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
+                    Location &amp; Timezone
+                  </span>
+                  <p className="font-body text-body-md text-on-surface">
+                    {profile.location} (Central European Time)
+                  </p>
+                </div>
+
+                {/* Warm-Tinted (#F5F3EE) Calendly Card (keeps Send enquiry as dominant CTA) */}
+                <div className="flex flex-col gap-4 rounded-xl border border-outline bg-surface-container p-6">
+                  <div className="flex flex-col gap-1">
+                    <h2 className="font-headline text-headline-sm font-medium text-on-surface">
+                      Prefer a conversation?
+                    </h2>
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      Book a 20-minute introductory call to discuss a role or reporting scope.
+                    </p>
+                  </div>
+                  <motion.a
+                    whileTap={{ scale: 0.98 }}
+                    href={profile.calendar}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded border border-outline bg-surface-container-low px-4 py-2.5 font-label text-label-md font-semibold text-on-surface transition-colors duration-200 hover:border-accent hover:text-accent"
+                  >
+                    Choose a time on Calendly ↗
+                  </motion.a>
+                </div>
+
+                {/* Quick Links */}
+                <div className="flex flex-wrap items-center gap-5 border-t border-outline pt-5">
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                  >
+                    LinkedIn ↗
+                  </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href={profile.resume}
+                    download
+                    className="font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                  >
+                    Download CV
+                  </a>
+                </div>
               </div>
             </aside>
           </div>
         </section>
-        <section className="section section-tint" id="privacy">
-          <div className="container privacy-note">
-            <h2>How enquiries are handled</h2>
-            <p>
-              The form collects the contact details and message you provide so Zain Haidar can
+
+        {/* Low-Profile #privacy Supabase Disclosure Block */}
+        <section id="privacy" className="mx-auto max-w-[1200px] px-6 pb-20 lg:px-8">
+          <div className="flex flex-col gap-3 rounded-xl border border-outline bg-surface-container p-6 md:p-8">
+            <span className="font-mono text-mono-sm uppercase tracking-wider text-accent">
+              Enquiry privacy
+            </span>
+            <p className="max-w-3xl font-body text-body-sm leading-relaxed text-on-surface-variant">
+              The form collects the contact details and message you provide so {profile.name} can
               respond. Enquiries are stored using Supabase; access to enquiry records is restricted
-              to the website administrator. They are not displayed publicly.
+              to the website administrator and they are never displayed publicly.
             </p>
-            <p>
+            <p className="max-w-3xl font-body text-body-sm leading-relaxed text-on-surface-variant">
               To ask about an enquiry or request its deletion, email{" "}
-              <a href={"mailto:" + profile.email}>{profile.email}</a>. Please do not include
-              passwords, sensitive personal records, or confidential datasets. Calendly and LinkedIn
-              are external services with their own privacy policies.
+              <a
+                href={`mailto:${profile.email}`}
+                className="font-mono text-on-surface underline decoration-outline underline-offset-4 hover:text-accent"
+              >
+                {profile.email}
+              </a>
+              . Please do not include passwords, sensitive personal records, or confidential
+              datasets. Calendly and LinkedIn are external services with their own privacy policies.
             </p>
           </div>
         </section>
