@@ -67,7 +67,7 @@ export function ServiceCards({ services = [] }: { services?: Service[] }) {
             <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
               Typical Deliverables
             </span>
-            <ul className="flex flex-col gap-2.5 font-body text-body-md text-on-surface">
+            <ul className="m-0 flex list-none flex-col gap-2.5 p-0 font-body text-body-md text-on-surface">
               {(featured.deliverables?.length
                 ? featured.deliverables.slice(0, 3)
                 : [
@@ -120,11 +120,11 @@ export function ServiceCards({ services = [] }: { services?: Service[] }) {
                 </p>
 
                 {!!s.deliverables?.length && (
-                  <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
+                  <ul className="m-0 flex list-none flex-col gap-1.5 p-0 font-body text-body-sm text-on-surface-variant">
                     {s.deliverables.slice(0, 3).map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                      <li key={item} className="flex items-start gap-2.5">
                         <span className="font-mono text-accent" aria-hidden="true">
-                          •
+                          —
                         </span>
                         <span>{normalizePowerBi(item)}</span>
                       </li>

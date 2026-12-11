@@ -358,8 +358,8 @@ function Contact() {
                   )}
                 </div>
 
-                {/* Anti-spam honeypot: preserved identically */}
-                <div className="honeypot" aria-hidden="true">
+                {/* Anti-spam honeypot: visually and semantically hidden */}
+                <div className="hidden" aria-hidden="true">
                   <label htmlFor="website">Website</label>
                   <input
                     id="website"

@@ -30,7 +30,7 @@ const steps = [
 
 export function DataWorkflow() {
   return (
-    <ol className="relative flex flex-col gap-5 border-l border-outline pl-6 md:grid md:grid-cols-5 md:gap-5 md:border-l-0 md:pl-0">
+    <ol className="relative m-0 flex list-none flex-col gap-5 border-l border-outline pl-6 md:grid md:grid-cols-5 md:gap-5 md:border-l-0 md:pl-0">
       {steps.map((step, i) => (
         <FadeUp key={step.title} delay={i * 0.06} className="relative list-none">
           <li className="relative flex h-full flex-col gap-2 rounded-xl border border-outline bg-surface-container-low p-5 transition-colors duration-300 ease-out hover:border-accent">

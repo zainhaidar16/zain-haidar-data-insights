@@ -176,7 +176,7 @@ function ServiceDetail() {
                   <h2 className="font-headline text-headline-md font-medium text-on-surface">
                     Common problems <em className="italic">solved</em>
                   </h2>
-                  <ul className="flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0 font-body text-body-md text-on-surface-variant">
                     {s.problems_solved.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span className="font-mono text-accent" aria-hidden="true">

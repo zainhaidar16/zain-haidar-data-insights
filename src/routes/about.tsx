@@ -153,7 +153,7 @@ function About() {
                     </p>
                   )}
                   {!!e.bullet_points?.length && (
-                    <ul className="flex flex-col gap-2 pt-1 font-body text-body-md text-on-surface-variant">
+                    <ul className="m-0 flex list-none flex-col gap-2 p-0 pt-1 font-body text-body-md text-on-surface-variant">
                       {e.bullet_points.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2.5">
                           <span className="font-mono text-accent" aria-hidden="true">

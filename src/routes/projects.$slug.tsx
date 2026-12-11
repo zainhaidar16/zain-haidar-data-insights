@@ -222,7 +222,7 @@ function ProjectDetail() {
                     Modeling, transformation, and analytical workflow
                   </h2>
                   {!!p.approach?.length && (
-                    <ol className="flex max-w-[65ch] flex-col gap-3 pt-1 font-body text-body-md text-on-surface-variant">
+                    <ol className="m-0 flex max-w-[65ch] list-none flex-col gap-3 p-0 pt-1 font-body text-body-md text-on-surface-variant">
                       {p.approach.map((step, i) => (
                         <li key={i} className="flex items-start gap-3">
                           <span className="mt-0.5 font-mono text-mono-sm text-accent tabular-nums">
@@ -238,7 +238,7 @@ function ProjectDetail() {
                       <h3 className="font-title text-title-md font-semibold text-on-surface">
                         Key Challenges Addressed
                       </h3>
-                      <ul className="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                      <ul className="m-0 flex list-none flex-col gap-2 p-0 font-body text-body-md text-on-surface-variant">
                         {p.challenges.map((c, i) => (
                           <li key={i} className="flex items-start gap-2.5">
                             <span className="font-mono text-accent" aria-hidden="true">
@@ -306,7 +306,7 @@ function ProjectDetail() {
                   )}
 
                   {!!p.outcome?.length && (
-                    <ul className="flex max-w-[65ch] flex-col gap-2.5 font-body text-body-md text-on-surface-variant">
+                    <ul className="m-0 flex max-w-[65ch] list-none flex-col gap-2.5 p-0 font-body text-body-md text-on-surface-variant">
                       {p.outcome.map((item, i) => (
                         <li key={i} className="flex items-start gap-2.5">
                           <span className="font-mono text-accent" aria-hidden="true">
@@ -371,7 +371,7 @@ function ProjectDetail() {
                     </p>
                   )}
                   {!!p.limitations?.length && (
-                    <ul className="flex max-w-[65ch] flex-col gap-2.5 font-body text-body-md text-on-surface-variant">
+                    <ul className="m-0 flex max-w-[65ch] list-none flex-col gap-2.5 p-0 font-body text-body-md text-on-surface-variant">
                       {p.limitations.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <span className="font-mono text-accent" aria-hidden="true">

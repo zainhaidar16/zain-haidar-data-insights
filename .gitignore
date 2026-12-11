@@ -34,5 +34,9 @@ dist-ssr
 # Local tool config
 .claude/
 .lovable/
-.env
 
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example
