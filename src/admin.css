@@ -1,32 +1,20 @@
-/* Administration uses the same foundations as the public portfolio. */
+/* Portfolio Studio Admin Design Tokens (Stitch projects/16097480578379502350) */
 :root {
-  --admin-danger: #ffb1a7;
-  --admin-danger-soft: #351b19;
-  --admin-danger-border: #81433a;
-  --admin-success: #a6d2b1;
-  --admin-success-soft: #17291f;
-  --admin-success-border: #3f6c4d;
-  --admin-warning: #e5c88f;
-  --admin-warning-soft: #302818;
-  --admin-warning-border: #79643a;
-}
-:root[data-theme="light"] {
-  --admin-danger: #9d2920;
-  --admin-danger-soft: #fff0ed;
-  --admin-danger-border: #d39a93;
-  --admin-success: #265d36;
-  --admin-success-soft: #edf7ef;
-  --admin-success-border: #91b99b;
-  --admin-warning: #75550b;
-  --admin-warning-soft: #fff8e8;
-  --admin-warning-border: #bdad81;
+  --admin-danger: #cb2323;
+  --admin-danger-soft: #fee2e2;
+  --admin-danger-border: #fca5a5;
+  --admin-success: #15803d;
+  --admin-success-soft: #dcfce7;
+  --admin-success-border: #86efac;
+  --admin-warning: #1d4ed8;
+  --admin-warning-soft: #eff6ff;
+  --admin-warning-border: #bfdbfe;
 }
 .admin-shell,
 .auth-page {
-  background: var(--site-bg);
-  color: var(--text-main);
-  font: 400 var(--type-body)/1.5 var(--font-body);
-  color-scheme: inherit;
+  background: #f4f4f5;
+  color: #09090b;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 .admin-shell *,
 .auth-page * {
@@ -34,11 +22,25 @@
 }
 .admin-shell :is(h1, h2, h3, h4),
 .auth-page :is(h1, h2, h3, h4) {
-  font-family: var(--font-display);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
-  color: var(--text-main);
+  color: #09090b;
   letter-spacing: -0.025em;
-  text-wrap: balance;
+}
+.admin-shell .admin-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+}
+.admin-shell .admin-primary,
+.admin-shell .admin-action-primary {
+  background: #09090b;
+  color: #ffffff;
+  border-radius: 8px;
+}
+.admin-shell .admin-primary:hover,
+.admin-shell .admin-action-primary:hover {
+  opacity: 0.9;
 }
 .admin-shell h1 {
   font-size: var(--type-heading-medium);
@@ -591,3 +593,64 @@
 .auth-page .admin-secondary{width:100%;margin-top:var(--space-24);min-height:48px;border:1px solid var(--control-border);border-radius:var(--radius-control);background:var(--site-bg-soft);color:var(--text-main);}
 .auth-divider{margin:var(--space-24) 0;color:var(--text-muted);font-size:var(--type-caption);text-align:center;}
 .admin-text-button{width:100%;margin-top:var(--space-24);background:transparent;min-height:44px;font-size:var(--type-support);color:var(--text-sub);}
+
+/* Portfolio Studio Unified CRUD Overrides (Projects, Experience, Skills, Certifications, Services, Enquiries) */
+.admin-shell .admin-card,
+.admin-shell [class*="bg-card"] {
+  background-color: #ffffff;
+  border-color: #e4e4e7;
+  border-radius: 12px;
+}
+
+.admin-shell table thead tr {
+  background-color: #f4f4f5;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.admin-shell table th {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #52525b;
+  padding: 0.75rem 1.5rem;
+}
+
+.admin-shell table td {
+  padding: 1rem 1.5rem;
+  border-color: #e4e4e7;
+}
+
+.admin-shell table tbody tr:hover {
+  background-color: rgba(244, 244, 245, 0.55);
+}
+
+.admin-shell :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  color: #09090b;
+}
+
+.admin-shell :is(input, textarea, select):focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.admin-shell .admin-action-primary,
+.admin-shell .admin-primary,
+.admin-shell button[class*="bg-primary"] {
+  background-color: #09090b;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.admin-shell .admin-action-primary:hover,
+.admin-shell .admin-primary:hover,
+.admin-shell button[class*="bg-primary"]:hover {
+  opacity: 0.9;
+}
+

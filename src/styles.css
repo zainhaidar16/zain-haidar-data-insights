@@ -3,90 +3,94 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Warm Swiss Editorial BI Color Tokens */
-  --color-primary: #1a1412;
-  --color-on-primary: #faf9f6;
-  --color-surface: #faf9f6;
-  --color-on-surface: #1a1412;
-  --color-surface-container-low: #ffffff;
-  --color-surface-container: #f5f3ee;
-  --color-on-surface-variant: #57534e;
-  --color-outline: #e7e5e4;
-  --color-accent: #b45309;
+  /* Precision Cobalt & Carbon Studio Color Tokens (Stitch projects/16097480578379502350) */
+  --color-surface: #ffffff;
+  --color-on-surface: #09090b;
+  --color-surface-secondary: #f4f4f5;
+  --color-on-surface-muted: #52525b;
+  --color-surface-dark: #09090b;
+  --color-on-surface-dark: #ffffff;
+  --color-on-surface-dark-muted: #a1a1aa;
+  --color-border-hairline: #e4e4e7;
+  --color-border-dark: #27272a;
+  --color-primary: #09090b;
+  --color-on-primary: #ffffff;
+  --color-accent: #2563eb;
   --color-on-accent: #ffffff;
-  --color-accent-tint: #fef3c7;
-  --color-on-accent-tint: #78350f;
-  --color-obsidian: #1a1412;
-  --color-on-obsidian: #faf9f6;
-  --color-obsidian-muted: #a8a29e;
-  --color-obsidian-border: #2e2623;
-  --color-success: #15803d;
-  --color-on-success: #ffffff;
-  --color-error: #ba1a1a;
+  --color-accent-tint: #eff6ff;
+  --color-on-accent-tint: #1d4ed8;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #15803d;
+  --color-draft-container: #f4f4f5;
+  --color-on-draft-container: #52525b;
+  --color-error: #dc2626;
   --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #cb2323;
 
-  /* Shadcn/UI semantic aliases */
-  --color-background: #faf9f6;
-  --color-foreground: #1a1412;
+  /* Shadcn/UI & compatibility semantic aliases */
+  --color-background: #ffffff;
+  --color-foreground: #09090b;
   --color-card: #ffffff;
-  --color-card-foreground: #1a1412;
+  --color-card-foreground: #09090b;
   --color-popover: #ffffff;
-  --color-popover-foreground: #1a1412;
-  --color-primary-foreground: #faf9f6;
-  --color-secondary: #f5f3ee;
-  --color-secondary-foreground: #1a1412;
-  --color-muted: #f5f3ee;
-  --color-muted-foreground: #57534e;
+  --color-popover-foreground: #09090b;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f4f4f5;
+  --color-secondary-foreground: #09090b;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #52525b;
   --color-accent-foreground: #ffffff;
-  --color-destructive: #ba1a1a;
+  --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
-  --color-border: #e7e5e4;
-  --color-input: #e7e5e4;
-  --color-ring: #b45309;
+  --color-border: #e4e4e7;
+  --color-input: #e4e4e7;
+  --color-ring: #2563eb;
 
-  /* Typography Families (Never fallback Playfair Display to sans-serif) */
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-headline: "Playfair Display", Georgia, serif;
-  --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography Families */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-headline: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Editorial Type Scale */
+  /* Studio Type Scale */
   --text-display-lg: 3.5rem;
   --text-display-lg--line-height: 3.875rem;
-  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--letter-spacing: -0.03em;
 
-  --text-display-lg-mobile: 2.125rem;
-  --text-display-lg-mobile--line-height: 2.5rem;
-  --text-display-lg-mobile--letter-spacing: -0.015em;
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.25rem;
+  --text-display-lg-mobile--letter-spacing: -0.03em;
 
-  --text-headline-lg: 2.5rem;
-  --text-headline-lg--line-height: 2.875rem;
-  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.03em;
 
   --text-headline-lg-mobile: 1.75rem;
   --text-headline-lg-mobile--line-height: 2.125rem;
-  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--letter-spacing: -0.03em;
 
-  --text-headline-md: 1.75rem;
-  --text-headline-md--line-height: 2.125rem;
-  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: -0.03em;
 
-  --text-headline-sm: 1.375rem;
-  --text-headline-sm--line-height: 1.75rem;
-  --text-headline-sm--letter-spacing: -0.005em;
+  --text-headline-sm: 1.125rem;
+  --text-headline-sm--line-height: 1.5rem;
+  --text-headline-sm--letter-spacing: -0.02em;
 
-  --text-title-lg: 1.25rem;
-  --text-title-lg--line-height: 1.75rem;
-  --text-title-lg--letter-spacing: -0.005em;
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.5rem;
+  --text-title-lg--letter-spacing: -0.02em;
 
-  --text-title-md: 1rem;
-  --text-title-md--line-height: 1.5rem;
+  --text-title-md: 0.9375rem;
+  --text-title-md--line-height: 1.375rem;
 
   --text-body-lg: 1.125rem;
   --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--letter-spacing: -0.01em;
 
   --text-body-md: 0.9375rem;
   --text-body-md--line-height: 1.5rem;
@@ -100,42 +104,49 @@
   --text-label-md: 0.8125rem;
   --text-label-md--line-height: 1.125rem;
 
-  --text-mono-md: 0.8125rem;
-  --text-mono-md--line-height: 1.125rem;
-  --text-mono-md--letter-spacing: 0.015em;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
 
-  --text-mono-sm: 0.6875rem;
+  --text-mono-lg: 1.5rem;
+  --text-mono-lg--line-height: 1.875rem;
+  --text-mono-lg--letter-spacing: -0.02em;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+
+  --text-mono-sm: 0.75rem;
   --text-mono-sm--line-height: 1rem;
-  --text-mono-sm--letter-spacing: 0.03em;
+  --text-mono-sm--letter-spacing: 0.04em;
 
   /* Radii */
   --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 }
 
-/* Preserve admin & shadcn CSS variable compatibility */
+/* Admin & shadcn CSS variable tokens */
 :root {
-  --site-bg: #faf9f6;
-  --site-bg-soft: #f5f3ee;
-  --background: #faf9f6;
-  --foreground: #1a1412;
+  --site-bg: #f4f4f5;
+  --site-bg-soft: #f4f4f5;
+  --background: #ffffff;
+  --foreground: #09090b;
   --card: #ffffff;
-  --card-foreground: #1a1412;
+  --card-foreground: #09090b;
   --popover: #ffffff;
-  --popover-foreground: #1a1412;
-  --text-main: #1a1412;
-  --text-soft: #57534e;
-  --text-muted: #57534e;
-  --border: #e7e5e4;
-  --control-border: #d6d3d1;
-  --accent: #b45309;
-  --accent-hover: #92400e;
-  --accent-soft: #fef3c7;
-  --button-text: #faf9f6;
-  --focus: #b45309;
-  --purple: #1a1412;
-  --purple-light: #b45309;
+  --popover-foreground: #09090b;
+  --text-main: #09090b;
+  --text-soft: #52525b;
+  --text-muted: #52525b;
+  --border: #e4e4e7;
+  --control-border: #d4d4d8;
+  --accent: #2563eb;
+  --accent-text: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --button-text: #ffffff;
+  --focus: #2563eb;
+  --purple: #09090b;
+  --purple-light: #2563eb;
   --type-body: 0.9375rem;
   --radius-icon: 6px;
   --radius-control: 8px;
@@ -145,7 +156,7 @@
 @layer base {
   * {
     box-sizing: border-box;
-    border-color: var(--color-outline);
+    border-color: var(--color-border-hairline);
   }
 
   html {
@@ -185,9 +196,9 @@
   }
 }
 
-/* Editorial Ambient Dot Grid */
-.hero-dot-grid {
-  background-image: radial-gradient(rgba(26, 20, 18, 0.13) 1px, transparent 1px);
+/* Subtle architectural dot grid for hero / studio canvas */
+.studio-dot-grid {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -209,7 +220,7 @@
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .editorial-link:hover::after,
@@ -223,23 +234,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-surface);
+  background: var(--color-surface-secondary);
   padding: 1.5rem;
 }
 
 .system-card {
   width: 100%;
   max-width: 440px;
-  background: var(--color-surface-container-low);
-  border: 1px solid var(--color-outline);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
   border-radius: 12px;
   padding: 2.5rem;
   text-align: center;
+  box-shadow: 0 4px 20px -2px rgba(9, 9, 11, 0.06);
 }
 
 .system-code {
   font-family: var(--font-display);
   font-size: 4rem;
+  font-weight: 600;
   line-height: 1;
   color: var(--color-accent);
   margin: 1rem 0 0;

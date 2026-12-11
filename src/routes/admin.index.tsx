@@ -2,21 +2,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { getDashboardStats, getRecentLeads, DashboardStats, Lead } from "@/lib/adminApi";
-import {
-  Briefcase,
-  Settings,
-  Inbox,
-  Database,
-  Award,
-  Clock,
-  Loader2,
-  ArrowUpRight,
-  AlertCircle,
-} from "lucide-react";
+import { AlertCircle } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
-    meta: [{ title: "Dashboard Overview — zainhaidar Admin" }],
+    meta: [{ title: "Dashboard Overview — Zain Haidar Studio" }],
   }),
   component: AdminDashboardIndex,
 });
@@ -34,7 +24,6 @@ function AdminDashboardIndex() {
       setError("");
 
       try {
-        // 1. Verify active Supabase session
         const {
           data: { session },
           error: sessionError,
@@ -42,12 +31,10 @@ function AdminDashboardIndex() {
         if (sessionError) throw sessionError;
 
         if (!session) {
-          console.warn("No authenticated admin session found. Redirecting to login...");
           navigate({ to: "/admin/login" });
           return;
         }
 
-        // 2. Fetch live stats and recent leads in parallel
         const [statsData, leadsData] = await Promise.all([getDashboardStats(), getRecentLeads()]);
 
         setStats(statsData);
@@ -66,240 +53,237 @@ function AdminDashboardIndex() {
 
     loadDashboardData();
   }, [navigate]);
+
   if (loading) {
     return (
-      <div className="space-y-8 animate-fade-in font-sans">
-        {/* Loading skeletons for metric cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+      <div className="flex flex-col gap-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="bg-card border border-border shadow-sm admin-card p-6 flex flex-col justify-between h-32 animate-pulse"
-            >
-              <div className="flex justify-between items-start">
-                <div className="space-y-2.5 flex-1">
-                  <div className="h-2.5 w-20 bg-background rounded" />
-                  <div className="h-6 w-12 bg-background rounded" />
-                </div>
-                <div className="h-10 w-10 bg-background border border-border rounded-[var(--radius-control)]" />
-              </div>
-              <div className="h-2 w-28 bg-background rounded" />
-            </div>
+              className="h-28 animate-pulse rounded-xl border border-border-hairline bg-surface p-6"
+            />
           ))}
         </div>
-
-        {/* Loading skeleton for recent leads */}
-        <div className="bg-card border border-border admin-card p-6 space-y-4 animate-pulse">
-          <div className="h-4 w-32 bg-background rounded" />
-          <div className="h-3 w-48 bg-background rounded" />
-          <div className="space-y-3 pt-4">
-            <div className="h-10 bg-background rounded" />
-            <div className="h-10 bg-background rounded" />
-            <div className="h-10 bg-background rounded" />
-          </div>
-        </div>
+        <div className="h-64 animate-pulse rounded-xl border border-border-hairline bg-surface p-6" />
       </div>
     );
   }
 
-  // Count metrics structure mapped from verified Supabase exact count data
   const metrics = stats
     ? [
         {
           label: "Projects",
           href: "/admin/projects",
           value: stats.totalProjects,
-          icon: Briefcase,
-          color: "text-[var(--accent-text)] bg-muted border-border",
-          details: `${stats.publishedProjects} Published · ${stats.draftProjects} Drafts`,
+          badge: `${stats.publishedProjects} Published`,
+          badgeClass: "bg-success-container text-on-success-container",
+          valueClass: "text-on-surface",
         },
         {
           label: "Services",
           href: "/admin/services",
           value: stats.totalServices,
-          icon: Settings,
-          color:
-            "text-[var(--admin-success)] bg-[var(--admin-success-soft)] border-[var(--admin-success-border)]",
-          details: `${stats.activeServices} Active`,
+          badge: `${stats.activeServices} Active`,
+          badgeClass: "bg-accent-tint text-on-accent-tint",
+          valueClass: "text-on-surface",
         },
         {
           label: "Enquiries",
           href: "/admin/leads",
           value: stats.totalLeads,
-          icon: Inbox,
-          color:
-            "text-[var(--admin-danger)] bg-[var(--admin-danger-soft)] border-[var(--admin-danger-border)]",
-          details: `${stats.newLeads} New`,
+          badge: `${stats.newLeads} New`,
+          badgeClass: "bg-accent-tint text-on-accent-tint",
+          valueClass: stats.newLeads > 0 ? "text-accent" : "text-on-surface",
         },
         {
           label: "Skills",
           href: "/admin/skills",
           value: stats.totalSkills,
-          icon: Database,
-          color: "text-[var(--accent-text)] bg-[var(--accent-soft)] border-border",
+          badge: "Toolkit",
+          badgeClass: "bg-surface-secondary text-on-surface-muted",
+          valueClass: "text-on-surface",
         },
         {
-          label: "Courses & certifications",
+          label: "Courses & Certifications",
           href: "/admin/certifications",
           value: stats.totalCertifications,
-          icon: Award,
-          color:
-            "text-[var(--admin-warning)] bg-[var(--admin-warning-soft)] border-[var(--admin-warning-border)]",
+          badge: "Verified",
+          badgeClass: "bg-surface-secondary text-on-surface-muted",
+          valueClass: "text-on-surface",
         },
         {
           label: "Experience",
           href: "/admin/experience",
           value: stats.totalExperience,
-          icon: Clock,
-          color: "text-[var(--accent-text)] bg-[var(--accent-soft)] border-border",
+          badge: "Roles",
+          badgeClass: "bg-surface-secondary text-on-surface-muted",
+          valueClass: "text-on-surface",
         },
       ]
     : [];
 
   return (
-    <div className="space-y-8 animate-fade-in font-sans">
-      <div className="admin-intro">
+    <div className="flex flex-col gap-8">
+      {/* Action Header */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <span className="admin-eyebrow">YOUR WORKSPACE</span>
-          <h1>Portfolio overview</h1>
-          <p>Review enquiries and keep your published work up to date.</p>
+          <h2 className="font-headline text-headline-sm font-medium text-on-surface">
+            Studio telemetry
+          </h2>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Live content inventory synced to zainhaidar.me
+          </p>
         </div>
-        <div className="admin-quick-links">
-          <Link to="/admin/leads">Open enquiries</Link>
-          <Link to="/admin/projects">Manage projects</Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/admin/leads"
+            className="rounded-lg border border-border-hairline bg-surface px-4 py-2 font-label text-label-md font-medium text-on-surface transition-colors hover:bg-surface-secondary"
+          >
+            Open enquiries
+          </Link>
+          <Link
+            to="/admin/projects"
+            className="rounded-lg bg-primary px-4 py-2 font-label text-label-md font-medium text-on-primary transition-opacity hover:opacity-90"
+          >
+            Manage projects
+          </Link>
         </div>
       </div>
+
       {error && (
         <div
           role="alert"
-          className="admin-card border border-[var(--admin-danger-border)] bg-[var(--admin-danger-soft)] text-[var(--admin-danger)] text-sm px-6 py-4 font-semibold flex items-center gap-3 shadow-xs"
+          className="flex items-center gap-3 rounded-xl border border-on-error-container/30 bg-error-container px-5 py-4 font-body text-body-sm font-medium text-on-error-container"
         >
-          <AlertCircle className="h-5 w-5 shrink-0 text-[var(--admin-danger)]" />
+          <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Grid count cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
-        {metrics.map((m) => {
-          const Icon = m.icon;
-          return (
-            <Link
-              to={m.href}
-              key={m.label}
-              className="admin-metric bg-card border border-border shadow-sm admin-card p-6 hover:border-border hover:shadow-md transition duration-200 flex flex-col justify-between"
-            >
-              <div className="flex justify-between items-start">
-                <div>
-                  <span className="text-sm uppercase font-semibold text-muted-foreground tracking-wider">
-                    {m.label}
-                  </span>
-                  <div className="text-3xl font-semibold text-foreground mt-1">{m.value}</div>
-                </div>
-                <div className="admin-metric-icon p-2.5 rounded-[var(--radius-control)] border">
-                  <Icon className="h-5 w-5 shrink-0" />
-                </div>
-              </div>
-              {m.details && (
-                <div className="text-sm text-muted-foreground font-semibold mt-4 border-t border-border pt-3">
-                  {m.details}
-                </div>
-              )}
-            </Link>
-          );
-        })}
+      {/* Compact 3x2 KPI Grid */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {metrics.map((m) => (
+          <Link
+            key={m.label}
+            to={m.href}
+            className="group flex items-center justify-between rounded-xl border border-border-hairline bg-surface p-6 transition-all duration-150 hover:border-accent"
+          >
+            <div>
+              <span className="block font-label text-label-sm text-on-surface-muted">
+                {m.label}
+              </span>
+              <span
+                className={`mt-1 block font-mono text-mono-lg font-semibold tabular-nums ${m.valueClass}`}
+              >
+                {m.value}
+              </span>
+            </div>
+            <span className={`rounded-full px-2.5 py-1 font-mono text-mono-sm ${m.badgeClass}`}>
+              {m.badge}
+            </span>
+          </Link>
+        ))}
       </div>
 
-      {/* Leads Section */}
-      <div className="bg-card border border-border admin-card shadow-sm overflow-hidden">
-        <div className="px-6 py-6 border-b border-border flex justify-between items-center bg-background">
-          <div>
-            <h3 className="font-semibold text-foreground text-sm tracking-wide">
-              Recent enquiries
-            </h3>
-            <p className="text-sm text-muted-foreground mt-0.5 font-medium">
-              Employment opportunities and freelance project enquiries
-            </p>
-          </div>
-          <Link
-            to="/admin/leads"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-text)] hover:text-[var(--accent-text)] transition"
-          >
-            <span>View all</span>
-            <ArrowUpRight className="h-4 w-4" />
+      {/* Padded Recent Enquiries Table */}
+      <div className="overflow-hidden rounded-xl border border-border-hairline bg-surface">
+        <div className="flex items-center justify-between border-b border-border-hairline px-6 py-4">
+          <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+            Recent Enquiries
+          </h3>
+          <Link to="/admin/leads" className="font-mono text-mono-sm text-accent hover:underline">
+            View all →
           </Link>
         </div>
 
         {error ? (
-          <p className="p-6 text-sm">
+          <p className="p-6 font-body text-body-sm text-on-surface-muted">
             Enquiries could not be loaded. Refresh the page to try again.
           </p>
         ) : recentLeads.length === 0 ? (
-          <div className="p-12 text-center text-muted-foreground text-sm font-semibold">
+          <div className="p-12 text-center font-body text-body-sm text-on-surface-muted">
             No enquiries yet. New messages from your contact form will appear here.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table
-              aria-label="Recent enquiries"
-              className="w-full text-left border-collapse text-sm"
-            >
-              <thead>
-                <tr className="bg-background border-b border-border text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  <th scope="col" className="px-6 py-3.5">
-                    Contact
+            <table aria-label="Recent enquiries" className="w-full border-collapse text-left">
+              <thead className="border-b border-border-hairline bg-surface-secondary">
+                <tr>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 font-label text-label-sm uppercase text-on-surface-muted"
+                  >
+                    Client
                   </th>
-                  <th className="px-6 py-3.5">Project Type / Budget</th>
-                  <th className="px-6 py-3.5">Status</th>
-                  <th className="px-6 py-3.5">Received</th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 font-label text-label-sm uppercase text-on-surface-muted"
+                  >
+                    Intent / Budget
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 font-label text-label-sm uppercase text-on-surface-muted"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-right font-label text-label-sm uppercase text-on-surface-muted"
+                  >
+                    Received
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border font-medium text-muted-foreground">
+              <tbody className="divide-y divide-border-hairline">
                 {recentLeads.map((lead) => {
-                  const statusColors = {
-                    new: "bg-muted text-[var(--accent-text)] border-border",
-                    contacted:
-                      "bg-[var(--admin-warning-soft)] text-[var(--admin-warning)] border-[var(--admin-warning-border)]",
-                    in_progress: "bg-[var(--accent-soft)] text-[var(--accent-text)] border-border",
-                    closed:
-                      "bg-[var(--admin-success-soft)] text-[var(--admin-success)] border-[var(--admin-success-border)]",
-                    rejected:
-                      "bg-[var(--admin-danger-soft)] text-[var(--admin-danger)] border-[var(--admin-danger-border)]",
+                  const statusClass: Record<string, string> = {
+                    new: "bg-accent-tint text-on-accent-tint",
+                    contacted: "bg-accent-tint text-on-accent-tint",
+                    in_progress: "bg-accent-tint text-on-accent-tint",
+                    closed: "bg-success-container text-on-success-container",
+                    rejected: "bg-error-container text-on-error-container",
                   };
 
                   return (
-                    <tr key={lead.id} className="hover:bg-background transition">
+                    <tr key={lead.id} className="transition-colors hover:bg-surface-secondary/50">
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-foreground">{lead.name}</div>
-                        <div className="text-sm text-muted-foreground font-semibold mt-0.5">
+                        <span className="block font-label text-label-md font-medium text-on-surface">
+                          {lead.name}
+                          {lead.company ? ` · ${lead.company}` : ""}
+                        </span>
+                        <span className="font-mono text-mono-sm text-on-surface-muted">
                           {lead.email}
-                        </div>
-                        {lead.company && (
-                          <div className="text-sm text-muted-foreground mt-0.5 italic">
-                            at {lead.company}
-                          </div>
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className="block font-body text-body-sm capitalize text-on-surface">
+                          {lead.project_type?.replace(/_/g, " ") || "General Inquiry"}
+                        </span>
+                        {lead.budget && (
+                          <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                            {lead.budget.replace(/_/g, " ")}
+                          </span>
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-foreground capitalize font-semibold">
-                          {lead.project_type?.replace(/_/g, " ") || "General Inquiry"}
-                        </div>
-                        <div className="text-sm text-muted-foreground font-semibold mt-0.5">
-                          Budget:{" "}
-                          <span className="text-muted-foreground uppercase">
-                            {lead.budget?.replace(/_/g, " ") || "N/A"}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
                         <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-sm font-semibold uppercase tracking-wide select-none ${statusColors[lead.status] || "bg-muted text-muted-foreground border-border"}`}
+                          className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-mono-sm capitalize ${
+                            statusClass[lead.status] || "bg-draft-container text-on-draft-container"
+                          }`}
                         >
                           {lead.status.replace(/_/g, " ")}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-muted-foreground font-mono text-sm">
-                        {lead.created_at ? new Date(lead.created_at).toLocaleString() : "N/A"}
+                      <td className="whitespace-nowrap px-6 py-4 text-right font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                        {lead.created_at
+                          ? new Date(lead.created_at).toLocaleDateString("en-GB", {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            })
+                          : "N/A"}
                       </td>
                     </tr>
                   );

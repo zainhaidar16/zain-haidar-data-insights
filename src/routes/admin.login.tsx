@@ -1,13 +1,14 @@
-import { ThemeToggle } from "@/components/portfolio/ThemeToggle";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
-import { Loader2, Lock } from "lucide-react";
+import { STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
+import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
     meta: [
-      { title: "Sign in — zainhaidar Studio" },
+      { title: "Sign in — Zain Haidar Studio" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -23,7 +24,6 @@ function AdminLoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Check if session is already active
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         navigate({ to: "/admin" });
@@ -44,7 +44,6 @@ function AdminLoginPage() {
 
       if (authError) throw authError;
 
-      // Upon success, redirect to dashboard root
       navigate({ to: "/admin" });
     } catch (err: unknown) {
       setError(
@@ -56,71 +55,118 @@ function AdminLoginPage() {
   }
 
   return (
-    <main className="admin-shell admin-login">
-      <div className="admin-login-wrap">
-        <ThemeToggle />
-        <a href="/" className="admin-login-brand" aria-label="zainhaidar, home">
-          <img src="/brand/signal-mark.svg" width="40" height="40" aria-hidden="true" alt="" />
-          <span>zainhaidar</span>
-        </a>
-        <section className="admin-login-card" aria-labelledby="login-heading">
-          <span className="admin-eyebrow">
-            <Lock size={16} /> Portfolio admin
+    <main className="flex min-h-screen items-center justify-center bg-surface-secondary px-6 py-16">
+      <motion.section
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: STUDIO_EASE }}
+        aria-labelledby="login-heading"
+        className="flex w-full max-w-[420px] flex-col gap-6 rounded-xl border border-zinc-200/90 bg-white/90 p-8 shadow-[0_4px_20px_-2px_rgba(9,9,11,0.06)] backdrop-blur-md"
+      >
+        <div className="flex flex-col items-start gap-2">
+          <Link to="/" aria-label="Zain Haidar, home">
+            <img
+              src="/brand/zain-haidar-logo.svg"
+              alt="Zain HAIDAR"
+              width="124"
+              height="32"
+              className="h-8 w-auto object-contain"
+            />
+          </Link>
+          <span className="pt-1 font-mono text-mono-sm uppercase text-accent">
+            PORTFOLIO STUDIO ACCESS
           </span>
-          <h1 id="login-heading">Welcome back.</h1>
-          <p>Sign in to manage your work and enquiries.</p>
-          <form onSubmit={handleLogin} aria-busy={loading}>
-            <div className="admin-field">
-              <label htmlFor="admin-email">Email address</label>
+          <h1
+            id="login-heading"
+            className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg"
+          >
+            Welcome back
+          </h1>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Sign in to manage your published work and enquiries.
+          </p>
+        </div>
+
+        <form onSubmit={handleLogin} aria-busy={loading} className="flex flex-col gap-4">
+          <label className="flex flex-col gap-1.5">
+            <span className="font-label text-label-md font-medium text-on-surface">
+              Email address
+            </span>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full rounded-lg border border-border-hairline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            />
+          </label>
+
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="admin-password"
+              className="font-label text-label-md font-medium text-on-surface"
+            >
+              Password
+            </label>
+            <div className="relative flex items-center">
               <input
-                id="admin-email"
-                name="email"
-                type="email"
-                autoComplete="username"
+                id="admin-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-lg border border-border-hairline bg-surface py-2.5 pl-3.5 pr-16 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
               />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-2.5 rounded px-2 py-1 font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-on-surface"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
             </div>
-            <div className="admin-field">
-              <label htmlFor="admin-password">Password</label>
-              <div className="admin-password">
-                <input
-                  id="admin-password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  type="button"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  aria-pressed={showPassword}
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
+          </div>
+
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-on-error-container/30 bg-error-container px-3.5 py-2.5 font-body text-body-sm text-on-error-container"
+            >
+              {error}
             </div>
-            {error && (
-              <div className="admin-error" role="alert">
-                {error}
-              </div>
-            )}
-            <button type="submit" disabled={loading} className="admin-primary">
-              {loading && <Loader2 size={18} className="animate-spin" />}
-              {loading ? "Signing in…" : "Sign in"}
-            </button>
-          </form>
-          <p className="admin-login-note">Access is limited to the website administrator.</p>
-        </section>
-        <a className="admin-back" href="/">
-          ← Back to website
-        </a>
-      </div>
+          )}
+
+          <motion.button
+            whileTap={{ scale: 0.99 }}
+            type="submit"
+            disabled={loading}
+            className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90 disabled:opacity-60"
+          >
+            {loading && <Loader2 size={17} className="animate-spin" aria-hidden="true" />}
+            <span>{loading ? "Signing in…" : "Sign in"}</span>
+          </motion.button>
+        </form>
+
+        <div className="flex flex-col items-center gap-2 border-t border-border-hairline pt-4 text-center">
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Access is limited to the website administrator.
+          </p>
+          <Link
+            to="/"
+            className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-on-surface"
+          >
+            ← Back to website
+          </Link>
+        </div>
+      </motion.section>
     </main>
   );
 }

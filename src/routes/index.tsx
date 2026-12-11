@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { ArrowRight, BarChart3 } from "lucide-react";
 import { DataWorkflow } from "@/components/portfolio/DataWorkflow";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
 import { Header } from "@/components/portfolio/Header";
@@ -7,12 +8,13 @@ import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { orderServicesPowerBiFirst } from "@/components/portfolio/ServicesMarketplace";
 import {
-  EDITORIAL_EASE,
   FadeUp,
-  HeroAmbientLayer,
+  HeroShowcaseParallax,
   KpiCounter,
   normalizePowerBi,
+  ScrollProgressBar,
   SectionDivider,
+  STUDIO_EASE,
 } from "@/components/portfolio/EditorialMotion";
 import { getHomePageData } from "@/lib/public-data.functions";
 import { useSiteContent } from "@/lib/site-content";
@@ -63,68 +65,79 @@ function Home() {
   const profile = useSiteContent();
   const selected = selectWork(projects);
   const orderedServices = orderServicesPowerBiFirst(services);
+  const [flagshipService, ...otherServices] = orderedServices;
+  const heroProject = selected.find((p) => p.image_url) || projects.find((p) => p.image_url);
   const projectCount = Math.max(projects.length, 21);
 
-  const coreStackNames = skills.length
-    ? Array.from(new Set(skills.map((s) => normalizePowerBi(s.name)))).slice(0, 7)
-    : ["Power BI", "DAX", "Power Query", "SQL", "Python", "Azure", "Databricks"];
+  const toolkitItems = skills.length
+    ? skills.slice(0, 4).map((s) => ({
+        name: normalizePowerBi(s.name),
+        detail: normalizePowerBi(s.category),
+      }))
+    : [
+        { name: "Power BI & DAX", detail: "Semantic modeling" },
+        { name: "SQL / PostgreSQL", detail: "Query optimization" },
+        { name: "Python / Pandas", detail: "ETL & forecasting" },
+        { name: "Azure & Fabric", detail: "Lakehouse pipelines" },
+      ];
 
   return (
     <>
       <Header />
+      <ScrollProgressBar />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        {/* Hero Section: 2-Column Editorial Split */}
-        <section className="relative overflow-hidden border-b border-outline" aria-labelledby="hero-title">
-          <HeroAmbientLayer />
+        {/* Hero Section */}
+        <section className="relative overflow-hidden border-b border-border-hairline">
+          <div
+            className="studio-dot-grid pointer-events-none absolute inset-0 opacity-60"
+            aria-hidden="true"
+          />
 
-          <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
-            {/* Left Column */}
-            <div className="flex flex-col items-start gap-6 lg:col-span-7">
-              <motion.div
+          <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-16 lg:pb-16 lg:pt-20">
+            <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+              <motion.span
+                role="status"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-outline bg-surface-container-low px-3.5 py-1.5"
+                transition={{ duration: 0.35, ease: STUDIO_EASE }}
+                className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-tint/90 px-4 py-1.5 font-mono text-mono-sm text-on-accent-tint backdrop-blur-sm"
               >
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                 </span>
-                <span className="font-mono text-mono-sm text-on-surface-variant">
-                  {profile.location} • Open to roles &amp; freelance
-                </span>
-              </motion.div>
+                <span>Available for Data Analyst roles &amp; freelance BI · {profile.location}</span>
+              </motion.span>
 
               <motion.h1
-                id="hero-title"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.06, ease: EDITORIAL_EASE }}
-                className="font-display text-display-lg-mobile font-medium text-on-surface text-balance md:text-display-lg"
+                transition={{ duration: 0.45, delay: 0.06, ease: STUDIO_EASE }}
+                className="font-headline text-display-lg-mobile font-semibold text-on-surface text-balance md:text-display-lg"
               >
-                Turning complex data into <em className="italic text-accent">clear decisions.</em>
+                Decision-grade Power BI &amp; analytical engineering.
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.12, ease: EDITORIAL_EASE }}
-                className="max-w-xl font-body text-body-lg text-on-surface-variant text-pretty"
+                transition={{ duration: 0.45, delay: 0.12, ease: STUDIO_EASE }}
+                className="max-w-2xl font-body text-body-lg text-on-surface-muted text-pretty"
               >
                 {normalizePowerBi(profile.intro) ||
-                  "Data analysis, business intelligence, and reporting systems built for clarity."}
+                  "I architect semantic data models, automated SQL pipelines, and executive Power BI systems that turn fragmented enterprise telemetry into measurable operational clarity."}
               </motion.p>
 
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.18, ease: EDITORIAL_EASE }}
-                className="flex flex-wrap items-center gap-4 pt-2"
+                transition={{ duration: 0.45, delay: 0.18, ease: STUDIO_EASE }}
+                className="flex flex-wrap items-center justify-center gap-4 pt-1"
               >
                 <motion.div whileTap={{ scale: 0.98 }}>
                   <Link
                     to="/projects"
-                    className="inline-flex items-center justify-center gap-2 rounded bg-primary px-5 py-3 font-label text-label-lg font-semibold text-on-primary transition-colors duration-200 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
                   >
                     Explore My Work
                   </Link>
@@ -133,7 +146,7 @@ function Home() {
                   <Link
                     to="/contact"
                     search={{ intent: "freelance" }}
-                    className="inline-flex items-center justify-center gap-2 rounded border border-outline bg-surface-container-low px-5 py-3 font-label text-label-lg font-semibold text-on-surface transition-colors duration-200 ease-out hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-hairline bg-white/80 px-6 py-3 font-label text-label-lg font-medium text-on-surface backdrop-blur-sm transition-colors duration-150 hover:bg-surface-secondary"
                   >
                     Start a project
                   </Link>
@@ -141,107 +154,95 @@ function Home() {
               </motion.div>
             </div>
 
-            {/* Right Column: Light-Toned Editorial Bento Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.15, ease: EDITORIAL_EASE }}
-              className="lg:col-span-5"
+            {/* 4-Column Monospace Metric Strip */}
+            <FadeUp
+              delay={0.12}
+              className="mt-12 grid grid-cols-2 divide-y divide-border-hairline rounded-xl border border-border-hairline bg-white/85 shadow-[0_4px_20px_-4px_rgba(9,9,11,0.05)] backdrop-blur-md lg:grid-cols-4 lg:divide-x lg:divide-y-0"
             >
-              <div className="flex flex-col gap-5 rounded-xl border border-outline bg-surface-container-low p-5">
-                <div className="grid grid-cols-12 items-stretch gap-4">
-                  <div className="col-span-6 aspect-[3/4] overflow-hidden rounded-lg border border-outline bg-surface-container">
-                    <img
-                      src={profile.portrait}
-                      alt={`${profile.name}, Data Analyst & Power BI Specialist`}
-                      width="480"
-                      height="640"
-                      loading="eager"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="col-span-6 flex flex-col justify-between gap-3">
-                    <div className="flex flex-col gap-1 rounded-lg border border-outline bg-surface p-3.5">
-                      <span className="font-mono text-mono-sm text-on-surface-variant">
-                        DELIVERED
-                      </span>
-                      <KpiCounter
-                        target={projectCount}
-                        suffix="+"
-                        className="font-mono text-headline-md font-medium text-on-surface"
-                      />
-                      <span className="font-body text-body-sm text-on-surface-variant">
-                        BI &amp; Analytics Projects
-                      </span>
-                    </div>
-                    <div className="flex flex-col gap-1 rounded-lg border border-outline bg-surface p-3.5">
-                      <span className="font-mono text-mono-sm text-on-surface-variant">
-                        EXPERIENCE
-                      </span>
-                      <KpiCounter
-                        target={7}
-                        suffix="+"
-                        className="font-mono text-headline-md font-medium text-on-surface"
-                      />
-                      <span className="font-body text-body-sm text-on-surface-variant">
-                        Years in Data &amp; Eng
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Minimalist KPI Trendline Widget */}
-                <div className="flex flex-col gap-3 rounded-lg border border-outline bg-surface p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
-                      Decision Clarity Index
-                    </span>
-                    <span className="rounded-full bg-accent-tint px-2 py-0.5 font-mono text-mono-sm text-on-accent-tint tabular-nums">
-                      +18.4% YoY
-                    </span>
-                  </div>
-                  <svg
-                    className="h-14 w-full"
-                    viewBox="0 0 320 56"
-                    fill="none"
-                    aria-label="KPI trendline chart"
-                  >
-                    <path
-                      d="M4 46 L52 40 L98 42 L145 28 L192 31 L240 16 L286 14 L316 6 L316 54 L4 54 Z"
-                      fill="#FEF3C7"
-                      fillOpacity="0.55"
-                    />
-                    <motion.path
-                      d="M4 46 L52 40 L98 42 L145 28 L192 31 L240 16 L286 14 L316 6"
-                      stroke="#B45309"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.0, delay: 0.35, ease: EDITORIAL_EASE }}
-                    />
-                  </svg>
-                  <div className="flex flex-wrap items-center gap-2 border-t border-outline pt-2.5">
-                    {["Power BI", "SQL", "Python"].map((pill) => (
-                      <span
-                        key={pill}
-                        className="rounded-full border border-outline bg-surface-container-low px-2.5 py-1 font-mono text-mono-sm text-on-surface"
-                      >
-                        {pill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              <div className="flex flex-col gap-1 p-6">
+                <span className="font-mono text-mono-lg font-semibold text-on-surface tabular-nums">
+                  <KpiCounter target={7} suffix="+ Years" />
+                </span>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  BI &amp; Financial Analytics
+                </span>
               </div>
-            </motion.div>
+              <div className="flex flex-col gap-1 p-6">
+                <span className="font-mono text-mono-lg font-semibold text-on-surface tabular-nums">
+                  <KpiCounter target={projectCount} suffix="+ Projects" />
+                </span>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Production Dashboards Shipped
+                </span>
+              </div>
+              <div className="flex flex-col gap-1 p-6">
+                <span className="font-mono text-mono-md font-semibold text-on-surface sm:text-mono-lg">
+                  Power BI · SQL · Python
+                </span>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  Core Engineering Stack
+                </span>
+              </div>
+              <div className="flex flex-col gap-1 p-6">
+                <span className="font-mono text-mono-lg font-semibold text-accent tabular-nums">
+                  Vienna CET
+                </span>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  On-site DACH &amp; Remote EU
+                </span>
+              </div>
+            </FadeUp>
+
+            {/* Framed Power BI Dashboard Showcase with Scroll Parallax */}
+            {heroProject && (
+              <HeroShowcaseParallax className="mt-8">
+                <Link
+                  to="/projects/$slug"
+                  params={{ slug: heroProject.slug }}
+                  className="group block rounded-xl border border-border-hairline bg-surface-secondary p-2 shadow-[0_12px_36px_-12px_rgba(9,9,11,0.1)] transition-colors duration-200 hover:border-accent"
+                >
+                  <div className="flex items-center justify-between gap-4 rounded-t-lg border-b border-border-hairline bg-surface px-4 py-2.5">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full bg-border-hairline"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full bg-border-hairline"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full bg-border-hairline"
+                        aria-hidden="true"
+                      />
+                      <span className="ml-2 truncate font-mono text-mono-sm text-on-surface-muted">
+                        powerbi.zainhaidar.me / {heroProject.slug}
+                      </span>
+                    </div>
+                    <span className="shrink-0 rounded bg-accent-tint px-2 py-0.5 font-mono text-mono-sm text-on-accent-tint">
+                      LIVE TELEMETRY
+                    </span>
+                  </div>
+                  <div className="aspect-[16/9] overflow-hidden rounded-b-lg bg-surface">
+                    <img
+                      src={heroProject.image_url!}
+                      alt={normalizePowerBi(heroProject.title)}
+                      width="1200"
+                      height="675"
+                      loading="eager"
+                      className="h-full w-full object-contain bg-surface transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+                    />
+                  </div>
+                </Link>
+              </HeroShowcaseParallax>
+            )}
           </div>
         </section>
 
         {contentUnavailable && (
-          <div className="mx-auto max-w-[1200px] px-6 pt-8 lg:px-8">
+          <div className="mx-auto max-w-7xl px-6 pt-8">
             <p
-              className="rounded-lg border border-outline bg-surface-container px-4 py-3 font-body text-body-sm text-on-surface-variant"
+              className="rounded-lg border border-border-hairline bg-surface-secondary px-4 py-3 font-body text-body-sm text-on-surface-muted"
               role="status"
             >
               Some portfolio content is temporarily unavailable. Please refresh to try again.
@@ -249,198 +250,233 @@ function Home() {
           </div>
         )}
 
-        {/* Section 01 / Selected Work */}
-        <section id="selected-work" className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8 lg:py-20">
-          <SectionDivider />
-          <FadeUp className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="flex flex-col gap-2">
-              <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-                01 / Selected work
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface text-balance md:text-headline-lg">
-                From raw data to <em className="italic">something useful.</em>
-              </h2>
-            </div>
-            <Link
-              to="/projects"
-              className="editorial-link shrink-0 font-label text-label-lg font-semibold text-on-surface transition-colors duration-200 hover:text-accent"
-            >
-              <span>View all {projects.length} projects</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </FadeUp>
-
-          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-            {selected.map((p, idx) => (
-              <FadeUp key={p.id} delay={idx * 0.06} className="h-full">
-                <ProjectCard project={p} />
-              </FadeUp>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 02 / Capabilities */}
-        <section id="capabilities" className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8 lg:py-20">
-          <SectionDivider />
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <FadeUp className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-span-5">
-              <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-                02 / Capabilities
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface text-balance md:text-headline-lg">
-                A question. <em className="italic">A way forward.</em>
-              </h2>
-              <p className="max-w-md font-body text-body-md text-on-surface-variant text-pretty">
-                Structured reporting and clean data foundations tailored for teams that need
-                reliable answers without manual spreadsheet gymnastics.
-              </p>
+        {/* Selected Work (3-Column 16:10 Case Study Grid) */}
+        <section id="selected-work" className="border-b border-border-hairline py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionDivider />
+            <FadeUp className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div className="flex flex-col gap-1">
+                <span className="font-mono text-mono-sm uppercase text-accent">SELECTED WORK</span>
+                <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                  Production case studies
+                </h2>
+              </div>
               <Link
-                to="/services"
-                className="editorial-link mt-1 w-fit font-label text-label-lg font-semibold text-on-surface transition-colors duration-200 hover:text-accent"
+                to="/projects"
+                className="editorial-link inline-flex items-center gap-1.5 font-label text-label-lg font-medium text-on-surface transition-colors hover:text-accent"
               >
-                <span>All services</span>
-                <span aria-hidden="true">→</span>
+                <span>View all {projects.length} projects</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </FadeUp>
 
-            <div className="flex flex-col gap-4 lg:col-span-7">
-              {orderedServices.slice(0, 5).map((s, idx) => (
-                <FadeUp key={s.id} delay={idx * 0.05}>
-                  <Link
-                    to="/services/$slug"
-                    params={{ slug: s.slug }}
-                    className="group flex items-start justify-between gap-4 rounded-xl border border-outline bg-surface-container-low p-6 transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-baseline gap-3">
-                        <span className="font-mono text-mono-md text-accent tabular-nums">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                          {normalizePowerBi(s.title)}
-                        </h3>
-                      </div>
-                      <p className="pl-8 font-body text-body-md text-on-surface-variant">
-                        {normalizePowerBi(s.short_description)}
-                      </p>
-                    </div>
-                    <span
-                      className="shrink-0 font-mono text-mono-md text-on-surface-variant transition-all duration-300 ease-out group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:text-accent"
-                      aria-hidden="true"
-                    >
-                      ↗
-                    </span>
-                  </Link>
+            <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+              {selected.map((p, idx) => (
+                <FadeUp key={p.id} delay={idx * 0.06} className="h-full">
+                  <ProjectCard project={p} />
                 </FadeUp>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Section 03 / Working Approach */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8 lg:py-20">
-          <SectionDivider />
-          <FadeUp className="mb-12 flex flex-col gap-2">
-            <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-              03 / Working approach
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
-              Five steps from question to <em className="italic">steady cadence.</em>
-            </h2>
-          </FadeUp>
-          <DataWorkflow />
-        </section>
-
-        {/* Section 04 / Experience & Expertise */}
-        <section id="experience" className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8 lg:py-20">
-          <SectionDivider />
-          <FadeUp className="mb-10 flex flex-col gap-2">
-            <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-              04 / Experience &amp; expertise
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
-              Grounded in <em className="italic">production systems.</em>
-            </h2>
-          </FadeUp>
-
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <FadeUp className="divide-y divide-outline rounded-xl border border-outline bg-surface-container-low lg:col-span-7">
-              {experiences.map((e, idx) => (
-                <div
-                  key={e.id}
-                  className="flex flex-col justify-between gap-2 p-6 sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <h3 className="font-title text-title-md font-semibold text-on-surface">
-                      {normalizePowerBi(e.title)}
-                    </h3>
-                    <p className="font-body text-body-sm text-on-surface-variant">
-                      {e.company}
-                      {e.location ? ` · ${e.location}` : ""}
-                    </p>
-                  </div>
-                  <span
-                    className={`font-mono text-mono-md tabular-nums ${
-                      idx === 0 || e.is_current ? "text-accent" : "text-on-surface-variant"
-                    }`}
-                  >
-                    {e.start_year}–{e.is_current ? "Present" : e.end_year}
-                  </span>
-                </div>
-              ))}
-            </FadeUp>
-
-            <FadeUp
-              delay={0.08}
-              className="flex flex-col gap-5 rounded-xl border border-outline bg-surface-container-low p-6 lg:col-span-5"
-            >
+        {/* Capabilities (Led by Power BI Dashboards) */}
+        <section
+          id="capabilities"
+          className="border-b border-border-hairline bg-surface-secondary py-16 lg:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionDivider />
+            <FadeUp className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="flex flex-col gap-1">
-                <span className="font-mono text-mono-sm uppercase tracking-wider text-accent">
-                  Core Toolkit
-                </span>
-                <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                  Daily Analytical Stack
-                </h3>
+                <span className="font-mono text-mono-sm uppercase text-accent">CAPABILITIES</span>
+                <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                  Analytical systems built for scale
+                </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {coreStackNames.map((name) => {
-                  const isPowerBi = /power\s*bi/i.test(name);
-                  return (
-                    <span
-                      key={name}
-                      className={
-                        isPowerBi
-                          ? "rounded-full bg-accent-tint px-3 py-1.5 font-mono text-mono-sm text-on-accent-tint"
-                          : "rounded-full border border-outline bg-surface-container px-3 py-1.5 font-mono text-mono-sm text-on-surface"
-                      }
-                    >
-                      {name}
-                    </span>
-                  );
-                })}
-              </div>
-              <div className="flex flex-wrap items-center gap-5 pt-2">
-                <Link
-                  to="/about"
-                  className="editorial-link font-label text-label-lg font-semibold text-on-surface transition-colors duration-200 hover:text-accent"
-                >
-                  <span>About &amp; experience</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <a
-                  href={profile.resume}
-                  download
-                  className="editorial-link font-mono text-mono-md text-on-surface-variant transition-colors duration-200 hover:text-accent"
-                >
-                  Download CV
-                </a>
-              </div>
+              <Link
+                to="/services"
+                className="editorial-link inline-flex items-center gap-1.5 font-label text-label-lg font-medium text-on-surface transition-colors hover:text-accent"
+              >
+                <span>Explore all {services.length} services</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </FadeUp>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              {/* Flagship Power BI Card */}
+              {flagshipService && (
+                <FadeUp className="lg:col-span-6">
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: flagshipService.slug }}
+                    className="group flex h-full flex-col justify-between gap-6 rounded-xl border-2 border-accent bg-surface p-8 transition-all duration-200 hover:-translate-y-[2px] hover:bg-accent-tint/15"
+                  >
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-center justify-between">
+                        <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm text-on-accent-tint">
+                          FLAGSHIP · 01
+                        </span>
+                        <BarChart3 size={22} className="text-accent" aria-hidden="true" />
+                      </div>
+                      <h3 className="font-headline text-headline-md font-semibold text-on-surface">
+                        {normalizePowerBi(flagshipService.title)}
+                      </h3>
+                      <p className="font-body text-body-md text-on-surface-muted">
+                        {normalizePowerBi(flagshipService.short_description)}
+                      </p>
+                    </div>
+                    {!!flagshipService.technologies?.length && (
+                      <div className="flex flex-wrap gap-2 border-t border-border-hairline pt-4">
+                        {flagshipService.technologies.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm text-on-surface"
+                          >
+                            {normalizePowerBi(tech)}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </Link>
+                </FadeUp>
+              )}
+
+              {/* 4 Supporting Capabilities */}
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-6">
+                {otherServices.slice(0, 4).map((s, idx) => (
+                  <FadeUp key={s.id} delay={idx * 0.05} className="h-full">
+                    <Link
+                      to="/services/$slug"
+                      params={{ slug: s.slug }}
+                      className="group flex h-full flex-col gap-2 rounded-xl border border-border-hairline bg-surface p-6 transition-all duration-200 hover:-translate-y-[2px] hover:border-accent"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                          {String(idx + 2).padStart(2, "0")}
+                        </span>
+                        <span
+                          className="font-mono text-mono-sm text-on-surface-muted transition-transform duration-200 group-hover:translate-x-[3px] group-hover:text-accent"
+                          aria-hidden="true"
+                        >
+                          →
+                        </span>
+                      </div>
+                      <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+                        {normalizePowerBi(s.title)}
+                      </h3>
+                      <p className="line-clamp-3 font-body text-body-sm text-on-surface-muted">
+                        {normalizePowerBi(s.short_description)}
+                      </p>
+                    </Link>
+                  </FadeUp>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Section 05 / Contact Banner */}
-        <FinalCTA eyebrow="05 / NEXT STEP" showDivider />
+        {/* 5-Step Process */}
+        <section className="border-b border-border-hairline py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionDivider />
+            <FadeUp className="mb-10 flex flex-col gap-1">
+              <span className="font-mono text-mono-sm uppercase text-accent">METHODOLOGY</span>
+              <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                Five-step delivery architecture
+              </h2>
+            </FadeUp>
+            <DataWorkflow />
+          </div>
+        </section>
+
+        {/* Experience & Core Stack */}
+        <section id="experience" className="py-16 lg:py-20">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <FadeUp className="flex flex-col gap-1">
+                <span className="font-mono text-mono-sm uppercase text-accent">EXPERIENCE</span>
+                <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                  Track record across production systems
+                </h2>
+              </FadeUp>
+              <FadeUp className="divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface">
+                {experiences.map((e, idx) => (
+                  <div
+                    key={e.id}
+                    className="flex flex-col justify-between gap-2 p-6 sm:flex-row sm:items-center"
+                  >
+                    <div>
+                      <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+                        {normalizePowerBi(e.title)}
+                      </h3>
+                      <p className="font-body text-body-sm text-on-surface-muted">
+                        {e.company}
+                        {e.location ? ` · ${e.location}` : ""}
+                      </p>
+                    </div>
+                    <span
+                      className={`self-start rounded px-2.5 py-1 font-mono text-mono-sm tabular-nums sm:self-auto ${
+                        idx === 0 || e.is_current
+                          ? "bg-accent-tint text-on-accent-tint"
+                          : "bg-surface-secondary text-on-surface"
+                      }`}
+                    >
+                      {e.start_year} — {e.is_current ? "PRESENT" : e.end_year}
+                    </span>
+                  </div>
+                ))}
+              </FadeUp>
+            </div>
+
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <FadeUp className="flex flex-col gap-1">
+                <span className="font-mono text-mono-sm uppercase text-accent">CORE STACK</span>
+                <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                  Daily toolkit
+                </h2>
+              </FadeUp>
+              <FadeUp
+                delay={0.08}
+                className="flex flex-col gap-5 rounded-xl border border-border-hairline bg-surface-secondary p-6"
+              >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {toolkitItems.map((item) => (
+                    <div
+                      key={item.name}
+                      className="rounded-lg border border-border-hairline bg-surface p-4"
+                    >
+                      <span className="block font-mono text-mono-md font-medium text-on-surface">
+                        {item.name}
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface-muted">
+                        {item.detail}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-hairline pt-4">
+                  <Link
+                    to="/about"
+                    className="editorial-link font-label text-label-md font-medium text-on-surface hover:text-accent"
+                  >
+                    <span>Full experience &amp; stack</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                  <a
+                    href={profile.resume}
+                    download
+                    className="font-mono text-mono-sm text-accent hover:underline"
+                  >
+                    Download CV
+                  </a>
+                </div>
+              </FadeUp>
+            </div>
+          </div>
+        </section>
+
+        <FinalCTA eyebrow="NEXT STEP" />
       </main>
       <Footer />
     </>

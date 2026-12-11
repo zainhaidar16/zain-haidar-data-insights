@@ -2,17 +2,19 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useInView,
-  useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
+  useTransform,
   type HTMLMotionProps,
 } from "framer-motion";
 
-export const EDITORIAL_EASE = [0.2, 0, 0, 1] as const;
+export const STUDIO_EASE = [0.2, 0, 0, 1] as const;
+export const EDITORIAL_EASE = STUDIO_EASE;
 
-export const EDITORIAL_VIEWPORT = {
+export const STUDIO_VIEWPORT = {
   once: true,
-  margin: "-80px",
+  amount: 0.15,
 } as const;
 
 /** Presentation-layer normalizer for Power BI terminology (never mutates backend data). */
@@ -21,16 +23,38 @@ export function normalizePowerBi(value?: string | null): string {
   return value.replace(/\bMicrosoft\s+Power\s+BI\b/gi, "Power BI");
 }
 
+/** 2px Precision Cobalt (#2563EB) reading/scroll progress hairline pinned below sticky header. */
+export function ScrollProgressBar() {
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  if (prefersReducedMotion) return null;
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX, transformOrigin: "0% 50%" }}
+      className="pointer-events-none fixed left-0 right-0 top-16 z-50 h-[2px] bg-accent"
+    />
+  );
+}
+
+/** Architectural 1px divider that draws left-to-right on scroll into view. */
 export function SectionDivider({ className = "mb-8" }: { className?: string }) {
   return (
     <motion.div
       aria-hidden="true"
       initial={{ scaleX: 0, opacity: 0.4 }}
       whileInView={{ scaleX: 1, opacity: 1 }}
-      viewport={EDITORIAL_VIEWPORT}
-      transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+      viewport={STUDIO_VIEWPORT}
+      transition={{ duration: 0.45, ease: STUDIO_EASE }}
       style={{ transformOrigin: "left center" }}
-      className={`h-px w-full bg-outline ${className}`}
+      className={`h-px w-full bg-border-hairline ${className}`}
     />
   );
 }
@@ -52,13 +76,40 @@ export function FadeUp({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={EDITORIAL_VIEWPORT}
-      transition={{ duration: 0.4, delay, ease: EDITORIAL_EASE }}
+      viewport={STUDIO_VIEWPORT}
+      transition={{ duration: 0.45, delay, ease: STUDIO_EASE }}
       className={className}
       {...rest}
     >
       {children}
     </motion.div>
+  );
+}
+
+/** Subtle scroll-linked parallax + gentle scale for the Home hero dashboard frame. */
+export function HeroShowcaseParallax({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [14, -14]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.985, 1, 0.99]);
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={prefersReducedMotion ? undefined : { y, scale }}>
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
@@ -84,12 +135,11 @@ export function KpiCounter({
     }
 
     let rafId = 0;
-    const duration = 650;
+    const duration = 600;
     const start = performance.now();
 
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(Math.round(eased * target));
       if (progress < 1) {
@@ -108,83 +158,5 @@ export function KpiCounter({
       {value}
       {suffix}
     </span>
-  );
-}
-
-export function HeroAmbientLayer() {
-  const prefersReducedMotion = useReducedMotion();
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 70, damping: 24, mass: 0.6 });
-  const smoothY = useSpring(mouseY, { stiffness: 70, damping: 24, mass: 0.6 });
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
-    if (!mq.matches) return;
-
-    const handleMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 24;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 16;
-      mouseX.set(-nx);
-      mouseY.set(-ny);
-    };
-
-    window.addEventListener("mousemove", handleMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, [mouseX, mouseY, prefersReducedMotion]);
-
-  return (
-    <>
-      <div
-        className="hero-dot-grid pointer-events-none absolute inset-0 opacity-60"
-        aria-hidden="true"
-      />
-      <motion.svg
-        style={prefersReducedMotion ? undefined : { x: smoothX, y: smoothY }}
-        className="pointer-events-none absolute right-0 top-10 h-[340px] w-[680px] max-w-full opacity-25"
-        viewBox="0 0 680 340"
-        fill="none"
-        aria-hidden="true"
-      >
-        <motion.path
-          d="M20 290 C 120 265, 180 210, 260 220 C 340 230, 410 140, 490 125 C 570 110, 620 55, 665 35"
-          stroke="#B45309"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-          initial={{ pathLength: prefersReducedMotion ? 1 : 0, opacity: 0.4 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 1.6, ease: EDITORIAL_EASE }}
-        />
-        <motion.circle
-          cx="260"
-          cy="220"
-          r="3.5"
-          fill="#B45309"
-          initial={{ scale: prefersReducedMotion ? 1 : 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.35, delay: 0.6, ease: EDITORIAL_EASE }}
-        />
-        <motion.circle
-          cx="490"
-          cy="125"
-          r="3.5"
-          fill="#B45309"
-          initial={{ scale: prefersReducedMotion ? 1 : 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.35, delay: 1.0, ease: EDITORIAL_EASE }}
-        />
-        <motion.circle
-          cx="665"
-          cy="35"
-          r="3.5"
-          fill="#B45309"
-          initial={{ scale: prefersReducedMotion ? 1 : 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.35, delay: 1.35, ease: EDITORIAL_EASE }}
-        />
-      </motion.svg>
-    </>
   );
 }

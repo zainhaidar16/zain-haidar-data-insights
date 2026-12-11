@@ -8,10 +8,11 @@ import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
 import {
-  EDITORIAL_EASE,
   FadeUp,
   normalizePowerBi,
+  ScrollProgressBar,
   SectionDivider,
+  STUDIO_EASE,
 } from "@/components/portfolio/EditorialMotion";
 import { getProjectsPageData, getServiceDetailData } from "@/lib/public-data.functions";
 import { useSiteContent } from "@/lib/site-content";
@@ -81,46 +82,47 @@ function ServiceDetail() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback ignored if clipboard blocked
+      // Clipboard API unavailable
     }
   };
 
   return (
     <>
       <Header />
+      <ScrollProgressBar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Top Monospace Breadcrumb */}
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 pb-4 pt-8 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 pb-4 pt-8">
           <Link
             to="/services"
-            className="inline-flex items-center gap-1.5 font-mono text-mono-md text-on-surface-variant transition-colors duration-200 hover:text-accent"
+            className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-muted transition-colors duration-150 hover:text-accent"
           >
             <span aria-hidden="true">←</span>
             <span>All services</span>
           </Link>
-          <span className="font-mono text-mono-sm text-on-surface-variant">
+          <span className="font-mono text-mono-sm text-on-surface-muted">
             Services / {normalizePowerBi(s.title)}
           </span>
         </div>
 
-        {/* Editorial Hero with Single Dominant Primary CTA */}
-        <section className="border-b border-outline">
-          <div className="mx-auto max-w-[1200px] px-6 pb-12 pt-4 lg:px-8">
+        {/* Hero with Single Dominant Primary CTA */}
+        <section className="border-b border-border-hairline">
+          <div className="mx-auto max-w-7xl px-6 pb-12 pt-4">
             <FadeUp className="flex max-w-3xl flex-col items-start gap-5">
-              <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
+              <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm uppercase text-on-accent-tint">
                 Freelance service
               </span>
-              <h1 className="font-display text-display-lg-mobile font-medium text-on-surface text-balance md:text-display-lg">
+              <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface text-balance md:text-display-lg">
                 {normalizePowerBi(s.title)}
               </h1>
-              <p className="font-body text-body-lg text-on-surface-variant text-pretty">
+              <p className="font-body text-body-lg text-on-surface-muted text-pretty">
                 {normalizePowerBi(s.short_description)}
               </p>
               <motion.div whileTap={{ scale: 0.98 }} className="pt-1">
                 <Link
                   to="/contact"
                   search={{ intent: "freelance" }}
-                  className="inline-flex items-center justify-center gap-2 rounded bg-primary px-6 py-3 font-label text-label-lg font-semibold text-on-primary transition-colors duration-200 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
                 >
                   Start a project →
                 </Link>
@@ -130,17 +132,17 @@ function ServiceDetail() {
         </section>
 
         {/* 7/5 Split Body */}
-        <section className="mx-auto max-w-[1200px] px-6 py-14 lg:px-8">
+        <section className="mx-auto max-w-7xl px-6 py-14">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left: Main Content (7 cols) */}
             <div className="flex flex-col gap-12 lg:col-span-7">
               {s.full_description && (
                 <div className="flex flex-col gap-3">
                   <SectionDivider className="mb-1" />
-                  <h2 className="font-headline text-headline-md font-medium text-on-surface">
-                    Where this <em className="italic">helps</em>
+                  <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                    Where this helps
                   </h2>
-                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  <p className="font-body text-body-md text-on-surface-muted text-pretty">
                     {normalizePowerBi(s.full_description)}
                   </p>
                 </div>
@@ -149,16 +151,16 @@ function ServiceDetail() {
               {/* Deliverables */}
               <div className="flex flex-col gap-5">
                 <SectionDivider className="mb-1" />
-                <h2 className="font-headline text-headline-md font-medium text-on-surface">
-                  What you get &amp; <em className="italic">deliverables</em>
+                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                  What you get &amp; deliverables
                 </h2>
                 <div className="flex flex-col gap-3">
                   {deliverables.map((item, idx) => (
                     <div
                       key={item}
-                      className="flex items-start gap-4 rounded-xl border border-outline bg-surface-container-low p-5"
+                      className="flex items-start gap-4 rounded-xl border border-border-hairline bg-surface p-5"
                     >
-                      <span className="shrink-0 font-mono text-mono-md text-accent tabular-nums">
+                      <span className="shrink-0 font-mono text-mono-sm text-accent tabular-nums">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <p className="font-body text-body-md text-on-surface">
@@ -173,10 +175,10 @@ function ServiceDetail() {
               {!!s.problems_solved?.length && (
                 <div className="flex flex-col gap-4">
                   <SectionDivider className="mb-1" />
-                  <h2 className="font-headline text-headline-md font-medium text-on-surface">
-                    Common problems <em className="italic">solved</em>
+                  <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                    Common problems solved
                   </h2>
-                  <ul className="m-0 flex list-none flex-col gap-3 p-0 font-body text-body-md text-on-surface-variant">
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0 font-body text-body-md text-on-surface-muted">
                     {s.problems_solved.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span className="font-mono text-accent" aria-hidden="true">
@@ -192,19 +194,19 @@ function ServiceDetail() {
               {/* 3-Step Process */}
               <div className="flex flex-col gap-4">
                 <SectionDivider className="mb-1" />
-                <h2 className="font-headline text-headline-md font-medium text-on-surface">
-                  How we <em className="italic">work</em>
+                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                  How we work
                 </h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {processSteps.map((step, i) => (
                     <div
                       key={step.title}
-                      className="flex flex-col gap-1.5 rounded-xl border border-outline bg-surface-container-low p-5"
+                      className="flex flex-col gap-1.5 rounded-xl border border-border-hairline bg-surface p-5"
                     >
                       <span className="font-mono text-mono-sm text-accent">
                         {String(i + 1).padStart(2, "0")} {normalizePowerBi(step.title)}
                       </span>
-                      <p className="font-body text-body-sm text-on-surface-variant">
+                      <p className="font-body text-body-sm text-on-surface-muted">
                         {normalizePowerBi(step.description)}
                       </p>
                     </div>
@@ -216,10 +218,10 @@ function ServiceDetail() {
               {!!s.faq?.length && (
                 <div className="flex flex-col gap-4">
                   <SectionDivider className="mb-1" />
-                  <h2 className="font-headline text-headline-md font-medium text-on-surface">
-                    Frequently asked <em className="italic">questions</em>
+                  <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                    Frequently asked questions
                   </h2>
-                  <div className="divide-y divide-outline border-y border-outline">
+                  <div className="divide-y divide-border-hairline border-y border-border-hairline">
                     {s.faq.map((f, idx) => {
                       const isOpen = openFaq === idx;
                       return (
@@ -230,13 +232,13 @@ function ServiceDetail() {
                             aria-expanded={isOpen}
                             className="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           >
-                            <span className="font-title text-title-md font-semibold text-on-surface">
+                            <span className="font-headline text-headline-sm font-medium text-on-surface">
                               {normalizePowerBi(f.question)}
                             </span>
                             <ChevronDown
                               size={18}
                               aria-hidden="true"
-                              className={`shrink-0 text-on-surface-variant transition-transform duration-200 ${
+                              className={`shrink-0 text-on-surface-muted transition-transform duration-200 ${
                                 isOpen ? "rotate-180 text-accent" : ""
                               }`}
                             />
@@ -247,10 +249,10 @@ function ServiceDetail() {
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+                                transition={{ duration: 0.24, ease: STUDIO_EASE }}
                                 className="overflow-hidden"
                               >
-                                <p className="pt-2.5 font-body text-body-sm text-on-surface-variant">
+                                <p className="pt-2.5 font-body text-body-sm text-on-surface-muted">
                                   {normalizePowerBi(f.answer)}
                                 </p>
                               </motion.div>
@@ -264,16 +266,16 @@ function ServiceDetail() {
               )}
             </div>
 
-            {/* Right: Sticky Warm-Tinted Service Snapshot Card (5 cols) */}
+            {/* Right: Sticky Service Snapshot Card (5 cols) */}
             <aside className="lg:sticky lg:top-24 lg:col-span-5">
-              <div className="flex flex-col gap-6 rounded-xl border border-outline bg-surface-container p-6 md:p-8">
-                <h2 className="font-headline text-headline-sm font-medium text-on-surface">
+              <div className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface-secondary p-6 md:p-8">
+                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
                   Service snapshot
                 </h2>
 
-                <div className="divide-y divide-outline border-y border-outline">
+                <div className="divide-y divide-border-hairline border-y border-border-hairline">
                   <div className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-variant">
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
                       Typical Timeline
                     </span>
                     <span className="font-mono text-mono-md text-on-surface tabular-nums">
@@ -281,7 +283,7 @@ function ServiceDetail() {
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-variant">
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
                       Engagement Format
                     </span>
                     <span className="font-mono text-mono-md text-on-surface">
@@ -292,14 +294,14 @@ function ServiceDetail() {
 
                 {!!s.technologies?.length && (
                   <div className="flex flex-col gap-2.5">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-variant">
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
                       Core Stack
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {s.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-outline bg-surface-container-low px-3 py-1 font-mono text-mono-sm text-on-surface"
+                          className="rounded border border-border-hairline bg-surface px-2.5 py-1 font-mono text-mono-sm text-on-surface"
                         >
                           {normalizePowerBi(tech)}
                         </span>
@@ -308,7 +310,7 @@ function ServiceDetail() {
                   </div>
                 )}
 
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-on-surface-muted">
                   Timing and price depend on the data sources, their condition, and the agreed
                   deliverables. Scope is confirmed before work begins.
                 </p>
@@ -319,7 +321,7 @@ function ServiceDetail() {
                     href={profile.calendar}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded border border-outline bg-surface-container-low px-4 py-3 font-label text-label-md font-semibold text-on-surface transition-colors duration-200 hover:border-accent hover:text-accent"
+                    className="inline-flex items-center justify-center rounded-lg border border-border-hairline bg-surface px-4 py-2.5 font-label text-label-md font-medium text-on-surface transition-colors duration-150 hover:border-accent hover:text-accent"
                   >
                     Book a 20-min call on Calendly ↗
                   </motion.a>
@@ -327,12 +329,16 @@ function ServiceDetail() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center justify-center gap-2 py-1 font-mono text-mono-sm text-on-surface-variant transition-colors duration-200 hover:text-accent"
+                    className="inline-flex items-center justify-center gap-2 py-1 font-mono text-mono-sm text-on-surface-muted transition-colors duration-150 hover:text-accent"
                   >
                     {copied ? (
                       <>
-                        <Check size={14} className="text-success" aria-hidden="true" />
-                        <span className="text-success">Copied {profile.email}</span>
+                        <Check
+                          size={14}
+                          className="text-on-success-container"
+                          aria-hidden="true"
+                        />
+                        <span className="text-on-success-container">Copied {profile.email}</span>
                       </>
                     ) : (
                       <>
@@ -349,15 +355,15 @@ function ServiceDetail() {
 
         {/* Related Case Studies Strip */}
         {relatedProjects.length > 0 && (
-          <section className="mx-auto max-w-[1200px] px-6 pb-16 pt-4 lg:px-8">
+          <section className="mx-auto max-w-7xl px-6 pb-16 pt-4">
             <SectionDivider />
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
-                Related <em className="italic">case studies</em>
+              <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                Related case studies
               </h2>
               <Link
                 to="/projects"
-                className="editorial-link font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                className="editorial-link font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
               >
                 View all projects →
               </Link>

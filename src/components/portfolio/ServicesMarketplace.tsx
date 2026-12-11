@@ -17,44 +17,44 @@ export function ServiceCards({ services = [] }: { services?: Service[] }) {
   const [featured, ...rest] = ordered;
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* 01 Flagship Service Wide Card */}
+    <div className="flex flex-col gap-8">
+      {/* 01 Flagship Service Wide Card (border-2 border-accent) */}
       <FadeUp>
         <Link
           to="/services/$slug"
           params={{ slug: featured.slug }}
-          className="group grid grid-cols-1 items-start gap-8 rounded-xl border border-outline bg-surface-container-low p-7 transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:grid-cols-12 lg:p-10"
+          className="group grid grid-cols-1 items-center gap-8 rounded-xl border-2 border-accent bg-surface p-7 transition-all duration-200 ease-out hover:-translate-y-[2px] hover:bg-accent-tint/20 hover:shadow-[0_10px_28px_-10px_rgba(37,99,235,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:grid-cols-12 lg:p-10"
         >
           <div className="flex flex-col gap-4 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-mono-md text-accent tabular-nums">01</span>
-              <span className="rounded-full bg-accent-tint px-2.5 py-0.5 font-mono text-mono-sm text-on-accent-tint">
-                FLAGSHIP SERVICE
+              <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm text-on-accent-tint">
+                01 · FLAGSHIP SERVICE
               </span>
+              <span className="font-mono text-mono-sm text-on-surface-muted">2–4 WEEKS</span>
             </div>
 
             <div className="flex items-start justify-between gap-4">
-              <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
+              <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
                 {normalizePowerBi(featured.title)}
               </h2>
               <span
-                className="mt-1 shrink-0 font-mono text-mono-md text-on-surface-variant transition-all duration-300 ease-out group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:text-accent"
+                className="mt-1 shrink-0 font-mono text-mono-md text-accent transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
                 aria-hidden="true"
               >
-                ↗
+                →
               </span>
             </div>
 
-            <p className="max-w-xl font-body text-body-lg text-on-surface-variant text-pretty">
+            <p className="max-w-xl font-body text-body-md text-on-surface-muted text-pretty">
               {normalizePowerBi(featured.short_description)}
             </p>
 
             {!!featured.technologies?.length && (
-              <div className="flex flex-wrap gap-2 pt-2">
+              <div className="flex flex-wrap gap-2 pt-1">
                 {featured.technologies.slice(0, 5).map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-surface-container px-3 py-1 font-mono text-mono-sm text-on-surface"
+                    className="rounded bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm text-on-surface"
                   >
                     {normalizePowerBi(tech)}
                   </span>
@@ -63,17 +63,17 @@ export function ServiceCards({ services = [] }: { services?: Service[] }) {
             )}
           </div>
 
-          <div className="flex flex-col gap-3 rounded-lg border border-outline bg-surface p-6 lg:col-span-5">
-            <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
-              Typical Deliverables
+          <div className="flex flex-col gap-3 rounded-lg border border-border-hairline bg-surface-secondary p-6 lg:col-span-5">
+            <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-muted">
+              Core Deliverables
             </span>
-            <ul className="m-0 flex list-none flex-col gap-2.5 p-0 font-body text-body-md text-on-surface">
+            <ul className="m-0 flex list-none flex-col gap-2.5 p-0 font-body text-body-sm text-on-surface">
               {(featured.deliverables?.length
                 ? featured.deliverables.slice(0, 3)
                 : [
-                    "Star-schema semantic model & KPI dictionary",
-                    "Interactive executive & drill-through report pages",
-                    "Scheduled refresh setup & team handover guide",
+                    "Star-schema semantic model (.pbix)",
+                    "Documented DAX KPI & variance library",
+                    "Automated gateway refresh & team handover",
                   ]
               ).map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
@@ -96,48 +96,49 @@ export function ServiceCards({ services = [] }: { services?: Service[] }) {
               <Link
                 to="/services/$slug"
                 params={{ slug: s.slug }}
-                className="group flex h-full flex-col gap-4 rounded-xl border border-outline bg-surface-container-low p-6 transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group flex h-full flex-col justify-between gap-5 rounded-xl border border-border-hairline bg-surface p-6 transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-accent hover:shadow-[0_8px_24px_-8px_rgba(37,99,235,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-mono-md text-accent tabular-nums">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-mono-sm text-accent tabular-nums">
                       {String(idx + 2).padStart(2, "0")}
                     </span>
-                    <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                      {normalizePowerBi(s.title)}
-                    </h3>
+                    <span
+                      className="font-mono text-mono-sm text-on-surface-muted transition-transform duration-200 ease-out group-hover:translate-x-[3px] group-hover:text-accent"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
                   </div>
-                  <span
-                    className="shrink-0 font-mono text-mono-md text-on-surface-variant transition-all duration-300 ease-out group-hover:translate-x-[3px] group-hover:-translate-y-[3px] group-hover:text-accent"
-                    aria-hidden="true"
-                  >
-                    ↗
-                  </span>
+
+                  <h3 className="font-headline text-headline-md font-semibold text-on-surface">
+                    {normalizePowerBi(s.title)}
+                  </h3>
+
+                  <p className="font-body text-body-sm text-on-surface-muted">
+                    {normalizePowerBi(s.short_description)}
+                  </p>
+
+                  {!!s.deliverables?.length && (
+                    <ul className="m-0 flex list-none flex-col gap-1.5 p-0 pt-1 font-body text-body-sm text-on-surface">
+                      {s.deliverables.slice(0, 3).map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span className="font-mono text-accent" aria-hidden="true">
+                            —
+                          </span>
+                          <span>{normalizePowerBi(item)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                <p className="font-body text-body-md text-on-surface-variant">
-                  {normalizePowerBi(s.short_description)}
-                </p>
-
-                {!!s.deliverables?.length && (
-                  <ul className="m-0 flex list-none flex-col gap-1.5 p-0 font-body text-body-sm text-on-surface-variant">
-                    {s.deliverables.slice(0, 3).map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="font-mono text-accent" aria-hidden="true">
-                          —
-                        </span>
-                        <span>{normalizePowerBi(item)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
                 {!!s.technologies?.length && (
-                  <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                  <div className="flex flex-wrap gap-2 border-t border-border-hairline pt-4">
                     {s.technologies.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"
+                        className="rounded bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm text-on-surface"
                       >
                         {normalizePowerBi(tech)}
                       </span>
@@ -155,7 +156,7 @@ export function ServiceCards({ services = [] }: { services?: Service[] }) {
 
 export function ServicesMarketplace({ services = [] }: { services?: Service[] }) {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8">
+    <section className="mx-auto max-w-7xl px-6 py-16">
       <ServiceCards services={services} />
     </section>
   );

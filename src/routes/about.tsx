@@ -8,6 +8,7 @@ import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import {
   FadeUp,
   normalizePowerBi,
+  ScrollProgressBar,
   SectionDivider,
 } from "@/components/portfolio/EditorialMotion";
 import { getAboutPageData } from "@/lib/public-data.functions";
@@ -35,14 +36,19 @@ function About() {
   const supportingSkills = skills.filter((s) => !CORE_MATCH.test(s.name));
   const supportingGroups = groupSkills(supportingSkills);
 
+  const midpoint = Math.ceil(certifications.length / 2);
+  const leftCerts = certifications.slice(0, midpoint);
+  const rightCerts = certifications.slice(midpoint);
+
   return (
     <>
       <Header />
+      <ScrollProgressBar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {unavailable && (
-          <div className="mx-auto max-w-[1200px] px-6 pt-8 lg:px-8">
+          <div className="mx-auto max-w-7xl px-6 pt-8">
             <p
-              className="rounded-lg border border-outline bg-surface-container px-4 py-3 font-body text-body-sm text-on-surface-variant"
+              className="rounded-lg border border-border-hairline bg-surface-secondary px-4 py-3 font-body text-body-sm text-on-surface-muted"
               role="status"
             >
               Profile details are temporarily unavailable. Please refresh to try again.
@@ -50,63 +56,60 @@ function About() {
           </div>
         )}
 
-        {/* Single Non-Duplicated Editorial Hero + Portrait */}
-        <section className="border-b border-outline">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+        {/* Bio + Portrait */}
+        <section className="border-b border-border-hairline py-16 lg:py-20">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
             <FadeUp className="flex flex-col items-start gap-6 lg:col-span-7">
-              <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-                About
+              <span className="font-mono text-mono-sm uppercase text-accent">
+                {profile.location} · CET
               </span>
-              <h1 className="font-display text-display-lg-mobile font-medium text-on-surface text-balance md:text-display-lg">
-                An analyst who connects the numbers to the{" "}
-                <em className="italic text-accent">next decision.</em>
+              <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface text-balance md:text-display-lg">
+                Engineering clarity from complex business data.
               </h1>
-              <p className="max-w-xl font-body text-body-lg text-on-surface-variant text-pretty">
+              <p className="font-body text-body-lg text-on-surface-muted text-pretty">
                 {normalizePowerBi(profile.about)}
               </p>
-              <p className="font-mono text-mono-sm text-on-surface-variant">
-                {profile.availability}
-              </p>
-              <div id="cv" className="flex flex-wrap items-center gap-4 pt-2">
-                <motion.a
-                  whileTap={{ scale: 0.98 }}
-                  href={profile.resume}
-                  download
-                  className="inline-flex items-center justify-center gap-2 rounded bg-primary px-5 py-3 font-label text-label-lg font-semibold text-on-primary transition-colors duration-200 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <Download size={16} aria-hidden="true" />
-                  <span>Download CV</span>
-                </motion.a>
+              <p className="font-mono text-mono-sm text-on-surface-muted">{profile.availability}</p>
+              <div id="cv" className="flex flex-wrap items-center gap-4 pt-1">
                 <motion.div whileTap={{ scale: 0.98 }}>
                   <Link
                     to="/contact"
                     search={{ intent: "employment" }}
-                    className="inline-flex items-center justify-center gap-2 rounded border border-outline bg-surface-container-low px-5 py-3 font-label text-label-lg font-semibold text-on-surface transition-colors duration-200 ease-out hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
                   >
                     Discuss a role
                   </Link>
                 </motion.div>
+                <motion.a
+                  whileTap={{ scale: 0.98 }}
+                  href={profile.resume}
+                  download
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-hairline bg-surface px-6 py-3 font-label text-label-lg font-medium text-on-surface transition-colors duration-150 hover:bg-surface-secondary"
+                >
+                  <Download size={16} aria-hidden="true" />
+                  <span>Download CV</span>
+                </motion.a>
               </div>
             </FadeUp>
 
             <FadeUp delay={0.1} className="lg:col-span-5">
-              <div className="flex flex-col gap-3 rounded-xl border border-outline bg-surface-container-low p-4">
-                <div className="aspect-[3/4] overflow-hidden rounded-lg border border-outline bg-surface-container">
+              <div className="mx-auto max-w-md rounded-xl border border-border-hairline bg-surface-secondary p-2.5">
+                <div className="aspect-[3/4] overflow-hidden rounded-lg bg-surface">
                   <img
                     src={profile.portrait}
-                    alt={`${profile.name} portrait`}
+                    alt={`${profile.name} — Data Analyst & Power BI Specialist`}
                     width="480"
                     height="640"
                     loading="eager"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="flex items-center justify-between px-1">
-                  <span className="font-title text-title-md font-semibold text-on-surface">
+                <div className="flex items-center justify-between px-1.5 pt-2.5">
+                  <span className="font-mono text-mono-sm uppercase text-on-surface">
                     {profile.name}
                   </span>
-                  <span className="rounded-full bg-surface-container px-3 py-1 font-mono text-mono-sm text-on-surface-variant">
-                    {profile.location}
+                  <span className="font-mono text-mono-sm text-on-surface-muted">
+                    48.2082° N, 16.3738° E
                   </span>
                 </div>
               </div>
@@ -114,61 +117,66 @@ function About() {
           </div>
         </section>
 
-        {/* 01 / Professional Background Vertical Timeline */}
-        <section id="experience" className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8">
-          <SectionDivider />
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <FadeUp className="flex flex-col gap-2 lg:col-span-4">
-              <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-                01 / Background
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
-                Professional <em className="italic">timeline.</em>
+        {/* Structured Career Timeline */}
+        <section
+          id="experience"
+          className="border-b border-border-hairline bg-surface-secondary py-16 lg:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionDivider />
+            <FadeUp className="mb-10 flex flex-col gap-1">
+              <span className="font-mono text-mono-sm uppercase text-accent">CAREER TIMELINE</span>
+              <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                Experience
               </h2>
             </FadeUp>
 
-            <div className="flex flex-col gap-10 border-l border-outline pl-6 lg:col-span-8 lg:pl-8">
+            <FadeUp className="divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface">
               {experiences.map((e, idx) => (
-                <FadeUp key={e.id} delay={idx * 0.06} className="relative flex flex-col gap-2">
-                  <span
-                    className={`absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-surface lg:-left-[37px] ${
-                      idx === 0 || e.is_current ? "bg-accent" : "bg-on-surface"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`font-mono text-mono-md tabular-nums ${
-                      idx === 0 || e.is_current ? "text-accent" : "text-on-surface-variant"
-                    }`}
-                  >
-                    {e.start_year}–{e.is_current ? "Present" : e.end_year}
-                    {e.location ? ` · ${e.location}` : ""}
-                  </span>
-                  <h3 className="font-title text-title-lg font-semibold text-on-surface">
-                    {normalizePowerBi(e.title)} — {e.company}
-                  </h3>
-                  {e.description && (
-                    <p className="font-body text-body-md text-on-surface-variant">
-                      {normalizePowerBi(e.description)}
-                    </p>
-                  )}
-                  {!!e.bullet_points?.length && (
-                    <ul className="m-0 flex list-none flex-col gap-2 p-0 pt-1 font-body text-body-md text-on-surface-variant">
-                      {e.bullet_points.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-2.5">
-                          <span className="font-mono text-accent" aria-hidden="true">
-                            —
-                          </span>
-                          <span>{normalizePowerBi(bullet)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </FadeUp>
-              ))}
+                <div key={e.id} className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12 lg:p-8">
+                  <div className="flex flex-col gap-1.5 lg:col-span-3">
+                    <span
+                      className={`self-start rounded px-2.5 py-1 font-mono text-mono-sm tabular-nums ${
+                        idx === 0 || e.is_current
+                          ? "bg-accent-tint text-on-accent-tint"
+                          : "bg-surface-secondary text-on-surface"
+                      }`}
+                    >
+                      {e.start_year} — {e.is_current ? "PRESENT" : e.end_year}
+                    </span>
+                    {e.location && (
+                      <span className="font-mono text-mono-sm text-on-surface-muted">
+                        {e.location}
+                      </span>
+                    )}
+                  </div>
 
+                  <div className="flex flex-col gap-2.5 lg:col-span-9">
+                    <h3 className="font-headline text-headline-md font-semibold text-on-surface">
+                      {normalizePowerBi(e.title)} — {e.company}
+                    </h3>
+                    {e.description && (
+                      <p className="font-body text-body-md text-on-surface-muted">
+                        {normalizePowerBi(e.description)}
+                      </p>
+                    )}
+                    {!!e.bullet_points?.length && (
+                      <ul className="m-0 flex list-none flex-col gap-2 p-0 pt-1 font-body text-body-sm text-on-surface-muted">
+                        {e.bullet_points.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2.5">
+                            <span className="font-mono text-accent" aria-hidden="true">
+                              —
+                            </span>
+                            <span>{normalizePowerBi(bullet)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              ))}
               {!experiences.length && (
-                <p className="font-body text-body-md text-on-surface-variant">
+                <p className="p-6 font-body text-body-md text-on-surface-muted">
                   Experience details are temporarily unavailable.{" "}
                   <a className="text-accent underline" href={profile.resume} download>
                     Download CV
@@ -176,132 +184,140 @@ function About() {
                   .
                 </p>
               )}
-            </div>
+            </FadeUp>
           </div>
         </section>
 
-        {/* 02 / Tiered Analytical Toolkit (Core Daily Stack vs Supporting Stack) */}
-        <section className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8">
-          <SectionDivider />
-          <FadeUp className="mb-10 flex flex-col gap-2">
-            <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-              02 / Toolkit
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
-              Core stack &amp; <em className="italic">supporting ecosystem.</em>
-            </h2>
-          </FadeUp>
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Featured Core Daily Stack */}
-            <FadeUp className="flex flex-col justify-between gap-6 rounded-xl border border-outline bg-surface-container-low p-7 lg:col-span-6 lg:p-8">
-              <div className="flex flex-col gap-3">
-                <span className="self-start rounded-full bg-accent-tint px-3 py-1 font-mono text-mono-sm text-on-accent-tint">
-                  CORE DAILY STACK
-                </span>
-                <h3 className="font-headline text-headline-sm font-medium text-on-surface">
-                  Primary BI &amp; Modeling Tools
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant">
-                  The core tools used every day to model, query, clean, and communicate
-                  business-critical data.
-                </p>
+        {/* Core Daily Stack vs Supporting Stack */}
+        <section className="border-b border-border-hairline py-16 lg:py-20">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2">
+            <FadeUp className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface p-6 lg:p-8">
+              <div className="flex items-center justify-between border-b border-border-hairline pb-4">
+                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                  Core Daily Stack
+                </h2>
+                <span className="font-mono text-mono-sm text-accent">PRIMARY</span>
               </div>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {(coreSkills.length
-                  ? coreSkills.map((s) => normalizePowerBi(s.name))
-                  : ["Power BI", "DAX", "Power Query", "SQL", "Python"]
-                ).map((name) => {
-                  const isPowerBi = /power\s*bi/i.test(name);
-                  return (
-                    <span
-                      key={name}
-                      className={
-                        isPowerBi
-                          ? "rounded-full border border-accent bg-accent-tint px-3.5 py-2 font-mono text-mono-md text-on-accent-tint"
-                          : "rounded-full border border-outline bg-surface-container px-3.5 py-2 font-mono text-mono-md text-on-surface"
-                      }
-                    >
-                      {name}
+                  ? coreSkills.map((s) => ({
+                      name: normalizePowerBi(s.name),
+                      cat: normalizePowerBi(s.category),
+                    }))
+                  : [
+                      { name: "Power BI", cat: "Service, Desktop, RLS" },
+                      { name: "DAX & Power Query", cat: "Semantic Modeling" },
+                      { name: "SQL", cat: "PostgreSQL, T-SQL" },
+                      { name: "Python", cat: "Pandas, ETL" },
+                    ]
+                ).map((item) => (
+                  <div
+                    key={item.name}
+                    className="rounded-lg border border-border-hairline bg-surface-secondary p-4"
+                  >
+                    <span className="block font-mono text-mono-md font-medium text-on-surface">
+                      {item.name}
                     </span>
-                  );
-                })}
+                    <span className="font-body text-body-sm text-on-surface-muted">{item.cat}</span>
+                  </div>
+                ))}
               </div>
             </FadeUp>
 
-            {/* Supporting Stack */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-6">
-              {supportingGroups.map(([category, items], idx) => (
-                <FadeUp
-                  key={category}
-                  delay={idx * 0.05}
-                  className={`flex flex-col gap-4 rounded-xl border border-outline bg-surface-container-low p-6 ${
-                    supportingGroups.length % 2 === 1 && idx === supportingGroups.length - 1
-                      ? "sm:col-span-2"
-                      : ""
-                  }`}
-                >
-                  <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
-                    {normalizePowerBi(category)}
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {items.map((item) => (
-                      <span
-                        key={item.id}
-                        className="rounded-full bg-surface-container px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant"
-                      >
-                        {normalizePowerBi(item.name)}
-                      </span>
-                    ))}
+            <FadeUp
+              delay={0.08}
+              className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface p-6 lg:p-8"
+            >
+              <div className="flex items-center justify-between border-b border-border-hairline pb-4">
+                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                  Supporting Stack
+                </h2>
+                <span className="font-mono text-mono-sm text-on-surface-muted">INFRA &amp; OPS</span>
+              </div>
+              <div className="flex flex-col gap-5">
+                {supportingGroups.map(([category, items]) => (
+                  <div key={category} className="flex flex-col gap-2">
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                      {normalizePowerBi(category)}
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {items.map((item) => (
+                        <span
+                          key={item.id}
+                          className="rounded border border-border-hairline bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm text-on-surface"
+                        >
+                          {normalizePowerBi(item.name)}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </FadeUp>
-              ))}
-            </div>
+                ))}
+              </div>
+            </FadeUp>
           </div>
         </section>
 
-        {/* 03 / Learning & Certifications (2-Column Tabular List) */}
+        {/* 2-Column Learning & Certifications Tables */}
         {certifications.length > 0 && (
-          <section className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8">
-            <SectionDivider />
-            <FadeUp className="mb-10 flex flex-col gap-2">
-              <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-                03 / Credentials
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile font-medium text-on-surface md:text-headline-lg">
-                Learning &amp; <em className="italic">certifications.</em>
-              </h2>
-            </FadeUp>
+          <section className="py-16 lg:py-20">
+            <div className="mx-auto max-w-7xl px-6">
+              <SectionDivider />
+              <FadeUp className="mb-10 flex flex-col gap-1">
+                <span className="font-mono text-mono-sm uppercase text-accent">
+                  CREDENTIALS · {String(certifications.length).padStart(2, "0")} VERIFIED
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+                  Learning &amp; Certifications
+                </h2>
+              </FadeUp>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {certifications.map((c, idx) => (
-                <FadeUp key={c.id} delay={Math.min(idx * 0.04, 0.24)}>
-                  {c.credential_url ? (
-                    <a
-                      href={c.credential_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center justify-between gap-4 rounded-xl border border-outline bg-surface-container-low px-5 py-4 transition-all duration-200 hover:border-accent"
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {[leftCerts, rightCerts].map((col, colIdx) =>
+                  col.length ? (
+                    <FadeUp
+                      key={colIdx}
+                      delay={colIdx * 0.06}
+                      className="overflow-hidden rounded-xl border border-border-hairline bg-surface"
                     >
-                      <span className="font-title text-title-md font-semibold text-on-surface group-hover:text-accent">
-                        {normalizePowerBi(c.title)}
-                      </span>
-                      <span className="shrink-0 font-mono text-mono-sm text-on-surface-variant group-hover:text-accent">
-                        {c.provider} ↗
-                      </span>
-                    </a>
-                  ) : (
-                    <div className="flex items-center justify-between gap-4 rounded-xl border border-outline bg-surface-container-low px-5 py-4">
-                      <span className="font-title text-title-md font-semibold text-on-surface">
-                        {normalizePowerBi(c.title)}
-                      </span>
-                      <span className="shrink-0 font-mono text-mono-sm text-on-surface-variant">
-                        {c.provider}
-                      </span>
-                    </div>
-                  )}
-                </FadeUp>
-              ))}
+                      <table className="w-full border-collapse text-left">
+                        <thead className="border-b border-border-hairline bg-surface-secondary">
+                          <tr>
+                            <th className="px-5 py-3 font-label text-label-sm uppercase text-on-surface-muted">
+                              Certification
+                            </th>
+                            <th className="px-5 py-3 text-right font-label text-label-sm uppercase text-on-surface-muted">
+                              Provider
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border-hairline">
+                          {col.map((c) => (
+                            <tr key={c.id} className="transition-colors hover:bg-surface-secondary/50">
+                              <td className="px-5 py-4 font-label text-label-md font-medium text-on-surface">
+                                {c.credential_url ? (
+                                  <a
+                                    href={c.credential_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="transition-colors hover:text-accent"
+                                  >
+                                    {normalizePowerBi(c.title)} ↗
+                                  </a>
+                                ) : (
+                                  normalizePowerBi(c.title)
+                                )}
+                              </td>
+                              <td className="whitespace-nowrap px-5 py-4 text-right font-mono text-mono-sm text-on-surface-muted">
+                                {c.provider}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </FadeUp>
+                  ) : null,
+                )}
+              </div>
             </div>
           </section>
         )}

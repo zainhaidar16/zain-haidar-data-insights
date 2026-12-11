@@ -6,7 +6,7 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
-import { EDITORIAL_EASE, FadeUp, normalizePowerBi } from "@/components/portfolio/EditorialMotion";
+import { FadeUp, normalizePowerBi, STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
 import { getProjectsPageData } from "@/lib/public-data.functions";
 import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/seo";
@@ -41,25 +41,27 @@ function Projects() {
     <>
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        {/* Editorial Page Header */}
-        <section className="mx-auto max-w-[1200px] px-6 pb-10 pt-14 lg:px-8 lg:pt-16">
-          <FadeUp className="flex max-w-3xl flex-col gap-3">
-            <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-              Project portfolio
-            </span>
-            <h1 className="font-display text-display-lg-mobile font-medium text-on-surface text-balance md:text-display-lg">
-              The work behind the <em className="italic text-accent">skills.</em>
-            </h1>
-            <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              Explore the question, approach, findings, and limitations of each study. Open the
-              reports and code to see how the work comes together.
-            </p>
-          </FadeUp>
+        {/* Crisp Header */}
+        <section className="border-b border-border-hairline py-12 lg:py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <FadeUp className="flex max-w-2xl flex-col gap-3">
+              <span className="font-mono text-mono-sm uppercase text-accent">
+                ARCHIVE · {projects.length} CASE STUDIES
+              </span>
+              <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface md:text-display-lg">
+                Selected Projects
+              </h1>
+              <p className="font-body text-body-lg text-on-surface-muted text-pretty">
+                Production Power BI semantic models, SQL warehouse architectures, and automated
+                Python analytics pipelines.
+              </p>
+            </FadeUp>
+          </div>
         </section>
 
-        {/* Sticky Filter & Search Bar (clears sticky h-16 navbar) */}
-        <section className="sticky top-16 z-40 border-y border-outline bg-surface/95 backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        {/* Sticky Frosted-Glass Filter Bar */}
+        <section className="sticky top-16 z-40 border-b border-zinc-200/80 bg-white/80 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between">
             <div
               role="tablist"
               aria-label="Filter projects"
@@ -75,16 +77,16 @@ function Projects() {
                     aria-selected={active}
                     aria-pressed={active}
                     onClick={() => setFilter(c)}
-                    className={`relative rounded-full px-4 py-1.5 font-mono text-mono-md transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`relative rounded-full px-4 py-1.5 font-label text-label-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       active
                         ? "text-on-primary"
-                        : "border border-outline bg-surface-container-low text-on-surface-variant hover:border-accent hover:text-on-surface"
+                        : "bg-surface-secondary text-on-surface-muted hover:text-on-surface"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="projects-active-filter"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        transition={{ type: "spring", stiffness: 440, damping: 34 }}
                         className="absolute inset-0 rounded-full bg-primary"
                         aria-hidden="true"
                       />
@@ -97,27 +99,27 @@ function Projects() {
               })}
             </div>
 
-            <div className="flex items-center gap-4">
-              <label className="relative flex flex-1 items-center sm:w-80">
-                <span className="sr-only">Search the portfolio</span>
+            <div className="flex items-center gap-3">
+              <label className="relative flex flex-1 items-center sm:w-64">
+                <span className="sr-only">Search projects</span>
                 <Search
                   size={16}
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 text-on-surface-variant"
+                  className="pointer-events-none absolute left-3 text-on-surface-muted"
                 />
                 <input
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search projects, Power BI, SQL, Python..."
-                  className="w-full rounded border border-outline bg-surface-container-low py-2 pl-9 pr-4 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant transition-colors duration-200 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  placeholder="Search projects..."
+                  className="w-full rounded-lg border border-border-hairline bg-surface py-1.5 pl-9 pr-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </label>
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 font-mono text-mono-md text-on-surface-variant transition-colors duration-200 hover:text-accent"
+                className="inline-flex shrink-0 items-center rounded-lg border border-border-hairline bg-surface px-3.5 py-1.5 font-mono text-mono-sm text-on-surface transition-colors hover:bg-surface-secondary"
               >
                 GitHub ↗
               </a>
@@ -125,16 +127,16 @@ function Projects() {
           </div>
         </section>
 
-        {/* Project Grid */}
-        <section className="mx-auto max-w-[1200px] px-6 py-12 lg:px-8">
-          <p className="mb-6 font-mono text-mono-sm text-on-surface-variant" role="status">
+        {/* 3-Column Project Grid */}
+        <section className="mx-auto max-w-7xl px-6 py-12">
+          <p className="mb-6 font-mono text-mono-sm text-on-surface-muted" role="status">
             Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
           </p>
 
           {visible.length > 0 ? (
             <motion.div
               layout
-              transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.3, ease: STUDIO_EASE }}
               className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3"
             >
               {visible.map((p) => (
@@ -142,13 +144,13 @@ function Projects() {
               ))}
             </motion.div>
           ) : (
-            <div className="rounded-xl border border-outline bg-surface-container-low p-10 text-center">
-              <h2 className="font-headline text-headline-sm font-medium text-on-surface">
+            <div className="rounded-xl border border-border-hairline bg-surface p-10 text-center">
+              <h2 className="font-headline text-headline-md font-semibold text-on-surface">
                 {unavailable
                   ? "Projects are temporarily unavailable"
                   : "No matching projects found"}
               </h2>
-              <p className="mt-2 font-body text-body-md text-on-surface-variant">
+              <p className="mt-2 font-body text-body-md text-on-surface-muted">
                 {unavailable
                   ? "Please try again, or explore the source repositories on GitHub."
                   : "Clear your search or switch back to All to browse the full portfolio."}
@@ -161,7 +163,7 @@ function Projects() {
                       setFilter("All");
                       setQuery("");
                     }}
-                    className="rounded bg-primary px-4 py-2 font-label text-label-md font-semibold text-on-primary transition-colors hover:bg-accent"
+                    className="rounded-lg bg-primary px-4 py-2 font-label text-label-md font-medium text-on-primary transition-opacity hover:opacity-90"
                   >
                     Reset filters
                   </button>
@@ -170,7 +172,7 @@ function Projects() {
                   href={profile.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded border border-outline bg-surface px-4 py-2 font-label text-label-md font-medium text-on-surface transition-colors hover:border-accent hover:text-accent"
+                  className="rounded-lg border border-border-hairline bg-surface px-4 py-2 font-label text-label-md font-medium text-on-surface transition-colors hover:bg-surface-secondary"
                 >
                   Visit GitHub ↗
                 </a>

@@ -40,7 +40,7 @@ const initial: Enquiry = {
 };
 
 const inputBaseClass =
-  "w-full rounded border border-outline bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 transition-colors duration-200 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+  "w-full rounded-lg border border-border-hairline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 
 function Contact() {
   const profile = useSiteContent();
@@ -84,7 +84,9 @@ function Contact() {
     <div className="flex flex-col gap-1.5" key={name}>
       <label htmlFor={name} className="font-label text-label-md font-medium text-on-surface">
         {label}
-        {!required && <span className="font-body font-normal text-on-surface-variant"> (optional)</span>}
+        {!required && (
+          <span className="font-body font-normal text-on-surface-muted"> (optional)</span>
+        )}
       </label>
       <input
         id={name}
@@ -155,314 +157,307 @@ function Contact() {
   return (
     <>
       <Header />
-      <main id="main-content" tabIndex={-1} className="flex-1">
-        {/* Editorial Page Header */}
-        <section className="mx-auto max-w-[1200px] px-6 pb-10 pt-14 lg:px-8 lg:pt-16">
-          <FadeUp className="flex max-w-2xl flex-col gap-3">
-            <span className="font-mono text-mono-md uppercase tracking-wider text-accent">
-              Get in touch
-            </span>
-            <h1 className="font-display text-display-lg-mobile font-medium text-on-surface text-balance md:text-display-lg">
-              Let’s talk about <em className="italic text-accent">what’s next.</em>
+      <main id="main-content" tabIndex={-1} className="flex-1 py-14 lg:py-16">
+        <div className="mx-auto max-w-7xl px-6">
+          <FadeUp className="mb-12 flex max-w-2xl flex-col gap-3">
+            <span className="font-mono text-mono-sm uppercase text-accent">GET IN TOUCH</span>
+            <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface md:text-display-lg">
+              Start a conversation
             </h1>
-            <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              An employment opportunity or a defined data project—tell me what you have in mind.
+            <p className="font-body text-body-lg text-on-surface-muted text-pretty">
+              Reach out regarding full-time Data Analyst / BI roles in Vienna or targeted freelance
+              Power BI engagements.
             </p>
           </FadeUp>
-        </section>
 
-        {/* 7/5 Split Layout */}
-        <section className="mx-auto max-w-[1200px] px-6 pb-16 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-            {/* Left Column: Intent-Split Form Card (7 cols) */}
-            <form
-              className="flex flex-col gap-6 rounded-xl border border-outline bg-surface-container-low p-6 md:p-8 lg:col-span-7"
-              noValidate
-              onSubmit={send}
-              ref={formRef}
-              aria-busy={sending}
-            >
-              <fieldset disabled={sending} className="border-0 p-0">
-                <legend className="mb-2 font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
-                  I’m getting in touch about
-                </legend>
-                <div
-                  role="radiogroup"
-                  aria-label="Enquiry type"
-                  className="grid grid-cols-1 gap-1 rounded-lg border border-outline bg-surface-container p-1 sm:grid-cols-2"
-                >
-                  {(
-                    [
-                      ["employment", "Employment opportunity"],
-                      ["freelance", "Freelance project"],
-                    ] as const
-                  ).map(([value, label]) => {
-                    const active = form.intent === value;
-                    return (
-                      <label
-                        key={value}
-                        className={`relative flex cursor-pointer items-center justify-center rounded px-4 py-2.5 text-center font-label text-label-md transition-colors duration-200 ${
-                          active
-                            ? "font-semibold text-on-primary"
-                            : "font-medium text-on-surface-variant hover:text-on-surface"
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="intent"
-                          value={value}
-                          checked={active}
-                          onChange={() => update("intent", value)}
-                          className="sr-only"
-                        />
-                        {active && (
-                          <motion.span
-                            layoutId="contact-intent-pill"
-                            transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                            className="absolute inset-0 rounded bg-primary"
-                            aria-hidden="true"
+          {/* 7/5 Split */}
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            {/* Left: Form Card (7 cols) */}
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              <form
+                className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface p-6 md:p-8"
+                noValidate
+                onSubmit={send}
+                ref={formRef}
+                aria-busy={sending}
+              >
+                <fieldset disabled={sending} className="border-0 p-0">
+                  <legend className="mb-2 font-label text-label-md font-medium text-on-surface">
+                    Enquiry type
+                  </legend>
+                  <div
+                    role="radiogroup"
+                    aria-label="Enquiry type"
+                    className="grid grid-cols-1 gap-1 rounded-lg border border-border-hairline bg-surface-secondary p-1 sm:grid-cols-2"
+                  >
+                    {(
+                      [
+                        ["employment", "Employment opportunity"],
+                        ["freelance", "Freelance project"],
+                      ] as const
+                    ).map(([value, label]) => {
+                      const active = form.intent === value;
+                      return (
+                        <label
+                          key={value}
+                          className={`relative flex cursor-pointer items-center justify-center rounded-md px-4 py-2.5 text-center font-label text-label-md transition-colors duration-150 ${
+                            active
+                              ? "font-medium text-on-primary"
+                              : "font-medium text-on-surface-muted hover:text-on-surface"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="intent"
+                            value={value}
+                            checked={active}
+                            onChange={() => update("intent", value)}
+                            className="sr-only"
                           />
-                        )}
-                        <span className="relative z-10">{label}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              {status && (
-                <div
-                  ref={statusRef}
-                  tabIndex={-1}
-                  role={status.ok ? "status" : "alert"}
-                  className={`rounded-lg border px-4 py-3 font-body text-body-sm ${
-                    status.ok
-                      ? "border-success/30 bg-success/10 text-success"
-                      : "border-error/30 bg-error/10 text-error"
-                  }`}
-                >
-                  {status.text}
-                </div>
-              )}
-
-              <fieldset disabled={sending} className="flex flex-col gap-5 border-0 p-0">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {field("name", "Your name", "text", true, "Elena Weber")}
-                  {field("email", "Email address", "email", true, "elena@company.at")}
-                </div>
-
-                {field("company", "Company or organisation", "text", false, "Alpen Analytics GmbH")}
-
-                {form.intent === "employment" ? (
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {field("role", "Role title", "text", false, "Senior BI Analyst")}
-                    {field("jobUrl", "Job description link", "url", false, "https://...")}
+                          {active && (
+                            <motion.span
+                              layoutId="contact-intent-pill"
+                              transition={{ type: "spring", stiffness: 440, damping: 34 }}
+                              className="absolute inset-0 rounded-md bg-primary"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="relative z-10">{label}</span>
+                        </label>
+                      );
+                    })}
                   </div>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div className="flex flex-col gap-1.5">
-                        <label
-                          htmlFor="service"
-                          className="font-label text-label-md font-medium text-on-surface"
-                        >
-                          Area of work{" "}
-                          <span className="font-body font-normal text-on-surface-variant">
-                            (optional)
-                          </span>
-                        </label>
-                        <select
-                          id="service"
-                          name="service"
-                          value={form.service}
-                          onChange={(event) => update("service", event.target.value)}
-                          className={inputBaseClass}
-                        >
-                          <option value="">Choose an area</option>
-                          {services.map((service) => (
-                            <option key={service.id} value={service.title}>
-                              {normalizePowerBi(service.title)}
-                            </option>
-                          ))}
-                          <option value="Something else">Something else</option>
-                        </select>
-                      </div>
+                </fieldset>
 
-                      <div className="flex flex-col gap-1.5">
-                        <label
-                          htmlFor="budget"
-                          className="font-label text-label-md font-medium text-on-surface"
-                        >
-                          Budget range{" "}
-                          <span className="font-body font-normal text-on-surface-variant">
-                            (optional)
-                          </span>
-                        </label>
-                        <select
-                          id="budget"
-                          name="budget"
-                          value={form.budget}
-                          onChange={(event) => update("budget", event.target.value)}
-                          className={inputBaseClass}
-                        >
-                          <option value="">Prefer to discuss</option>
-                          {budgetOptions.map((option) => (
-                            <option key={option.value} value={option.value}>
-                              {option.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    {field("timeline", "Expected timeline", "text", false, "e.g. Next 4–6 weeks")}
-                  </>
+                {status && (
+                  <div
+                    ref={statusRef}
+                    tabIndex={-1}
+                    role={status.ok ? "status" : "alert"}
+                    className={`rounded-lg border px-4 py-3 font-body text-body-sm ${
+                      status.ok
+                        ? "border-on-success-container/30 bg-success-container text-on-success-container"
+                        : "border-on-error-container/30 bg-error-container text-on-error-container"
+                    }`}
+                  >
+                    {status.text}
+                  </div>
                 )}
 
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="message"
-                    className="font-label text-label-md font-medium text-on-surface"
-                  >
-                    {form.intent === "employment"
-                      ? "Tell me about the opportunity"
-                      : "Tell me about the data problem"}
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    required
-                    minLength={10}
-                    maxLength={5000}
-                    placeholder={
-                      form.intent === "employment"
-                        ? "Share team context, location/remote setup, or key responsibilities..."
-                        : "Share your data sources, reporting goals, or current bottlenecks..."
-                    }
-                    value={form.message}
-                    onChange={(event) => update("message", event.target.value)}
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? "message-error" : "message-help"}
-                    className={`${inputBaseClass} ${errors.message ? "border-error focus:border-error focus:ring-error" : ""}`}
-                  />
-                  {errors.message ? (
-                    <p id="message-error" className="font-body text-body-sm text-error">
-                      {errors.message}
-                    </p>
+                <fieldset disabled={sending} className="flex flex-col gap-5 border-0 p-0">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    {field("name", "Your name", "text", true, "Elena Weber")}
+                    {field("email", "Email address", "email", true, "elena@company.at")}
+                  </div>
+
+                  {field("company", "Company or organisation", "text", false, "AlpenTech GmbH")}
+
+                  {form.intent === "employment" ? (
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      {field("role", "Role title", "text", false, "Senior BI Analyst")}
+                      {field("jobUrl", "Job description link", "url", false, "https://...")}
+                    </div>
                   ) : (
-                    <p id="message-help" className="font-body text-body-sm text-on-surface-variant">
-                      A short overview is enough. Please leave confidential datasets out of the
-                      enquiry.
-                    </p>
+                    <>
+                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="service"
+                            className="font-label text-label-md font-medium text-on-surface"
+                          >
+                            Area of work{" "}
+                            <span className="font-body font-normal text-on-surface-muted">
+                              (optional)
+                            </span>
+                          </label>
+                          <select
+                            id="service"
+                            name="service"
+                            value={form.service}
+                            onChange={(event) => update("service", event.target.value)}
+                            className={inputBaseClass}
+                          >
+                            <option value="">Choose an area</option>
+                            {services.map((service) => (
+                              <option key={service.id} value={service.title}>
+                                {normalizePowerBi(service.title)}
+                              </option>
+                            ))}
+                            <option value="Something else">Something else</option>
+                          </select>
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="budget"
+                            className="font-label text-label-md font-medium text-on-surface"
+                          >
+                            Budget range{" "}
+                            <span className="font-body font-normal text-on-surface-muted">
+                              (optional)
+                            </span>
+                          </label>
+                          <select
+                            id="budget"
+                            name="budget"
+                            value={form.budget}
+                            onChange={(event) => update("budget", event.target.value)}
+                            className={inputBaseClass}
+                          >
+                            <option value="">Prefer to discuss</option>
+                            {budgetOptions.map((option) => (
+                              <option key={option.value} value={option.value}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      {field("timeline", "Expected timeline", "text", false, "e.g. Next 4–6 weeks")}
+                    </>
                   )}
-                </div>
 
-                {/* Anti-spam honeypot: visually and semantically hidden */}
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="website">Website</label>
-                  <input
-                    id="website"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={form.website}
-                    onChange={(event) => update("website", event.target.value)}
-                  />
-                </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="message"
+                      className="font-label text-label-md font-medium text-on-surface"
+                    >
+                      {form.intent === "employment"
+                        ? "Tell me about the opportunity"
+                        : "Tell me about the data problem"}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={5}
+                      required
+                      minLength={10}
+                      maxLength={5000}
+                      placeholder={
+                        form.intent === "employment"
+                          ? "Share team context, location/remote setup, or key responsibilities..."
+                          : "Share your data sources, reporting goals, or current bottlenecks..."
+                      }
+                      value={form.message}
+                      onChange={(event) => update("message", event.target.value)}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "message-error" : "message-help"}
+                      className={`${inputBaseClass} ${errors.message ? "border-error focus:border-error focus:ring-error" : ""}`}
+                    />
+                    {errors.message ? (
+                      <p id="message-error" className="font-body text-body-sm text-error">
+                        {errors.message}
+                      </p>
+                    ) : (
+                      <p id="message-help" className="font-body text-body-sm text-on-surface-muted">
+                        A short overview is enough. Please leave confidential datasets out of the
+                        enquiry.
+                      </p>
+                    )}
+                  </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  {/* Anti-spam honeypot: visually and semantically hidden */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.website}
+                      onChange={(event) => update("website", event.target.value)}
+                    />
+                  </div>
+
                   <motion.button
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ scale: 0.99 }}
                     type="submit"
-                    className="inline-flex items-center justify-center rounded bg-primary px-6 py-3 font-label text-label-lg font-semibold text-on-primary transition-colors duration-200 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="w-full rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {sending ? "Sending…" : "Send enquiry"}
                   </motion.button>
-                  <a
-                    href="#privacy"
-                    className="font-mono text-mono-sm text-on-surface-variant transition-colors hover:text-accent"
-                  >
-                    How enquiries are handled
-                  </a>
-                </div>
-              </fieldset>
-            </form>
+                </fieldset>
+              </form>
+            </div>
 
-            {/* Right Column: Sticky Direct Contact Sidebar (5 cols) */}
+            {/* Right: Sticky Direct Channels & Calendly Sidebar (5 cols) */}
             <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-5">
-              <div className="flex flex-col gap-6 rounded-xl border border-outline bg-surface-container-low p-6 md:p-8">
-                {/* Direct Email with Copy-to-Clipboard */}
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
-                    Direct Email
+              <div className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface-secondary p-6 md:p-8">
+                <div className="flex flex-col gap-1">
+                  <span className="font-mono text-mono-sm uppercase text-accent">
+                    DIRECT CHANNELS
                   </span>
-                  <div className="flex items-center justify-between gap-3">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="truncate font-mono text-mono-md text-on-surface transition-colors hover:text-accent"
-                    >
-                      {profile.email}
-                    </a>
-                    <motion.button
-                      whileTap={{ scale: 0.95 }}
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-outline bg-surface text-on-surface transition-colors duration-200 hover:border-accent hover:text-accent"
-                    >
-                      {copiedEmail ? (
-                        <Check size={16} className="text-success" aria-hidden="true" />
-                      ) : (
-                        <Copy size={16} aria-hidden="true" />
-                      )}
-                    </motion.button>
-                  </div>
-                  {copiedEmail && (
-                    <span className="font-mono text-mono-sm text-success" role="status">
-                      Copied to clipboard
-                    </span>
-                  )}
+                  <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                    {profile.location} (CET)
+                  </h2>
                 </div>
 
-                {/* Timezone */}
-                <div className="flex flex-col gap-1 border-t border-outline pt-5">
-                  <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant">
-                    Location &amp; Timezone
-                  </span>
-                  <p className="font-body text-body-md text-on-surface">
-                    {profile.location} (Central European Time)
-                  </p>
-                </div>
-
-                {/* Warm-Tinted (#F5F3EE) Calendly Card (keeps Send enquiry as dominant CTA) */}
-                <div className="flex flex-col gap-4 rounded-xl border border-outline bg-surface-container p-6">
+                <div className="flex flex-col gap-4 border-t border-border-hairline pt-5">
                   <div className="flex flex-col gap-1">
-                    <h2 className="font-headline text-headline-sm font-medium text-on-surface">
-                      Prefer a conversation?
-                    </h2>
-                    <p className="font-body text-body-sm text-on-surface-variant">
-                      Book a 20-minute introductory call to discuss a role or reporting scope.
-                    </p>
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                      Direct Email
+                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="truncate font-mono text-mono-md text-on-surface transition-colors hover:text-accent"
+                      >
+                        {profile.email}
+                      </a>
+                      <motion.button
+                        whileTap={{ scale: 0.95 }}
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label="Copy email address"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline bg-surface text-on-surface transition-colors hover:border-accent hover:text-accent"
+                      >
+                        {copiedEmail ? (
+                          <Check
+                            size={15}
+                            className="text-on-success-container"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Copy size={15} aria-hidden="true" />
+                        )}
+                      </motion.button>
+                    </div>
+                    {copiedEmail && (
+                      <span
+                        className="font-mono text-mono-sm text-on-success-container"
+                        role="status"
+                      >
+                        Copied to clipboard
+                      </span>
+                    )}
                   </div>
-                  <motion.a
-                    whileTap={{ scale: 0.98 }}
-                    href={profile.calendar}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded border border-outline bg-surface-container-low px-4 py-2.5 font-label text-label-md font-semibold text-on-surface transition-colors duration-200 hover:border-accent hover:text-accent"
-                  >
-                    Choose a time on Calendly ↗
-                  </motion.a>
+
+                  <div className="flex flex-col gap-1">
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                      Local Timezone
+                    </span>
+                    <span className="font-mono text-mono-md text-on-surface tabular-nums">
+                      CET (UTC+1) · Mon–Fri 09:00–18:00
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                      Response SLA
+                    </span>
+                    <span className="font-mono text-mono-md text-on-surface">
+                      Within 24 business hours
+                    </span>
+                  </div>
                 </div>
 
-                {/* Quick Links */}
-                <div className="flex flex-wrap items-center gap-5 border-t border-outline pt-5">
+                <div className="flex flex-wrap items-center gap-4 border-t border-border-hairline pt-4">
                   <a
                     href={profile.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                    className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
                   >
                     LinkedIn ↗
                   </a>
@@ -470,47 +465,69 @@ function Contact() {
                     href={profile.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                    className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
                   >
                     GitHub ↗
                   </a>
                   <a
                     href={profile.resume}
                     download
-                    className="font-mono text-mono-md text-on-surface-variant transition-colors hover:text-accent"
+                    className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
                   >
                     Download CV
                   </a>
                 </div>
               </div>
+
+              {/* Calendly Card */}
+              <div className="flex flex-col gap-4 rounded-xl border border-border-hairline bg-surface p-6 md:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm text-on-accent-tint">
+                    CALENDLY
+                  </span>
+                  <span className="font-mono text-mono-sm text-on-surface-muted">30 MIN</span>
+                </div>
+                <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+                  Prefer a live walkthrough?
+                </h3>
+                <p className="font-body text-body-sm text-on-surface-muted">
+                  Book a 30-minute discovery or technical interview slot directly on my calendar.
+                </p>
+                <motion.a
+                  whileTap={{ scale: 0.98 }}
+                  href={profile.calendar}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center rounded-lg border border-border-hairline bg-surface px-4 py-2.5 font-label text-label-lg font-medium text-on-surface transition-colors hover:bg-surface-secondary"
+                >
+                  Choose a time on Calendly ↗
+                </motion.a>
+              </div>
             </aside>
           </div>
-        </section>
 
-        {/* Low-Profile #privacy Supabase Disclosure Block */}
-        <section id="privacy" className="mx-auto max-w-[1200px] px-6 pb-20 lg:px-8">
-          <div className="flex flex-col gap-3 rounded-xl border border-outline bg-surface-container p-6 md:p-8">
-            <span className="font-mono text-mono-sm uppercase tracking-wider text-accent">
-              Enquiry privacy
-            </span>
-            <p className="max-w-3xl font-body text-body-sm leading-relaxed text-on-surface-variant">
-              The form collects the contact details and message you provide so {profile.name} can
-              respond. Enquiries are stored using Supabase; access to enquiry records is restricted
-              to the website administrator and they are never displayed publicly.
-            </p>
-            <p className="max-w-3xl font-body text-body-sm leading-relaxed text-on-surface-variant">
-              To ask about an enquiry or request its deletion, email{" "}
-              <a
-                href={`mailto:${profile.email}`}
-                className="font-mono text-on-surface underline decoration-outline underline-offset-4 hover:text-accent"
-              >
-                {profile.email}
-              </a>
-              . Please do not include passwords, sensitive personal records, or confidential
-              datasets. Calendly and LinkedIn are external services with their own privacy policies.
-            </p>
-          </div>
-        </section>
+          {/* Privacy Disclosure Block (#privacy) */}
+          <section id="privacy" className="mt-14">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-border-hairline bg-surface-secondary p-6 md:p-8">
+              <span className="font-mono text-mono-sm uppercase text-accent">ENQUIRY PRIVACY</span>
+              <p className="max-w-3xl font-body text-body-sm text-on-surface-muted">
+                The form collects the contact details and message you provide so {profile.name} can
+                respond. Enquiries are stored using Supabase; access to enquiry records is
+                restricted to the website administrator and they are never displayed publicly.
+              </p>
+              <p className="max-w-3xl font-body text-body-sm text-on-surface-muted">
+                To ask about an enquiry or request its deletion, email{" "}
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-mono text-on-surface underline decoration-border-hairline underline-offset-4 hover:text-accent"
+                >
+                  {profile.email}
+                </a>
+                . Calendly and LinkedIn are external services with their own privacy policies.
+              </p>
+            </div>
+          </section>
+        </div>
       </main>
       <Footer />
     </>

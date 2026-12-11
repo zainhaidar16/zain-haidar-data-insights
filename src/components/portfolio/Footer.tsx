@@ -5,8 +5,8 @@ export function Footer() {
   const profile = useSiteContent();
 
   return (
-    <footer className="border-t border-obsidian-border bg-obsidian text-on-obsidian">
-      <div className="mx-auto max-w-[1200px] px-6 py-16 lg:px-8">
+    <footer className="border-t border-border-dark bg-surface-dark text-on-surface-dark">
+      <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="flex flex-col items-start gap-4 md:col-span-6">
             <Link
@@ -18,53 +18,53 @@ export function Footer() {
                 src="/brand/zain-haidar-logo-light.svg"
                 alt="Zain HAIDAR"
                 width="124"
-                height="36"
-                className="h-9 max-h-[36px] w-auto object-contain"
+                height="32"
+                className="h-8 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-sm font-body text-body-md text-obsidian-muted">
-              Clear analysis. Reliable reporting. {profile.location}
+            <p className="max-w-sm font-mono text-mono-sm text-on-surface-dark-muted">
+              {profile.location} (CET) · Data Analyst &amp; Power BI Specialist
             </p>
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-col gap-3 md:col-span-3">
-            <span className="font-mono text-mono-sm uppercase tracking-wider text-obsidian-muted">
+            <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-dark-muted">
               Explore
             </span>
             <Link
               to="/projects"
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Projects
             </Link>
             <Link
               to="/services"
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Services
             </Link>
             <Link
               to="/about"
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               About
             </Link>
             <Link
               to="/contact"
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Contact
             </Link>
           </nav>
 
           <div className="flex flex-col gap-3 md:col-span-3">
-            <span className="font-mono text-mono-sm uppercase tracking-wider text-obsidian-muted">
+            <span className="font-mono text-mono-sm uppercase tracking-wider text-on-surface-dark-muted">
               Connect
             </span>
             <a
               href={profile.resume}
               download
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Download CV
             </a>
@@ -72,7 +72,7 @@ export function Footer() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               GitHub ↗
             </a>
@@ -80,30 +80,38 @@ export function Footer() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               LinkedIn ↗
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="font-body text-body-md text-on-obsidian transition-colors duration-200 hover:text-accent-tint"
+              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Email Zain
             </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-obsidian-border pt-6 sm:flex-row">
-          <span className="font-mono text-mono-sm text-obsidian-muted">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border-dark pt-6 sm:flex-row">
+          <span className="font-mono text-mono-sm text-on-surface-dark-muted">
             © {new Date().getFullYear()} {profile.name}
           </span>
-          <Link
-            to="/contact"
-            hash="privacy"
-            className="font-mono text-mono-sm text-obsidian-muted transition-colors duration-200 hover:text-on-obsidian"
-          >
-            Enquiry privacy
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              to="/contact"
+              hash="privacy"
+              className="font-mono text-mono-sm text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+            >
+              Enquiry privacy
+            </Link>
+            <Link
+              to="/login"
+              className="font-mono text-mono-sm text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+            >
+              Studio Login
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
