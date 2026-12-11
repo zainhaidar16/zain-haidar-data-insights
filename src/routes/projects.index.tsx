@@ -6,7 +6,12 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
-import { FadeUp, normalizePowerBi, STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
+import {
+  AmbientGlassBackdrop,
+  FadeUp,
+  normalizePowerBi,
+  STUDIO_EASE,
+} from "@/components/portfolio/EditorialMotion";
 import { getProjectsPageData } from "@/lib/public-data.functions";
 import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/seo";
@@ -42,8 +47,9 @@ function Projects() {
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Crisp Header */}
-        <section className="border-b border-border-hairline py-12 lg:py-16">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="relative overflow-hidden border-b border-border-hairline py-12 lg:py-16">
+          <AmbientGlassBackdrop />
+          <div className="relative mx-auto max-w-7xl px-6">
             <FadeUp className="flex max-w-2xl flex-col gap-3">
               <span className="font-mono text-mono-sm uppercase text-accent">
                 ARCHIVE · {projects.length} CASE STUDIES

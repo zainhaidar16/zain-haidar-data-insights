@@ -1,4 +1,4 @@
-import { FadeUp } from "./EditorialMotion";
+import { FadeUp, SpotlightCard } from "./EditorialMotion";
 
 const steps = [
   {
@@ -30,16 +30,18 @@ const steps = [
 
 export function DataWorkflow() {
   return (
-    <ol className="m-0 grid list-none grid-cols-1 divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface p-0 md:grid-cols-5 md:divide-x md:divide-y-0">
+    <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-5">
       {steps.map((step, i) => (
-        <FadeUp key={step.title} delay={i * 0.05} className="list-none">
-          <li className="flex h-full flex-col gap-2 p-6">
-            <span className="font-mono text-mono-sm text-accent">{step.num}</span>
-            <h3 className="font-headline text-headline-sm font-medium text-on-surface">
-              {step.title}
-            </h3>
-            <p className="font-body text-body-sm text-on-surface-muted">{step.copy}</p>
-          </li>
+        <FadeUp key={step.title} delay={i * 0.06} className="list-none">
+          <SpotlightCard className="h-full transition-transform duration-200 hover:scale-[1.02]">
+            <li className="flex h-full flex-col gap-2 p-6">
+              <span className="font-mono text-mono-sm text-accent">{step.num}</span>
+              <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+                {step.title}
+              </h3>
+              <p className="font-body text-body-sm text-on-surface-muted">{step.copy}</p>
+            </li>
+          </SpotlightCard>
         </FadeUp>
       ))}
     </ol>

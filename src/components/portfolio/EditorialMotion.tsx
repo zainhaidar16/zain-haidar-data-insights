@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   motion,
   useInView,
+  useMotionTemplate,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -21,6 +23,111 @@ export const STUDIO_VIEWPORT = {
 export function normalizePowerBi(value?: string | null): string {
   if (!value) return "";
   return value.replace(/\bMicrosoft\s+Power\s+BI\b/gi, "Power BI");
+}
+
+/** Subtle ambient radial gradient (#EFF6FF / #F4F4F5) so frosted glass cards catch light & depth. */
+export function AmbientGlassBackdrop({
+  variant = "light",
+  className = "",
+}: {
+  variant?: "light" | "dark";
+  className?: string;
+}) {
+  if (variant === "dark") {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      >
+        <div
+          className="absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-30 blur-3xl"
+          style={{
+            background: "radial-gradient(circle, rgba(37, 99, 235, 0.55) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
+          style={{
+            background: "radial-gradient(circle, rgba(96, 165, 250, 0.4) 0%, transparent 70%)",
+          }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+    >
+      <div
+        className="absolute left-1/2 top-0 h-[420px] w-[780px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-90 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(239, 246, 255, 0.95) 0%, rgba(244, 244, 245, 0.6) 45%, transparent 75%)",
+        }}
+      />
+      <div
+        className="absolute -right-32 top-1/3 h-80 w-80 rounded-full opacity-70 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(239, 246, 255, 0.4) 50%, transparent 75%)",
+        }}
+      />
+    </div>
+  );
+}
+
+/** Reusable cursor-tracking Precision Cobalt spotlight wrapper with frosted glassmorphism & tactile lift. */
+export function SpotlightCard({
+  children,
+  className = "",
+  variant = "light",
+  disableLift = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  variant?: "light" | "dark";
+  disableLift?: boolean;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const mouseX = useMotionValue(-300);
+  const mouseY = useMotionValue(-300);
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
+  const spotlightColor =
+    variant === "dark" ? "rgba(96, 165, 250, 0.14)" : "rgba(37, 99, 235, 0.08)";
+
+  const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
+
+  const baseStyles =
+    variant === "dark"
+      ? "bg-zinc-900/70 backdrop-blur-md border border-white/10 hover:border-accent/50"
+      : "bg-white/75 backdrop-blur-md border border-zinc-200/80 hover:border-accent/40 hover:shadow-[0_12px_32px_-12px_rgba(37,99,235,0.16)]";
+
+  return (
+    <motion.div
+      onMouseMove={handleMouseMove}
+      whileHover={disableLift || prefersReducedMotion ? undefined : { y: -3 }}
+      transition={{ duration: 0.22, ease: STUDIO_EASE }}
+      className={`group/spotlight relative overflow-hidden rounded-xl transition-[border-color,box-shadow] duration-200 ${baseStyles} ${className}`}
+    >
+      {!prefersReducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background }}
+          className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover/spotlight:opacity-100"
+        />
+      )}
+      <div className="relative z-10 h-full w-full">{children}</div>
+    </motion.div>
+  );
 }
 
 /** 2px Precision Cobalt (#2563EB) reading/scroll progress hairline pinned below sticky header. */
@@ -68,7 +175,7 @@ interface FadeUpProps extends HTMLMotionProps<"div"> {
 export function FadeUp({
   children,
   delay = 0,
-  y = 16,
+  y = 18,
   className = "",
   ...rest
 }: FadeUpProps) {
@@ -101,7 +208,7 @@ export function HeroShowcaseParallax({
     offset: ["start end", "end start"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], [14, -14]);
+  const y = useTransform(scrollYProgress, [0, 1], [16, -16]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.985, 1, 0.99]);
 
   return (

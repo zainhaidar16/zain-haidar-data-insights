@@ -33,25 +33,25 @@ export function Footer() {
             </span>
             <Link
               to="/projects"
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Projects
             </Link>
             <Link
               to="/services"
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Services
             </Link>
             <Link
               to="/about"
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               About
             </Link>
             <Link
               to="/contact"
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Contact
             </Link>
@@ -64,7 +64,7 @@ export function Footer() {
             <a
               href={profile.resume}
               download
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Download CV
             </a>
@@ -72,7 +72,7 @@ export function Footer() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               GitHub ↗
             </a>
@@ -80,13 +80,13 @@ export function Footer() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               LinkedIn ↗
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+              className="editorial-link w-fit font-label text-label-md text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
             >
               Email Zain
             </a>
@@ -97,21 +97,13 @@ export function Footer() {
           <span className="font-mono text-mono-sm text-on-surface-dark-muted">
             © {new Date().getFullYear()} {profile.name}
           </span>
-          <div className="flex items-center gap-6">
-            <Link
-              to="/contact"
-              hash="privacy"
-              className="font-mono text-mono-sm text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
-            >
-              Enquiry privacy
-            </Link>
-            <Link
-              to="/login"
-              className="font-mono text-mono-sm text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
-            >
-              Studio Login
-            </Link>
-          </div>
+          <Link
+            to="/contact"
+            hash="privacy"
+            className="font-mono text-mono-sm text-on-surface-dark-muted transition-colors duration-150 hover:text-on-surface-dark"
+          >
+            Enquiry privacy
+          </Link>
         </div>
       </div>
     </footer>

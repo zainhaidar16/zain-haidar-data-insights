@@ -6,7 +6,12 @@ import { Check, Copy } from "lucide-react";
 import { z } from "zod";
 import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
-import { FadeUp, normalizePowerBi } from "@/components/portfolio/EditorialMotion";
+import {
+  AmbientGlassBackdrop,
+  FadeUp,
+  normalizePowerBi,
+  SpotlightCard,
+} from "@/components/portfolio/EditorialMotion";
 import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/seo";
 import { enquirySchema, budgetOptions, type Enquiry } from "@/lib/enquiry";
@@ -157,8 +162,13 @@ function Contact() {
   return (
     <>
       <Header />
-      <main id="main-content" tabIndex={-1} className="flex-1 py-14 lg:py-16">
-        <div className="mx-auto max-w-7xl px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative flex-1 overflow-hidden py-14 lg:py-16"
+      >
+        <AmbientGlassBackdrop />
+        <div className="relative mx-auto max-w-7xl px-6">
           <FadeUp className="mb-12 flex max-w-2xl flex-col gap-3">
             <span className="font-mono text-mono-sm uppercase text-accent">GET IN TOUCH</span>
             <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface md:text-display-lg">
@@ -174,13 +184,14 @@ function Contact() {
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left: Form Card (7 cols) */}
             <div className="flex flex-col gap-4 lg:col-span-7">
-              <form
-                className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface p-6 md:p-8"
-                noValidate
-                onSubmit={send}
-                ref={formRef}
-                aria-busy={sending}
-              >
+              <SpotlightCard disableLift className="p-6 md:p-8">
+                <form
+                  className="flex flex-col gap-6"
+                  noValidate
+                  onSubmit={send}
+                  ref={formRef}
+                  aria-busy={sending}
+                >
                 <fieldset disabled={sending} className="border-0 p-0">
                   <legend className="mb-2 font-label text-label-md font-medium text-on-surface">
                     Enquiry type
@@ -371,6 +382,7 @@ function Contact() {
                   </div>
 
                   <motion.button
+                    whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     className="w-full rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -379,130 +391,136 @@ function Contact() {
                   </motion.button>
                 </fieldset>
               </form>
+              </SpotlightCard>
             </div>
 
             {/* Right: Sticky Direct Channels & Calendly Sidebar (5 cols) */}
             <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-5">
-              <div className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface-secondary p-6 md:p-8">
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono text-mono-sm uppercase text-accent">
-                    DIRECT CHANNELS
-                  </span>
-                  <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                    {profile.location} (CET)
-                  </h2>
-                </div>
-
-                <div className="flex flex-col gap-4 border-t border-border-hairline pt-5">
+              <SpotlightCard disableLift className="p-6 md:p-8">
+                <div className="flex flex-col gap-6">
                   <div className="flex flex-col gap-1">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      Direct Email
+                    <span className="font-mono text-mono-sm uppercase text-accent">
+                      DIRECT CHANNELS
                     </span>
-                    <div className="flex items-center justify-between gap-2">
-                      <a
-                        href={`mailto:${profile.email}`}
-                        className="truncate font-mono text-mono-md text-on-surface transition-colors hover:text-accent"
-                      >
-                        {profile.email}
-                      </a>
-                      <motion.button
-                        whileTap={{ scale: 0.95 }}
-                        type="button"
-                        onClick={handleCopyEmail}
-                        aria-label="Copy email address"
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline bg-surface text-on-surface transition-colors hover:border-accent hover:text-accent"
-                      >
-                        {copiedEmail ? (
-                          <Check
-                            size={15}
-                            className="text-on-success-container"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <Copy size={15} aria-hidden="true" />
-                        )}
-                      </motion.button>
-                    </div>
-                    {copiedEmail && (
-                      <span
-                        className="font-mono text-mono-sm text-on-success-container"
-                        role="status"
-                      >
-                        Copied to clipboard
+                    <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                      {profile.location} (CET)
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-col gap-4 border-t border-border-hairline pt-5">
+                    <div className="flex flex-col gap-1">
+                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                        Direct Email
                       </span>
-                    )}
+                      <div className="flex items-center justify-between gap-2">
+                        <a
+                          href={`mailto:${profile.email}`}
+                          className="truncate font-mono text-mono-md text-on-surface transition-colors hover:text-accent"
+                        >
+                          {profile.email}
+                        </a>
+                        <motion.button
+                          whileTap={{ scale: 0.95 }}
+                          type="button"
+                          onClick={handleCopyEmail}
+                          aria-label="Copy email address"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline bg-surface text-on-surface transition-colors hover:border-accent hover:text-accent"
+                        >
+                          {copiedEmail ? (
+                            <Check
+                              size={15}
+                              className="text-on-success-container"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Copy size={15} aria-hidden="true" />
+                          )}
+                        </motion.button>
+                      </div>
+                      {copiedEmail && (
+                        <span
+                          className="font-mono text-mono-sm text-on-success-container"
+                          role="status"
+                        >
+                          Copied to clipboard
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                        Local Timezone
+                      </span>
+                      <span className="font-mono text-mono-md text-on-surface tabular-nums">
+                        CET (UTC+1) · Mon–Fri 09:00–18:00
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                        Response SLA
+                      </span>
+                      <span className="font-mono text-mono-md text-on-surface">
+                        Within 24 business hours
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      Local Timezone
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface tabular-nums">
-                      CET (UTC+1) · Mon–Fri 09:00–18:00
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-1">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      Response SLA
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface">
-                      Within 24 business hours
-                    </span>
+                  <div className="flex flex-wrap items-center gap-4 border-t border-border-hairline pt-4">
+                    <a
+                      href={profile.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
+                    >
+                      LinkedIn ↗
+                    </a>
+                    <a
+                      href={profile.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
+                    >
+                      GitHub ↗
+                    </a>
+                    <a
+                      href={profile.resume}
+                      download
+                      className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
+                    >
+                      Download CV
+                    </a>
                   </div>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-4 border-t border-border-hairline pt-4">
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
-                  >
-                    LinkedIn ↗
-                  </a>
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
-                  >
-                    GitHub ↗
-                  </a>
-                  <a
-                    href={profile.resume}
-                    download
-                    className="font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
-                  >
-                    Download CV
-                  </a>
-                </div>
-              </div>
+              </SpotlightCard>
 
               {/* Calendly Card */}
-              <div className="flex flex-col gap-4 rounded-xl border border-border-hairline bg-surface p-6 md:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm text-on-accent-tint">
-                    CALENDLY
-                  </span>
-                  <span className="font-mono text-mono-sm text-on-surface-muted">30 MIN</span>
+              <SpotlightCard className="p-6 md:p-8">
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm text-on-accent-tint">
+                      CALENDLY
+                    </span>
+                    <span className="font-mono text-mono-sm text-on-surface-muted">30 MIN</span>
+                  </div>
+                  <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+                    Prefer a live walkthrough?
+                  </h3>
+                  <p className="font-body text-body-sm text-on-surface-muted">
+                    Book a 30-minute discovery or technical interview slot directly on my calendar.
+                  </p>
+                  <motion.a
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    href={profile.calendar}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center rounded-lg border border-border-hairline bg-white/80 px-4 py-2.5 font-label text-label-lg font-medium text-on-surface backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Choose a time on Calendly ↗
+                  </motion.a>
                 </div>
-                <h3 className="font-headline text-headline-sm font-medium text-on-surface">
-                  Prefer a live walkthrough?
-                </h3>
-                <p className="font-body text-body-sm text-on-surface-muted">
-                  Book a 30-minute discovery or technical interview slot directly on my calendar.
-                </p>
-                <motion.a
-                  whileTap={{ scale: 0.98 }}
-                  href={profile.calendar}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-lg border border-border-hairline bg-surface px-4 py-2.5 font-label text-label-lg font-medium text-on-surface transition-colors hover:bg-surface-secondary"
-                >
-                  Choose a time on Calendly ↗
-                </motion.a>
-              </div>
+              </SpotlightCard>
             </aside>
           </div>
 

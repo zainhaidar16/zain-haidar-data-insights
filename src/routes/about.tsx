@@ -6,10 +6,12 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import {
+  AmbientGlassBackdrop,
   FadeUp,
   normalizePowerBi,
   ScrollProgressBar,
   SectionDivider,
+  SpotlightCard,
 } from "@/components/portfolio/EditorialMotion";
 import { getAboutPageData } from "@/lib/public-data.functions";
 import { useSiteContent } from "@/lib/site-content";
@@ -189,70 +191,80 @@ function About() {
         </section>
 
         {/* Core Daily Stack vs Supporting Stack */}
-        <section className="border-b border-border-hairline py-16 lg:py-20">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2">
-            <FadeUp className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface p-6 lg:p-8">
-              <div className="flex items-center justify-between border-b border-border-hairline pb-4">
-                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                  Core Daily Stack
-                </h2>
-                <span className="font-mono text-mono-sm text-accent">PRIMARY</span>
-              </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {(coreSkills.length
-                  ? coreSkills.map((s) => ({
-                      name: normalizePowerBi(s.name),
-                      cat: normalizePowerBi(s.category),
-                    }))
-                  : [
-                      { name: "Power BI", cat: "Service, Desktop, RLS" },
-                      { name: "DAX & Power Query", cat: "Semantic Modeling" },
-                      { name: "SQL", cat: "PostgreSQL, T-SQL" },
-                      { name: "Python", cat: "Pandas, ETL" },
-                    ]
-                ).map((item) => (
-                  <div
-                    key={item.name}
-                    className="rounded-lg border border-border-hairline bg-surface-secondary p-4"
-                  >
-                    <span className="block font-mono text-mono-md font-medium text-on-surface">
-                      {item.name}
-                    </span>
-                    <span className="font-body text-body-sm text-on-surface-muted">{item.cat}</span>
+        <section className="relative overflow-hidden border-b border-border-hairline py-16 lg:py-20">
+          <AmbientGlassBackdrop />
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-2">
+            <FadeUp>
+              <SpotlightCard disableLift className="h-full p-6 lg:p-8">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center justify-between border-b border-border-hairline pb-4">
+                    <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                      Core Daily Stack
+                    </h2>
+                    <span className="font-mono text-mono-sm text-accent">PRIMARY</span>
                   </div>
-                ))}
-              </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {(coreSkills.length
+                      ? coreSkills.map((s) => ({
+                          name: normalizePowerBi(s.name),
+                          cat: normalizePowerBi(s.category),
+                        }))
+                      : [
+                          { name: "Power BI", cat: "Service, Desktop, RLS" },
+                          { name: "DAX & Power Query", cat: "Semantic Modeling" },
+                          { name: "SQL", cat: "PostgreSQL, T-SQL" },
+                          { name: "Python", cat: "Pandas, ETL" },
+                        ]
+                    ).map((item) => (
+                      <div
+                        key={item.name}
+                        className="rounded-lg border border-border-hairline bg-surface-secondary/80 p-4 transition-all duration-150 hover:scale-[1.02] hover:border-accent/40"
+                      >
+                        <span className="block font-mono text-mono-md font-medium text-on-surface">
+                          {item.name}
+                        </span>
+                        <span className="font-body text-body-sm text-on-surface-muted">
+                          {item.cat}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </SpotlightCard>
             </FadeUp>
 
-            <FadeUp
-              delay={0.08}
-              className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface p-6 lg:p-8"
-            >
-              <div className="flex items-center justify-between border-b border-border-hairline pb-4">
-                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                  Supporting Stack
-                </h2>
-                <span className="font-mono text-mono-sm text-on-surface-muted">INFRA &amp; OPS</span>
-              </div>
-              <div className="flex flex-col gap-5">
-                {supportingGroups.map(([category, items]) => (
-                  <div key={category} className="flex flex-col gap-2">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      {normalizePowerBi(category)}
+            <FadeUp delay={0.08}>
+              <SpotlightCard disableLift className="h-full p-6 lg:p-8">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center justify-between border-b border-border-hairline pb-4">
+                    <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                      Supporting Stack
+                    </h2>
+                    <span className="font-mono text-mono-sm text-on-surface-muted">
+                      INFRA &amp; OPS
                     </span>
-                    <div className="flex flex-wrap gap-2">
-                      {items.map((item) => (
-                        <span
-                          key={item.id}
-                          className="rounded border border-border-hairline bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm text-on-surface"
-                        >
-                          {normalizePowerBi(item.name)}
-                        </span>
-                      ))}
-                    </div>
                   </div>
-                ))}
-              </div>
+                  <div className="flex flex-col gap-5">
+                    {supportingGroups.map(([category, items]) => (
+                      <div key={category} className="flex flex-col gap-2">
+                        <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                          {normalizePowerBi(category)}
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {items.map((item) => (
+                            <span
+                              key={item.id}
+                              className="rounded border border-border-hairline bg-surface-secondary/80 px-2.5 py-1 font-mono text-mono-sm text-on-surface transition-all duration-150 hover:scale-[1.02] hover:border-accent/40"
+                            >
+                              {normalizePowerBi(item.name)}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </SpotlightCard>
             </FadeUp>
           </div>
         </section>

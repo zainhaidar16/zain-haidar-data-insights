@@ -8,10 +8,12 @@ import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
 import {
+  AmbientGlassBackdrop,
   FadeUp,
   normalizePowerBi,
   ScrollProgressBar,
   SectionDivider,
+  SpotlightCard,
   STUDIO_EASE,
 } from "@/components/portfolio/EditorialMotion";
 import { getProjectsPageData, getServiceDetailData } from "@/lib/public-data.functions";
@@ -106,8 +108,9 @@ function ServiceDetail() {
         </div>
 
         {/* Hero with Single Dominant Primary CTA */}
-        <section className="border-b border-border-hairline">
-          <div className="mx-auto max-w-7xl px-6 pb-12 pt-4">
+        <section className="relative overflow-hidden border-b border-border-hairline">
+          <AmbientGlassBackdrop />
+          <div className="relative mx-auto max-w-7xl px-6 pb-12 pt-4">
             <FadeUp className="flex max-w-3xl flex-col items-start gap-5">
               <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm uppercase text-on-accent-tint">
                 Freelance service
@@ -268,87 +271,90 @@ function ServiceDetail() {
 
             {/* Right: Sticky Service Snapshot Card (5 cols) */}
             <aside className="lg:sticky lg:top-24 lg:col-span-5">
-              <div className="flex flex-col gap-6 rounded-xl border border-border-hairline bg-surface-secondary p-6 md:p-8">
-                <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                  Service snapshot
-                </h2>
+              <SpotlightCard disableLift className="p-6 md:p-8">
+                <div className="flex flex-col gap-6">
+                  <h2 className="font-headline text-headline-md font-semibold text-on-surface">
+                    Service snapshot
+                  </h2>
 
-                <div className="divide-y divide-border-hairline border-y border-border-hairline">
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      Typical Timeline
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface tabular-nums">
-                      2–4 Weeks
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      Engagement Format
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface">
-                      Fixed-scope / Retainer
-                    </span>
-                  </div>
-                </div>
-
-                {!!s.technologies?.length && (
-                  <div className="flex flex-col gap-2.5">
-                    <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                      Core Stack
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {s.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded border border-border-hairline bg-surface px-2.5 py-1 font-mono text-mono-sm text-on-surface"
-                        >
-                          {normalizePowerBi(tech)}
-                        </span>
-                      ))}
+                  <div className="divide-y divide-border-hairline border-y border-border-hairline">
+                    <div className="flex items-center justify-between gap-4 py-3.5">
+                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                        Typical Timeline
+                      </span>
+                      <span className="font-mono text-mono-md text-on-surface tabular-nums">
+                        2–4 Weeks
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 py-3.5">
+                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                        Engagement Format
+                      </span>
+                      <span className="font-mono text-mono-md text-on-surface">
+                        Fixed-scope / Retainer
+                      </span>
                     </div>
                   </div>
-                )}
 
-                <p className="font-body text-body-sm text-on-surface-muted">
-                  Timing and price depend on the data sources, their condition, and the agreed
-                  deliverables. Scope is confirmed before work begins.
-                </p>
+                  {!!s.technologies?.length && (
+                    <div className="flex flex-col gap-2.5">
+                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                        Core Stack
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {s.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded border border-border-hairline bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm text-on-surface transition-all duration-150 hover:scale-[1.02] hover:border-accent/40"
+                          >
+                            {normalizePowerBi(tech)}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
-                <div className="flex flex-col gap-3 pt-1">
-                  <motion.a
-                    whileTap={{ scale: 0.98 }}
-                    href={profile.calendar}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center rounded-lg border border-border-hairline bg-surface px-4 py-2.5 font-label text-label-md font-medium text-on-surface transition-colors duration-150 hover:border-accent hover:text-accent"
-                  >
-                    Book a 20-min call on Calendly ↗
-                  </motion.a>
+                  <p className="font-body text-body-sm text-on-surface-muted">
+                    Timing and price depend on the data sources, their condition, and the agreed
+                    deliverables. Scope is confirmed before work begins.
+                  </p>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center justify-center gap-2 py-1 font-mono text-mono-sm text-on-surface-muted transition-colors duration-150 hover:text-accent"
-                  >
-                    {copied ? (
-                      <>
-                        <Check
-                          size={14}
-                          className="text-on-success-container"
-                          aria-hidden="true"
-                        />
-                        <span className="text-on-success-container">Copied {profile.email}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={14} aria-hidden="true" />
-                        <span>{profile.email}</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex flex-col gap-3 pt-1">
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      href={profile.calendar}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center rounded-lg border border-border-hairline bg-white/80 px-4 py-2.5 font-label text-label-md font-medium text-on-surface backdrop-blur-sm transition-colors duration-150 hover:border-accent hover:text-accent"
+                    >
+                      Book a 20-min call on Calendly ↗
+                    </motion.a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center justify-center gap-2 py-1 font-mono text-mono-sm text-on-surface-muted transition-colors duration-150 hover:text-accent"
+                    >
+                      {copied ? (
+                        <>
+                          <Check
+                            size={14}
+                            className="text-on-success-container"
+                            aria-hidden="true"
+                          />
+                          <span className="text-on-success-container">Copied {profile.email}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={14} aria-hidden="true" />
+                          <span>{profile.email}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </SpotlightCard>
             </aside>
           </div>
         </section>

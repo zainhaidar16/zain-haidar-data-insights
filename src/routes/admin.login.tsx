@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
-import { STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
+import { AmbientGlassBackdrop, STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
 import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/login")({
@@ -55,13 +55,14 @@ function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface-secondary px-6 py-16">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16">
+      <AmbientGlassBackdrop />
       <motion.section
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: STUDIO_EASE }}
+        transition={{ duration: 0.4, ease: STUDIO_EASE }}
         aria-labelledby="login-heading"
-        className="flex w-full max-w-[420px] flex-col gap-6 rounded-xl border border-zinc-200/90 bg-white/90 p-8 shadow-[0_4px_20px_-2px_rgba(9,9,11,0.06)] backdrop-blur-md"
+        className="relative z-10 flex w-full max-w-[420px] flex-col gap-6 rounded-xl border border-zinc-200/80 bg-white/75 p-8 shadow-[0_8px_32px_-8px_rgba(9,9,11,0.08)] backdrop-blur-md"
       >
         <div className="flex flex-col items-start gap-2">
           <Link to="/" aria-label="Zain Haidar, home">

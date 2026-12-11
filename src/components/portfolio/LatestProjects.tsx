@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/api";
-import { STUDIO_EASE, normalizePowerBi } from "./EditorialMotion";
+import { STUDIO_EASE, SpotlightCard, normalizePowerBi } from "./EditorialMotion";
 
 export function ProjectCard({
   project,
@@ -26,81 +26,83 @@ export function ProjectCard({
       transition={{ duration: 0.3, ease: STUDIO_EASE }}
       className="h-full"
     >
-      <Link
-        to="/projects/$slug"
-        params={{ slug: project.slug }}
-        className="group flex h-full flex-col overflow-hidden rounded-xl border border-border-hairline bg-surface transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-accent hover:shadow-[0_8px_24px_-8px_rgba(37,99,235,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <div className="aspect-[16/10] w-full overflow-hidden border-b border-border-hairline bg-surface-secondary">
-          {project.image_url ? (
-            <img
-              src={project.image_url}
-              srcSet={project.image_srcset}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-              alt={title}
-              width="640"
-              height="400"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-surface-secondary font-mono text-mono-sm text-on-surface-muted">
-              {category}
-            </div>
-          )}
-        </div>
-
-        <div className={`flex flex-1 flex-col justify-between gap-4 ${compact ? "p-5" : "p-6"}`}>
-          <div className="flex flex-col gap-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <span
-                className={`rounded px-2 py-0.5 font-mono text-mono-sm uppercase ${
-                  isPowerBi
-                    ? "bg-accent-tint text-on-accent-tint"
-                    : "bg-surface-secondary text-on-draft-container"
-                }`}
-              >
+      <SpotlightCard className="h-full">
+        <Link
+          to="/projects/$slug"
+          params={{ slug: project.slug }}
+          className="group flex h-full flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <div className="aspect-[16/10] w-full overflow-hidden border-b border-border-hairline bg-surface-secondary">
+            {project.image_url ? (
+              <img
+                src={project.image_url}
+                srcSet={project.image_srcset}
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                alt={title}
+                width="640"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-surface-secondary font-mono text-mono-sm text-on-surface-muted">
                 {category}
-              </span>
-              {project.metrics?.[0]?.value && (
-                <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
-                  {project.metrics[0].value}
-                </span>
-              )}
-            </div>
-
-            <h3 className="font-headline text-headline-sm font-medium text-on-surface transition-colors duration-150 group-hover:text-accent">
-              {title}
-            </h3>
-
-            {summary && (
-              <p
-                className={`font-body text-body-sm text-on-surface-muted text-pretty ${
-                  compact ? "line-clamp-1" : "line-clamp-2"
-                }`}
-              >
-                {summary}
-              </p>
+              </div>
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-2 border-t border-border-hairline pt-3">
-            <span className="truncate font-mono text-mono-sm text-on-surface-muted">
-              {project.technologies
-                ?.slice(0, 3)
-                .map((t) => normalizePowerBi(t))
-                .join(" · ") || "Read case study"}
-            </span>
-            <span
-              className="shrink-0 font-mono text-mono-sm text-on-surface-muted transition-transform duration-200 ease-out group-hover:translate-x-[3px] group-hover:text-accent"
-              aria-hidden="true"
-            >
-              →
-            </span>
+          <div className={`flex flex-1 flex-col justify-between gap-4 ${compact ? "p-5" : "p-6"}`}>
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`rounded px-2 py-0.5 font-mono text-mono-sm uppercase ${
+                    isPowerBi
+                      ? "bg-accent-tint text-on-accent-tint"
+                      : "bg-surface-secondary text-on-draft-container"
+                  }`}
+                >
+                  {category}
+                </span>
+                {project.metrics?.[0]?.value && (
+                  <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                    {project.metrics[0].value}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="font-headline text-headline-sm font-medium text-on-surface transition-colors duration-150 group-hover:text-accent">
+                {title}
+              </h3>
+
+              {summary && (
+                <p
+                  className={`font-body text-body-sm text-on-surface-muted text-pretty ${
+                    compact ? "line-clamp-1" : "line-clamp-2"
+                  }`}
+                >
+                  {summary}
+                </p>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 border-t border-border-hairline pt-3">
+              <span className="truncate font-mono text-mono-sm text-on-surface-muted">
+                {project.technologies
+                  ?.slice(0, 3)
+                  .map((t) => normalizePowerBi(t))
+                  .join(" · ") || "Read case study"}
+              </span>
+              <span
+                className="shrink-0 font-mono text-mono-sm text-on-surface-muted transition-transform duration-200 ease-out group-hover:translate-x-[4px] group-hover:text-accent"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </div>
           </div>
-        </div>
-      </Link>
+        </Link>
+      </SpotlightCard>
     </motion.article>
   );
 }
@@ -121,7 +123,7 @@ export function LatestProjects({
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-border-hairline bg-surface p-8">
+        <div className="rounded-xl border border-border-hairline bg-white/75 p-8 backdrop-blur-md">
           <h3 className="font-headline text-headline-sm font-medium text-on-surface">
             {unavailable ? "Projects are temporarily unavailable" : "More work will be added here"}
           </h3>

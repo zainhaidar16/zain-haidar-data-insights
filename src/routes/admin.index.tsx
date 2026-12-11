@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { getDashboardStats, getRecentLeads, DashboardStats, Lead } from "@/lib/adminApi";
+import { FadeUp, SpotlightCard } from "@/components/portfolio/EditorialMotion";
 import { AlertCircle } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
@@ -126,7 +127,7 @@ function AdminDashboardIndex() {
   return (
     <div className="flex flex-col gap-8">
       {/* Action Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <FadeUp className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="font-headline text-headline-sm font-medium text-on-surface">
             Studio telemetry
@@ -138,7 +139,7 @@ function AdminDashboardIndex() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             to="/admin/leads"
-            className="rounded-lg border border-border-hairline bg-surface px-4 py-2 font-label text-label-md font-medium text-on-surface transition-colors hover:bg-surface-secondary"
+            className="rounded-lg border border-border-hairline bg-white/80 px-4 py-2 font-label text-label-md font-medium text-on-surface backdrop-blur-sm transition-colors hover:border-accent/40 hover:bg-white"
           >
             Open enquiries
           </Link>
@@ -149,7 +150,7 @@ function AdminDashboardIndex() {
             Manage projects
           </Link>
         </div>
-      </div>
+      </FadeUp>
 
       {error && (
         <div
@@ -161,41 +162,53 @@ function AdminDashboardIndex() {
         </div>
       )}
 
-      {/* Compact 3x2 KPI Grid */}
+      {/* Compact 3x2 KPI Grid with SpotlightCard */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {metrics.map((m) => (
-          <Link
-            key={m.label}
-            to={m.href}
-            className="group flex items-center justify-between rounded-xl border border-border-hairline bg-surface p-6 transition-all duration-150 hover:border-accent"
-          >
-            <div>
-              <span className="block font-label text-label-sm text-on-surface-muted">
-                {m.label}
-              </span>
-              <span
-                className={`mt-1 block font-mono text-mono-lg font-semibold tabular-nums ${m.valueClass}`}
-              >
-                {m.value}
-              </span>
-            </div>
-            <span className={`rounded-full px-2.5 py-1 font-mono text-mono-sm ${m.badgeClass}`}>
-              {m.badge}
-            </span>
-          </Link>
+        {metrics.map((m, idx) => (
+          <FadeUp key={m.label} delay={idx * 0.06}>
+            <SpotlightCard>
+              <Link to={m.href} className="group flex items-center justify-between p-6">
+                <div>
+                  <span className="block font-label text-label-sm text-on-surface-muted">
+                    {m.label}
+                  </span>
+                  <span
+                    className={`mt-1 block font-mono text-mono-lg font-semibold tabular-nums ${m.valueClass}`}
+                  >
+                    {m.value}
+                  </span>
+                </div>
+                <span
+                  className={`rounded-full px-2.5 py-1 font-mono text-mono-sm ${m.badgeClass}`}
+                >
+                  {m.badge}
+                </span>
+              </Link>
+            </SpotlightCard>
+          </FadeUp>
         ))}
       </div>
 
       {/* Padded Recent Enquiries Table */}
-      <div className="overflow-hidden rounded-xl border border-border-hairline bg-surface">
-        <div className="flex items-center justify-between border-b border-border-hairline px-6 py-4">
-          <h3 className="font-headline text-headline-sm font-medium text-on-surface">
-            Recent Enquiries
-          </h3>
-          <Link to="/admin/leads" className="font-mono text-mono-sm text-accent hover:underline">
-            View all →
-          </Link>
-        </div>
+      <FadeUp delay={0.12}>
+        <SpotlightCard disableLift>
+          <div className="flex items-center justify-between border-b border-border-hairline px-6 py-4">
+            <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+              Recent Enquiries
+            </h3>
+            <Link
+              to="/admin/leads"
+              className="group inline-flex items-center gap-1 font-mono text-mono-sm text-accent hover:underline"
+            >
+              <span>View all</span>
+              <span
+                className="transition-transform duration-200 group-hover:translate-x-[4px]"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </Link>
+          </div>
 
         {error ? (
           <p className="p-6 font-body text-body-sm text-on-surface-muted">
@@ -292,7 +305,8 @@ function AdminDashboardIndex() {
             </table>
           </div>
         )}
-      </div>
+        </SpotlightCard>
+      </FadeUp>
     </div>
   );
 }
