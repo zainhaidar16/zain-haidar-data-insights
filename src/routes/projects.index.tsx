@@ -7,7 +7,6 @@ import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
 import {
-  AmbientGlassBackdrop,
   FadeUp,
   normalizePowerBi,
   STUDIO_EASE,
@@ -54,9 +53,8 @@ function Projects() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Crisp Header */}
         <section
-          className={`relative overflow-hidden border-b border-border-hairline ${DS_SECTION}`}
+          className={`folio-banner archive relative overflow-hidden border-b border-border-hairline ${DS_SECTION}`}
         >
-          <AmbientGlassBackdrop />
           <div className={`${DS_CONTAINER} relative`}>
             <FadeUp className="flex max-w-2xl flex-col gap-3">
               <span className="font-mono text-mono-sm font-medium uppercase text-accent">
@@ -65,7 +63,7 @@ function Projects() {
                   : `ARCHIVE · ${projects.length} ${projects.length === 1 ? "CASE STUDY" : "CASE STUDIES"}`}
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-                Selected Projects
+                Project archive
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
                 Curated BI, SQL, and Python case studies lead by default. Switch to All to browse

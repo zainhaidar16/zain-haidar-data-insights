@@ -6,15 +6,19 @@
   --admin-success: #15803d;
   --admin-success-soft: #dcfce7;
   --admin-success-border: #86efac;
-  --admin-warning: #1d4ed8;
-  --admin-warning-soft: #eff6ff;
-  --admin-warning-border: #bfdbfe;
+  --admin-warning: #8c210c;
+  --admin-warning-soft: #ffe7df;
+  --admin-warning-border: #ffb8a5;
 }
 .admin-shell,
 .auth-page {
-  background: #f4f4f5;
-  color: #09090b;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #e8e8e1;
+  color: #161614;
+  font-family:
+    "Archivo",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
 }
 .admin-shell *,
 .auth-page * {
@@ -22,19 +26,23 @@
 }
 .admin-shell :is(h1, h2, h3, h4),
 .auth-page :is(h1, h2, h3, h4) {
-  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "Archivo",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-weight: 600;
-  color: #09090b;
+  color: #161614;
   letter-spacing: -0.025em;
 }
 .admin-shell .admin-card {
   background: #ffffff;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #cecec6;
   border-radius: 12px;
 }
 .admin-shell .admin-primary,
 .admin-shell .admin-action-primary {
-  background: #09090b;
+  background: #161614;
   color: #ffffff;
   border-radius: 8px;
 }
@@ -587,39 +595,71 @@
   }
 }
 
-.admin-login-brand{display:inline-flex;align-items:center;gap:var(--space-12);font:600 var(--type-title)/1.333333 var(--font-display);color:var(--text-main);margin-bottom:var(--space-24);}
-.auth-page.admin-login{min-height:auto;padding:144px var(--space-24) var(--space-64);}
-.auth-page .admin-login-card h1{font:600 var(--type-heading-medium)/1.111111 var(--font-display);}
-.auth-page .admin-secondary{width:100%;margin-top:var(--space-24);min-height:48px;border:1px solid var(--control-border);border-radius:var(--radius-control);background:var(--site-bg-soft);color:var(--text-main);}
-.auth-divider{margin:var(--space-24) 0;color:var(--text-muted);font-size:var(--type-caption);text-align:center;}
-.admin-text-button{width:100%;margin-top:var(--space-24);background:transparent;min-height:44px;font-size:var(--type-support);color:var(--text-sub);}
+.admin-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  font: 600 var(--type-title)/1.333333 var(--font-display);
+  color: var(--text-main);
+  margin-bottom: var(--space-24);
+}
+.auth-page.admin-login {
+  min-height: auto;
+  padding: 144px var(--space-24) var(--space-64);
+}
+.auth-page .admin-login-card h1 {
+  font: 600 var(--type-heading-medium)/1.111111 var(--font-display);
+}
+.auth-page .admin-secondary {
+  width: 100%;
+  margin-top: var(--space-24);
+  min-height: 48px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--site-bg-soft);
+  color: var(--text-main);
+}
+.auth-divider {
+  margin: var(--space-24) 0;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  text-align: center;
+}
+.admin-text-button {
+  width: 100%;
+  margin-top: var(--space-24);
+  background: transparent;
+  min-height: 44px;
+  font-size: var(--type-support);
+  color: var(--text-sub);
+}
 
 /* Portfolio Studio Unified CRUD Overrides (Projects, Experience, Skills, Certifications, Services, Enquiries) */
 .admin-shell .admin-card,
 .admin-shell [class*="bg-card"] {
   background-color: #ffffff;
-  border-color: #e4e4e7;
+  border-color: #cecec6;
   border-radius: 12px;
 }
 
 .admin-shell table thead tr {
-  background-color: #f4f4f5;
-  border-bottom: 1px solid #e4e4e7;
+  background-color: #e8e8e1;
+  border-bottom: 1px solid #cecec6;
 }
 
 .admin-shell table th {
-  font-family: "Inter", sans-serif;
+  font-family: "Archivo", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #52525b;
+  color: #50504c;
   padding: 0.75rem 1.5rem;
 }
 
 .admin-shell table td {
   padding: 1rem 1.5rem;
-  border-color: #e4e4e7;
+  border-color: #cecec6;
 }
 
 .admin-shell table tbody tr:hover {
@@ -628,21 +668,21 @@
 
 .admin-shell :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
   background-color: #ffffff;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #cecec6;
   border-radius: 8px;
-  color: #09090b;
+  color: #161614;
 }
 
 .admin-shell :is(input, textarea, select):focus {
-  border-color: #2563eb;
+  border-color: #b32c13;
   outline: none;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 0 0 2px rgba(255, 73, 41, 0.18);
 }
 
 .admin-shell .admin-action-primary,
 .admin-shell .admin-primary,
 .admin-shell button[class*="bg-primary"] {
-  background-color: #09090b;
+  background-color: #161614;
   color: #ffffff;
   border-radius: 8px;
   font-weight: 500;
@@ -654,3 +694,39 @@
   opacity: 0.9;
 }
 
+.admin-shell {
+  background: #e8e8e1;
+  color: #161614;
+  font-family: Archivo, sans-serif;
+}
+.admin-shell > aside {
+  background: #161614;
+  color: white;
+  --color-on-surface-muted: #deded8;
+  --color-on-surface: white;
+  --color-surface-secondary: #343430;
+  --color-on-accent-tint: #ff967f;
+  --color-border-hairline: #55554e;
+}
+.admin-shell > aside img {
+  filter: brightness(0) invert(1);
+}
+.admin-shell > aside a.text-on-accent-tint {
+  background: #36231c;
+}
+.admin-shell main h1 {
+  font:
+    400 clamp(36px, 4vw, 60px)/1.06 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.admin-shell :is(.rounded-xl, .rounded-lg, .admin-card, .admin-primary, .admin-action-primary) {
+  border-radius: 0;
+}
+.admin-shell main thead {
+  background: #e8e8e1;
+}
+.admin-shell main tbody tr:hover {
+  background: #ffe7df;
+}

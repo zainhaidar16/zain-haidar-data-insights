@@ -31,11 +31,11 @@ test("Issue 07 & 08: Home opens with immediate identity/availability, Pitchside 
   const idxSkills = home.indexOf('id="skills"');
   assert.ok(idxSelected > 0 && idxExp > idxSelected && idxSkills > idxExp);
 
-  // Header uses Projects, Experience, About, Contact; Services lives in Footer
   const header = read("../src/components/portfolio/Header.tsx");
   const footer = read("../src/components/portfolio/Footer.tsx");
-  assert.match(header, /label: "Experience", to: "\/about", hash: "experience"/);
-  assert.doesNotMatch(header, /to: "\/services"/);
+  assert.match(home, /hash="experience"/);
+  assert.match(header, /label: "Services", to: "\/services"/);
+  assert.match(header, /label: "Home", to: "\/"/);
   assert.match(footer, /to="\/services"/);
 });
 
@@ -92,7 +92,7 @@ test("Issue 09 & 30: About matches CV degrees, removes GPS coordinates, and fram
 
 test("Issue 28 & 29: Contact shows direct channels first on phones, uses Europe/Vienna, removes SLA, and mode switching never blocks with hidden errors", () => {
   const contact = read("../src/routes/contact.tsx");
-  assert.match(contact, /order-1.*lg:order-2/);
+  assert.match(contact, /<aside className="order-1[^"]*lg:col-span-5"/);
   assert.match(contact, /Europe\/Vienna \(Vienna local time\)/);
   assert.doesNotMatch(contact, /UTC\+1/);
   assert.doesNotMatch(contact, /24 business hours/i);

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
-import { AmbientGlassBackdrop, STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
+import { STUDIO_EASE } from "@/components/portfolio/EditorialMotion";
 import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/login")({
@@ -65,9 +65,8 @@ function LoginPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative flex flex-1 items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16"
+        className="sign-in relative flex flex-1 items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16"
       >
-        <AmbientGlassBackdrop />
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

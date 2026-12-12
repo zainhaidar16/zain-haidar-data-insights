@@ -4,7 +4,6 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import {
-  AmbientGlassBackdrop,
   FadeUp,
   normalizePowerBi,
   ScrollProgressBar,
@@ -74,16 +73,16 @@ function About() {
         )}
 
         {/* 1. Bio + Portrait */}
-        <section className={`border-b border-border-hairline ${DS_SECTION}`}>
+        <section className={`biography border-b border-border-hairline ${DS_SECTION}`}>
           <div
             className={`${DS_CONTAINER} grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12`}
           >
             <div className="flex flex-col items-start gap-5 lg:col-span-7">
               <span className="font-mono text-mono-sm font-medium uppercase text-accent">
-                {profile.location} · Europe/Vienna
+                About me · {profile.location} · Europe/Vienna
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface text-balance">
-                From reporting interfaces to KPI definition, data preparation, and Power BI.
+                Hi, I’m Zain.
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
                 I began by building database applications and reporting interfaces, then moved into
@@ -267,7 +266,6 @@ function About() {
           id="skills"
           className={`relative overflow-hidden border-b border-border-hairline bg-surface-secondary ${DS_SECTION}`}
         >
-          <AmbientGlassBackdrop />
           <div className={`${DS_CONTAINER} relative`}>
             <SectionDivider />
             <div className="mb-8 flex flex-col gap-1 md:mb-10">

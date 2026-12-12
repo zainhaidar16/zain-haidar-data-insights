@@ -1,3 +1,4 @@
+import { coverFor } from "@/components/portfolio/covers";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/api";
@@ -37,8 +38,15 @@ export function ProjectCard({
         className="group flex h-full min-w-0 flex-col rounded-xl focus-visible:outline-none"
       >
         {/* 16:9 contain on neutral surface: preserves full dashboard edges with no hover crop */}
-        <div className="aspect-[16/9] w-full border-b border-border-hairline bg-surface-secondary p-2">
-          {project.image_url ? (
+        <div className="project-frame aspect-[16/9] w-full border-b border-border-hairline bg-surface-secondary p-2">
+          {coverFor(project.slug) ? (
+            <img
+              src={coverFor(project.slug)}
+              alt=""
+              className="editorial-cover"
+              loading={priority ? "eager" : "lazy"}
+            />
+          ) : project.image_url ? (
             <img
               src={project.image_url}
               srcSet={project.image_srcset}

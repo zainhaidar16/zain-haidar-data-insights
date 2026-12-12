@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { DS_CONTAINER } from "@/lib/design-system";
 import { useSiteContent } from "@/lib/site-content";
-import { AmbientGlassBackdrop, FadeUp, SectionDivider, SpotlightCard } from "./EditorialMotion";
+import { FadeUp, SectionDivider, SpotlightCard } from "./EditorialMotion";
 
 export function FinalCTA({
   eyebrow,
@@ -18,7 +18,6 @@ export function FinalCTA({
       {showDivider && <SectionDivider className="mb-10" />}
       <FadeUp>
         <div className="relative overflow-hidden rounded-xl bg-surface-dark">
-          <AmbientGlassBackdrop variant="dark" />
           <SpotlightCard variant="dark" disableLift className="p-6 md:p-10 lg:p-12">
             <article className="flex flex-col gap-8 text-on-surface-dark lg:flex-row lg:items-center lg:justify-between">
               <header className="flex flex-col gap-2">
@@ -28,7 +27,7 @@ export function FinalCTA({
                   </span>
                 )}
                 <h2 className="font-headline text-headline-lg font-semibold text-on-surface-dark">
-                  Ready to build reporting teams actually trust?
+                  Get in touch.
                 </h2>
                 <a
                   href={`mailto:${profile.email}`}

@@ -4,7 +4,7 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ServiceCards } from "@/components/portfolio/ServicesMarketplace";
-import { AmbientGlassBackdrop, FadeUp } from "@/components/portfolio/EditorialMotion";
+import { FadeUp } from "@/components/portfolio/EditorialMotion";
 import { getServicesPageData } from "@/lib/public-data.functions";
 import { pageHead } from "@/lib/seo";
 
@@ -42,22 +42,22 @@ function Services() {
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Header */}
-        <section className="relative overflow-hidden border-b border-border-hairline py-10 md:py-14 lg:py-16">
-          <AmbientGlassBackdrop />
+        <section className="folio-banner services relative overflow-hidden border-b border-border-hairline py-10 md:py-14 lg:py-16">
           <div className="relative mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-6 px-4 md:flex-row md:items-end md:px-6 xl:px-8">
             <FadeUp className="flex max-w-2xl flex-col gap-3">
               <span className="font-mono text-mono-sm font-medium uppercase text-accent">
                 SERVICES ({String(services.length).padStart(2, "0")})
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-                Analytical Services
+                Analytics services
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
                 Focused BI engineering, semantic modelling, and executive reporting engagements for
                 Austrian &amp; European teams.
               </p>
             </FadeUp>
-            <motion.div whileTap={{ scale: 0.98 }} className="shrink-0">
+            <motion.div whileTap={{ scale: 0.98 }} className="service-action shrink-0">
+              <img src="/editorial/plate21.svg" className="mb-5 w-full" alt="" />
               <Link
                 to="/contact"
                 search={{ intent: "freelance" }}
