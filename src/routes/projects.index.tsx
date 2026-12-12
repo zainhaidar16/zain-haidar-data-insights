@@ -63,7 +63,7 @@ function Projects() {
                   : `ARCHIVE · ${projects.length} ${projects.length === 1 ? "CASE STUDY" : "CASE STUDIES"}`}
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-                Selected Projects
+                Project archive
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
                 Curated BI, SQL, and Python case studies lead by default. Switch to All to browse

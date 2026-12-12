@@ -1,16 +1,16 @@
-import { Wordmark } from "@/components/portfolio/Wordmark";
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { DS_CONTAINER } from "@/lib/design-system";
 import { useSiteContent } from "@/lib/site-content";
 import { STUDIO_EASE } from "./EditorialMotion";
 
 const navigation = [
+  { label: "Home", to: "/", hash: undefined },
   { label: "Projects", to: "/projects", hash: undefined },
-  { label: "Experience", to: "/about", hash: "experience" },
   { label: "About", to: "/about", hash: undefined },
+  { label: "Services", to: "/services", hash: undefined },
   { label: "Contact", to: "/contact", hash: undefined },
 ] as const;
 
@@ -41,7 +41,7 @@ export function Header() {
 
   const isActive = (item: (typeof navigation)[number]) => {
     if (item.hash) return pathname === item.to && hash === item.hash;
-    if (item.to === "/about" && hash === "experience") return false;
+
     return pathname === item.to || pathname.startsWith(item.to + "/");
   };
 
@@ -61,7 +61,14 @@ export function Header() {
             className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             aria-label="Zain Haidar, home"
           >
-            <Wordmark /></Link>
+            <img
+              src="/brand/zain-haidar-logo.svg"
+              alt="Zain HAIDAR"
+              width="124"
+              height="32"
+              className="h-8 w-auto object-contain"
+            />
+          </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
             {navigation.map((item) => {
@@ -97,7 +104,7 @@ export function Header() {
               whileTap={{ scale: 0.98 }}
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 font-label text-label-md font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
-              Download CV
+              Download CV <Download size={18} aria-hidden="true" />
             </motion.a>
 
             <motion.button
@@ -148,9 +155,17 @@ export function Header() {
                       }`}
                     >
                       {item.label}
+                      <ArrowUpRight aria-hidden="true" className="ml-auto" />
                     </Link>
                   );
                 })}
+                <a
+                  className="inline-flex min-h-[44px] items-center gap-3 bg-primary px-4 text-on-primary"
+                  href={profile.resume}
+                  download
+                >
+                  Download CV <Download size={18} aria-hidden="true" />
+                </a>
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border-hairline pt-3 font-mono text-mono-sm font-medium text-on-surface-muted">
                   <a
                     href={profile.github}

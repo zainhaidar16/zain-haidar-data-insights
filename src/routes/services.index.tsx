@@ -49,14 +49,15 @@ function Services() {
                 SERVICES ({String(services.length).padStart(2, "0")})
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-                Analytical Services
+                Analytics services
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
                 Focused BI engineering, semantic modelling, and executive reporting engagements for
                 Austrian &amp; European teams.
               </p>
             </FadeUp>
-            <motion.div whileTap={{ scale: 0.98 }} className="shrink-0">
+            <motion.div whileTap={{ scale: 0.98 }} className="service-action shrink-0">
+              <img src="/editorial/plate21.svg" className="mb-5 w-full" alt="" />
               <Link
                 to="/contact"
                 search={{ intent: "freelance" }}

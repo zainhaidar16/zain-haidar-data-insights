@@ -7,7 +7,6 @@ import { z } from "zod";
 import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import {
-  AmbientGlassBackdrop,
   normalizePowerBi,
   SpotlightCard,
 } from "@/components/portfolio/EditorialMotion";
@@ -205,14 +204,13 @@ function Contact() {
         tabIndex={-1}
         className={`relative flex-1 overflow-hidden ${DS_SECTION}`}
       >
-        <AmbientGlassBackdrop />
         <div className={`${DS_CONTAINER} relative`}>
           <div className="enquiry mb-8 flex max-w-2xl flex-col gap-3 md:mb-10">
             <span className="font-mono text-mono-sm font-medium uppercase text-accent">
               CONTACT
             </span>
             <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-              Get in touch
+              Let’s talk.
             </h1>
             <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
               Reach out about full-time Data Analyst, BI Analyst, or Power BI Developer roles in
@@ -223,7 +221,7 @@ function Contact() {
           {/* 7/5 Split: Direct channels appear FIRST on phones, sticky sidebar on desktop */}
           <div className="grid grid-cols-1 items-start gap-8 md:gap-10 lg:grid-cols-12">
             {/* Direct Channels & Calendly (order-1 on mobile so email & LinkedIn are visible first) */}
-            <aside className="order-1 flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:order-2 lg:col-span-5">
+            <aside className="order-1 flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:col-span-5">
               <SpotlightCard disableLift className="p-5 md:p-8">
                 <div className="flex min-w-0 flex-col gap-5">
                   <div className="flex flex-col gap-1">
@@ -342,8 +340,8 @@ function Contact() {
               </SpotlightCard>
             </aside>
 
-            {/* Form Card (order-2 on mobile, left 7 cols on desktop) */}
-            <div className="order-2 flex min-w-0 flex-col gap-4 lg:order-1 lg:col-span-7">
+            {/* Form Card (order-2 on mobile, right 7 cols on desktop) */}
+            <div className="order-2 flex min-w-0 flex-col gap-4 lg:col-span-7">
               <SpotlightCard disableLift className="p-5 md:p-8">
                 <form
                   className="flex flex-col gap-6"

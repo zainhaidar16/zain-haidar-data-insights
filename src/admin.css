@@ -6,16 +6,16 @@
   --admin-success: #15803d;
   --admin-success-soft: #dcfce7;
   --admin-success-border: #86efac;
-  --admin-warning: #1d4ed8;
-  --admin-warning-soft: #eff6ff;
-  --admin-warning-border: #bfdbfe;
+  --admin-warning: #8c210c;
+  --admin-warning-soft: #ffe7df;
+  --admin-warning-border: #ffb8a5;
 }
 .admin-shell,
 .auth-page {
-  background: #f4f4f5;
-  color: #09090b;
+  background: #e8e8e1;
+  color: #161614;
   font-family:
-    "Inter",
+    "Archivo",
     -apple-system,
     BlinkMacSystemFont,
     sans-serif;
@@ -27,22 +27,22 @@
 .admin-shell :is(h1, h2, h3, h4),
 .auth-page :is(h1, h2, h3, h4) {
   font-family:
-    "Space Grotesk",
+    "Archivo",
     -apple-system,
     BlinkMacSystemFont,
     sans-serif;
   font-weight: 600;
-  color: #09090b;
+  color: #161614;
   letter-spacing: -0.025em;
 }
 .admin-shell .admin-card {
   background: #ffffff;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #cecec6;
   border-radius: 12px;
 }
 .admin-shell .admin-primary,
 .admin-shell .admin-action-primary {
-  background: #09090b;
+  background: #161614;
   color: #ffffff;
   border-radius: 8px;
 }
@@ -638,28 +638,28 @@
 .admin-shell .admin-card,
 .admin-shell [class*="bg-card"] {
   background-color: #ffffff;
-  border-color: #e4e4e7;
+  border-color: #cecec6;
   border-radius: 12px;
 }
 
 .admin-shell table thead tr {
-  background-color: #f4f4f5;
-  border-bottom: 1px solid #e4e4e7;
+  background-color: #e8e8e1;
+  border-bottom: 1px solid #cecec6;
 }
 
 .admin-shell table th {
-  font-family: "Inter", sans-serif;
+  font-family: "Archivo", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #52525b;
+  color: #50504c;
   padding: 0.75rem 1.5rem;
 }
 
 .admin-shell table td {
   padding: 1rem 1.5rem;
-  border-color: #e4e4e7;
+  border-color: #cecec6;
 }
 
 .admin-shell table tbody tr:hover {
@@ -668,21 +668,21 @@
 
 .admin-shell :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
   background-color: #ffffff;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #cecec6;
   border-radius: 8px;
-  color: #09090b;
+  color: #161614;
 }
 
 .admin-shell :is(input, textarea, select):focus {
-  border-color: #2563eb;
+  border-color: #b32c13;
   outline: none;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 0 0 2px rgba(255, 73, 41, 0.18);
 }
 
 .admin-shell .admin-action-primary,
 .admin-shell .admin-primary,
 .admin-shell button[class*="bg-primary"] {
-  background-color: #09090b;
+  background-color: #161614;
   color: #ffffff;
   border-radius: 8px;
   font-weight: 500;
@@ -695,44 +695,38 @@
 }
 
 .admin-shell {
-  background: #f1f5fb;
-  color: #0c1932;
+  background: #e8e8e1;
+  color: #161614;
+  font-family: Archivo, sans-serif;
 }
 .admin-shell > aside {
-  background: #07142c;
-  --color-on-surface-muted: #bacbe5;
-  --color-on-surface: #fff;
-  --color-border-hairline: #273857;
-  --color-on-accent-tint: #a7cdff;
-  --color-surface-secondary: #172d52;
+  background: #161614;
   color: white;
+  --color-on-surface-muted: #deded8;
+  --color-on-surface: white;
+  --color-surface-secondary: #343430;
+  --color-on-accent-tint: #ff967f;
+  --color-border-hairline: #55554e;
 }
 .admin-shell > aside img {
   filter: brightness(0) invert(1);
 }
-.admin-shell > aside nav a {
-  border-radius: 8px;
-}
-.admin-shell > aside nav a.text-on-accent-tint {
-  background: #163468;
+.admin-shell > aside a.text-on-accent-tint {
+  background: #36231c;
 }
 .admin-shell main h1 {
-  font-size: clamp(1.9rem, 3vw, 2.7rem);
-  letter-spacing: -0.05em;
-  line-height: 1.12;
+  font:
+    400 clamp(36px, 4vw, 60px)/1.06 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
 }
-.admin-shell main :is(.admin-card, .rounded-xl.bg-surface) {
-  border-color: #dbe4f3;
-  box-shadow: 0 6px 24px #102e580a;
+.admin-shell :is(.rounded-xl, .rounded-lg, .admin-card, .admin-primary, .admin-action-primary) {
+  border-radius: 0;
 }
 .admin-shell main thead {
-  background: #e8effb;
-  color: #213e79;
+  background: #e8e8e1;
 }
 .admin-shell main tbody tr:hover {
-  background: #f4f8ff;
-}
-.admin-shell main :is(.admin-primary, .admin-action-primary, .bg-primary) {
-  background: #1c51dc;
-  color: white;
+  background: #ffe7df;
 }

@@ -36,8 +36,8 @@ test("Issue 14: five-step method list places li directly inside ol", () => {
 
 test("Issue 15: control borders, opaque placeholders and non-colour cues", () => {
   const styles = readFile("src/styles.css");
-  assert.match(styles, /--color-input-border:\s*#71717a/i);
-  assert.match(styles, /--color-on-surface-muted:\s*#52525b/i);
+  assert.match(styles, /--color-input-border:\s*#70706a/i);
+  assert.match(styles, /--color-on-surface-muted:\s*#50504c/i);
 
   const contact = readFile("src/routes/contact.tsx");
   assert.doesNotMatch(contact, /placeholder:text-on-surface-muted\/70/);

@@ -1,3 +1,6 @@
+import { ChannelComparison } from "@/components/portfolio/ChannelComparison";
+import { PITCHSIDE_SLUG } from "@/lib/positioning";
+import { coverFor } from "@/components/portfolio/covers";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Header } from "@/components/portfolio/Header";
@@ -78,65 +81,81 @@ function ProjectDetail() {
 
         {/* Hero Header */}
         <section className="case-lead mx-auto max-w-7xl px-6 pb-10 pt-4">
-          <div className="flex max-w-3xl flex-col items-start gap-5">
-            <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm font-medium uppercase text-on-accent-tint">
-              {categoryLabel}
-            </span>
+          <div className="case-heading">
+            <div className="flex max-w-3xl flex-col items-start gap-5">
+              <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm font-medium uppercase text-on-accent-tint">
+                {categoryLabel}
+              </span>
 
-            <h1 className="font-headline text-display-lg font-semibold text-on-surface text-balance">
-              {normalizePowerBi(p.title)}
-            </h1>
+              <h1 className="font-headline text-display-lg font-semibold text-on-surface text-balance">
+                {normalizePowerBi(p.title)}
+              </h1>
 
-            <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-              {normalizePowerBi(p.hero_description || p.short_description)}
-            </p>
+              <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
+                {normalizePowerBi(p.hero_description || p.short_description)}
+              </p>
 
-            {(primaryAction || showSeparateGithub) && (
-              <div className="flex flex-col items-start gap-2.5 pt-1">
-                <div className="flex flex-wrap items-center gap-3">
-                  {primaryAction &&
-                    (primaryAction.kind === "external-report" || primaryAction.kind === "source" ? (
+              {(primaryAction || showSeparateGithub) && (
+                <div className="flex flex-col items-start gap-2.5 pt-1">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {primaryAction &&
+                      (primaryAction.kind === "external-report" ||
+                      primaryAction.kind === "source" ? (
+                        <motion.a
+                          whileTap={{ scale: 0.98 }}
+                          href={primaryAction.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
+                        >
+                          {primaryAction.label} ↗
+                        </motion.a>
+                      ) : (
+                        <motion.a
+                          whileTap={{ scale: 0.98 }}
+                          href={primaryAction.href}
+                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
+                        >
+                          {primaryAction.label} ↓
+                        </motion.a>
+                      ))}
+                    {showSeparateGithub && p.github_url && (
                       <motion.a
                         whileTap={{ scale: 0.98 }}
-                        href={primaryAction.href}
+                        href={p.github_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border-hairline bg-surface px-5 py-2.5 font-label text-label-lg font-semibold text-on-surface transition-colors duration-150 hover:bg-surface-secondary"
                       >
-                        {primaryAction.label} ↗
+                        View source code ↗
                       </motion.a>
-                    ) : (
-                      <motion.a
-                        whileTap={{ scale: 0.98 }}
-                        href={primaryAction.href}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
-                      >
-                        {primaryAction.label} ↓
-                      </motion.a>
-                    ))}
-                  {showSeparateGithub && p.github_url && (
-                    <motion.a
-                      whileTap={{ scale: 0.98 }}
-                      href={p.github_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border-hairline bg-surface px-5 py-2.5 font-label text-label-lg font-semibold text-on-surface transition-colors duration-150 hover:bg-surface-secondary"
-                    >
-                      View source code ↗
-                    </motion.a>
-                  )}
+                    )}
+                  </div>
+                  {primaryAction &&
+                    primaryAction.kind !== "external-report" &&
+                    primaryAction.notice && (
+                      <p className="font-body text-body-sm text-on-surface-muted">
+                        {primaryAction.notice}
+                      </p>
+                    )}
                 </div>
-                {primaryAction &&
-                  primaryAction.kind !== "external-report" &&
-                  primaryAction.notice && (
-                    <p className="font-body text-body-sm text-on-surface-muted">
-                      {primaryAction.notice}
-                    </p>
-                  )}
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
+            {coverFor(p.slug) && <img className="case-art" alt="" src={coverFor(p.slug)} />}
+          </div>
+          {p.slug === PITCHSIDE_SLUG && (
+            <div className="case-comparison">
+              <div>
+                <h2>Which channel leads?</h2>
+                <p>
+                  Kit sales cover one category. Revenue per session covers all categories. Compare
+                  conversion and margin before moving budget.
+                </p>
+              </div>
+              <ChannelComparison />
+            </div>
+          )}
           {/* 4-Column Monospace Metadata Strip */}
           <div className="mt-10 grid grid-cols-1 divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             <div className="flex flex-col gap-1 p-5">

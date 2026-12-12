@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { FeaturedAnalysis } from "@/components/portfolio/ChannelComparison";
+import { PITCHSIDE_SLUG } from "@/lib/positioning";
+import { ArrowRight, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
 import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
@@ -39,6 +41,7 @@ function Home() {
   const profile = useSiteContent();
   const selected = selectHiringCases(projects);
   const primaryCaseCta = getHomePrimaryCaseCta(projects);
+  const featuredProject = projects.find((project) => project.slug === primaryCaseCta.slug);
   const projectCountDisplay = formatProjectCountDisplay(projects.length, projectsUnavailable);
 
   return (
@@ -46,65 +49,32 @@ function Home() {
       <Header />
       <ScrollProgressBar />
       <main id="main-content" tabIndex={-1} className="flex-1">
-        {/* 1. Identity & Availability — immediately readable with zero JS entrance delay */}
-        <section className="cover relative overflow-hidden border-b border-border-hairline">
-          <div className={`${DS_CONTAINER} relative ${DS_SECTION}`}>
-            <div className="identity flex max-w-3xl flex-col items-start gap-5">
-              <p className="font-mono text-mono-sm font-medium uppercase text-accent">
-                Data &amp; Business Intelligence Analyst
-              </p>
-
-              <h1 className="font-headline text-display-lg font-semibold text-on-surface text-balance">
-                Zain Haidar
-              </h1>
-
-              <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                I use SQL and Python to check and prepare data, then build Power BI reports that
-                help teams track revenue, service levels and operational performance.
-              </p>
-
-              <p className="availability">
-                <span aria-hidden="true" />
-                Vienna, Austria — Open to full-time, English-speaking roles in Austria and across Europe.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                {primaryCaseCta.slug ? (
-                  <Link
-                    to="/projects/$slug"
-                    params={{ slug: primaryCaseCta.slug }}
-                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
-                  >
-                    <span>{primaryCaseCta.label}</span>
-                    <ArrowRight
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-[4px]"
-                    />
-                  </Link>
-                ) : (
-                  <Link
-                    to="/projects"
-                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
-                  >
-                    <span>{primaryCaseCta.label}</span>
-                    <ArrowRight
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-[4px]"
-                    />
-                  </Link>
-                )}
-
-                <Link
-                  to="/contact"
-                  search={{ intent: "employment" }}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border-hairline bg-white/90 px-6 py-2.5 font-label text-label-lg font-semibold text-on-surface transition-colors duration-150 hover:border-accent/40 hover:bg-white"
-                >
-                  Discuss a role
-                </Link>
-              </div>
+        <section className="analyst-lead">
+          <div className="intro">
+            <small>Data &amp; Business Intelligence Analyst</small>
+            <h1>
+              Zain
+              <br />
+              Haidar<span aria-hidden="true">.</span>
+            </h1>
+            <p>
+              I build Power BI reports and use SQL and Python to check what the numbers actually
+              mean.
+            </p>
+            <div className="actions">
+              <Link to="/projects" className="work-link">
+                Explore my work <ArrowDownRight aria-hidden="true" />
+              </Link>
+              <Link to="/contact" search={{ intent: "employment" }}>
+                Discuss a role <ArrowUpRight aria-hidden="true" />
+              </Link>
             </div>
           </div>
+          {primaryCaseCta.slug === PITCHSIDE_SLUG ? (
+            <FeaturedAnalysis />
+          ) : featuredProject ? (
+            <ProjectCard project={featuredProject} priority />
+          ) : null}
         </section>
 
         {contentUnavailable && (
@@ -122,13 +92,17 @@ function Home() {
         <section id="selected-work" className={`border-b border-border-hairline ${DS_SECTION}`}>
           <div className={DS_CONTAINER}>
             <SectionDivider />
+            <p className="hiring-line">
+              Vienna, Austria — Open to full-time, English-speaking roles in Austria and across
+              Europe.
+            </p>
             <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
               <div className="flex flex-col gap-1">
                 <span className="font-mono text-mono-sm font-medium uppercase text-accent">
-                  SELECTED WORK
+                  01 / Portfolio
                 </span>
                 <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
-                  Selected case studies
+                  Selected work
                 </h2>
               </div>
               <Link
@@ -175,7 +149,7 @@ function Home() {
                   EXPERIENCE
                 </span>
                 <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
-                  Career record
+                  Work history
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-4">
@@ -251,7 +225,7 @@ function Home() {
                 SKILLS &amp; EVIDENCE
               </span>
               <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
-                Technical stack by task
+                How I work
               </h2>
             </div>
 

@@ -1,4 +1,3 @@
-import { Wordmark } from "@/components/portfolio/Wordmark";
 import { useEffect } from "react";
 import { SiteContentContext } from "@/lib/site-content";
 import { getSiteSettings } from "@/lib/site-settings.functions";
@@ -29,7 +28,11 @@ function NotFoundComponent() {
           href="/"
           aria-label="Zain Haidar, home"
         >
-          <Wordmark />
+          <img
+            src="/brand/zain-haidar-logo.svg"
+            alt="Zain HAIDAR"
+            className="h-8 w-auto object-contain"
+          />
         </a>
         <p className="system-code" aria-hidden="true">
           404
@@ -75,7 +78,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           href="/"
           aria-label="Zain Haidar, home"
         >
-          <Wordmark />
+          <img
+            src="/brand/zain-haidar-logo.svg"
+            alt="Zain HAIDAR"
+            className="h-8 w-auto object-contain"
+          />
         </a>
         <h1 className="mt-5 font-headline text-headline-md font-semibold text-on-surface">
           This page did not load
@@ -139,15 +146,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/brand/signal-mark.svg" },
       { rel: "apple-touch-icon", href: "/brand/signal-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/editorial/anton-latin-400-normal.woff2",
         crossOrigin: "anonymous",
       },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/editorial/archivo-latin-wght-normal.woff2",
+        crossOrigin: "anonymous",
       },
       { rel: "stylesheet", href: appCss },
     ],

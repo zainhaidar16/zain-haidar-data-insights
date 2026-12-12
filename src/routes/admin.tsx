@@ -1,4 +1,3 @@
-import { Wordmark } from "@/components/portfolio/Wordmark";
 import {
   Sheet,
   SheetContent,
@@ -171,7 +170,13 @@ function AdminLayout() {
         <div className="flex flex-col">
           <div className="flex flex-col gap-1.5 border-b border-border-hairline p-6">
             <Link to="/admin" aria-label="Zain Haidar Studio">
-              <Wordmark />
+              <img
+                src="/brand/zain-haidar-logo.svg"
+                alt="Zain HAIDAR"
+                width="112"
+                height="28"
+                className="h-7 w-auto object-contain"
+              />
             </Link>
             <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
               PORTFOLIO ADMIN
@@ -231,7 +236,13 @@ function AdminLayout() {
       {/* Mobile Header & Sheet Drawer */}
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-zinc-200/80 bg-white/80 px-4 backdrop-blur-md md:hidden">
         <div className="flex items-center gap-2.5">
-          <Wordmark />
+          <img
+            src="/brand/zain-haidar-logo.svg"
+            alt="Zain HAIDAR"
+            width="96"
+            height="24"
+            className="h-6 w-auto object-contain"
+          />
           <span className="font-mono text-mono-sm uppercase text-on-surface-muted">ADMIN</span>
         </div>
 

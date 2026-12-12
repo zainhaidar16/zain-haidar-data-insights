@@ -25,60 +25,6 @@ export function normalizePowerBi(value?: string | null): string {
   return value.replace(/\bMicrosoft\s+Power\s+BI\b/gi, "Power BI");
 }
 
-/** Subtle ambient radial gradient (#EFF6FF / #F4F4F5) so frosted glass cards catch light & depth. */
-export function AmbientGlassBackdrop({
-  variant = "light",
-  className = "",
-}: {
-  variant?: "light" | "dark";
-  className?: string;
-}) {
-  if (variant === "dark") {
-    return (
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
-      >
-        <div
-          className="absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-30 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, rgba(37, 99, 235, 0.55) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, rgba(96, 165, 250, 0.4) 0%, transparent 70%)",
-          }}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
-    >
-      <div
-        className="absolute left-1/2 top-0 h-[420px] w-[780px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-90 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(239, 246, 255, 0.95) 0%, rgba(244, 244, 245, 0.6) 45%, transparent 75%)",
-        }}
-      />
-      <div
-        className="absolute -right-32 top-1/3 h-80 w-80 rounded-full opacity-70 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(239, 246, 255, 0.4) 50%, transparent 75%)",
-        }}
-      />
-    </div>
-  );
-}
-
-/** Reusable cursor-tracking Precision Cobalt spotlight wrapper with frosted glassmorphism & tactile lift. */
 export function SpotlightCard({
   children,
   className = "",
@@ -101,15 +47,14 @@ export function SpotlightCard({
     mouseY.set(e.clientY - rect.top);
   };
 
-  const spotlightColor =
-    variant === "dark" ? "rgba(96, 165, 250, 0.14)" : "rgba(37, 99, 235, 0.08)";
+  const spotlightColor = variant === "dark" ? "rgba(255, 73, 41, 0.14)" : "rgba(255, 73, 41, 0.08)";
 
   const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
   const baseStyles =
     variant === "dark"
       ? "bg-zinc-900/70 backdrop-blur-md border border-white/10 hover:border-accent/50"
-      : "bg-white/75 backdrop-blur-md border border-zinc-200/80 hover:border-accent/40 hover:shadow-[0_12px_32px_-12px_rgba(37,99,235,0.16)]";
+      : "bg-white/75 backdrop-blur-md border border-zinc-200/80 hover:border-accent/40 hover:shadow-[0_12px_32px_-12px_rgba(255,73,41,0.16)]";
 
   return (
     <motion.div
@@ -130,7 +75,7 @@ export function SpotlightCard({
   );
 }
 
-/** 2px Precision Cobalt (#2563EB) reading/scroll progress hairline pinned below sticky header. */
+/** 2px Vermilion reading/scroll progress hairline pinned below sticky header. */
 export function ScrollProgressBar() {
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();

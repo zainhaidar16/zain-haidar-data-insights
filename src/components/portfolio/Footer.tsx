@@ -1,4 +1,3 @@
-import { Wordmark } from "@/components/portfolio/Wordmark";
 import { Link } from "@tanstack/react-router";
 import { DS_CONTAINER } from "@/lib/design-system";
 import { useSiteContent } from "@/lib/site-content";
@@ -19,7 +18,13 @@ export function Footer() {
               aria-label="Zain Haidar, home"
               className="inline-flex min-h-[44px] items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-dark focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark"
             >
-              <Wordmark />
+              <img
+                src="/brand/zain-haidar-logo-light.svg"
+                alt="Zain HAIDAR"
+                width="124"
+                height="32"
+                className="h-8 w-auto object-contain"
+              />
             </Link>
             <div className="flex flex-col gap-1 font-mono text-mono-sm font-medium text-on-surface-dark-muted">
               <span>{profile.location} · Europe/Vienna</span>

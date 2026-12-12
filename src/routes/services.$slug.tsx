@@ -1,3 +1,4 @@
+import { coverFor } from "@/components/portfolio/covers";
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
@@ -103,26 +104,29 @@ function ServiceDetail() {
         {/* Hero with Single Dominant Primary CTA */}
         <section className="folio-banner offering relative overflow-hidden border-b border-border-hairline">
           <div className="relative mx-auto max-w-7xl px-6 pb-12 pt-4">
-            <FadeUp className="flex max-w-3xl flex-col items-start gap-5">
-              <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm uppercase text-on-accent-tint">
-                Freelance service
-              </span>
-              <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface text-balance md:text-display-lg">
-                {normalizePowerBi(s.title)}
-              </h1>
-              <p className="font-body text-body-lg text-on-surface-muted text-pretty">
-                {normalizePowerBi(s.short_description)}
-              </p>
-              <motion.div whileTap={{ scale: 0.98 }} className="pt-1">
-                <Link
-                  to="/contact"
-                  search={{ intent: "freelance" }}
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
-                >
-                  Start a project →
-                </Link>
-              </motion.div>
-            </FadeUp>
+            <div className="case-heading">
+              <FadeUp className="flex max-w-3xl flex-col items-start gap-5">
+                <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm uppercase text-on-accent-tint">
+                  Freelance service
+                </span>
+                <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface text-balance md:text-display-lg">
+                  {normalizePowerBi(s.title)}
+                </h1>
+                <p className="font-body text-body-lg text-on-surface-muted text-pretty">
+                  {normalizePowerBi(s.short_description)}
+                </p>
+                <motion.div whileTap={{ scale: 0.98 }} className="pt-1">
+                  <Link
+                    to="/contact"
+                    search={{ intent: "freelance" }}
+                    className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
+                  >
+                    Start a project →
+                  </Link>
+                </motion.div>
+              </FadeUp>
+              {coverFor(s.slug) && <img className="case-art" alt="" src={coverFor(s.slug)} />}
+            </div>
           </div>
         </section>
 

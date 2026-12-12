@@ -13,11 +13,15 @@ function readFile(relPath) {
 
 test("Issue 16: Home hero renders without opacity-0 delay and font weights are trimmed", () => {
   const root = readFile("src/routes/__root.tsx");
-  assert.match(
-    root,
-    /IBM\+Plex\+Mono:wght@500&family=Inter:wght@400;500;600&family=Space\+Grotesk:wght@600/,
-  );
-
+  assert.doesNotMatch(root, /fonts\.googleapis/);
+  for (const font of [
+    "anton-latin-400-normal",
+    "archivo-latin-wght-normal",
+    "ibm-plex-mono-latin-400-normal",
+  ]) {
+    assert.ok(readFile("src/styles.css").includes("/editorial/" + font + ".woff2"));
+    assert.ok(fs.existsSync(path.join(repoRoot, "public/editorial", font + ".woff2")));
+  }
   const index = readFile("src/routes/index.tsx");
   assert.match(index, /priority=\{index === 0\}/);
   assert.doesNotMatch(index, /<FadeUp[^>]*>\s*<h1/);
