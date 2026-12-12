@@ -2,7 +2,7 @@ export const profile = {
   name: "Zain Haidar",
   role: "Data Analyst & Power BI Specialist",
   location: "Vienna, Austria",
-  email: "zainhaider72@gmail.com",
+  email: "zainhaider5@hotmail.com",
   linkedin: "https://www.linkedin.com/in/zain-haidar",
   github: "https://github.com/zainhaidar16",
   resume: "/Zain%20Haidar%20Resume.pdf",
