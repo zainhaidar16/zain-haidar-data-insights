@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/portfolio/Wordmark";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -65,7 +66,7 @@ function LoginPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative flex flex-1 items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16"
+        className="sign-in relative flex flex-1 items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16"
       >
         <AmbientGlassBackdrop />
         <motion.section
@@ -76,13 +77,7 @@ function LoginPage() {
           className="relative z-10 flex w-full max-w-[420px] flex-col gap-6 rounded-xl border border-zinc-200/80 bg-white/75 p-8 shadow-[0_8px_32px_-8px_rgba(9,9,11,0.08)] backdrop-blur-md"
         >
           <div className="flex flex-col items-start gap-2">
-            <img
-              src="/brand/zain-haidar-logo.svg"
-              alt="Zain HAIDAR"
-              width="124"
-              height="32"
-              className="h-8 w-auto object-contain"
-            />
+            <Wordmark />
             <span className="pt-1 font-mono text-mono-sm uppercase text-accent">
               PORTFOLIO STUDIO ACCESS
             </span>

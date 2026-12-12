@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/portfolio/Wordmark";
 import { useEffect } from "react";
 import { SiteContentContext } from "@/lib/site-content";
 import { getSiteSettings } from "@/lib/site-settings.functions";
@@ -28,11 +29,7 @@ function NotFoundComponent() {
           href="/"
           aria-label="Zain Haidar, home"
         >
-          <img
-            src="/brand/zain-haidar-logo.svg"
-            alt="Zain HAIDAR"
-            className="h-8 w-auto object-contain"
-          />
+          <Wordmark />
         </a>
         <p className="system-code" aria-hidden="true">
           404
@@ -78,11 +75,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           href="/"
           aria-label="Zain Haidar, home"
         >
-          <img
-            src="/brand/zain-haidar-logo.svg"
-            alt="Zain HAIDAR"
-            className="h-8 w-auto object-contain"
-          />
+          <Wordmark />
         </a>
         <h1 className="mt-5 font-headline text-headline-md font-semibold text-on-surface">
           This page did not load

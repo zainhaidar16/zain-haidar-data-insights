@@ -7,7 +7,6 @@ import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ProjectCard } from "@/components/portfolio/LatestProjects";
 import {
-  AmbientGlassBackdrop,
   FadeUp,
   normalizePowerBi,
   ScrollProgressBar,
@@ -102,8 +101,7 @@ function ServiceDetail() {
         </div>
 
         {/* Hero with Single Dominant Primary CTA */}
-        <section className="relative overflow-hidden border-b border-border-hairline">
-          <AmbientGlassBackdrop />
+        <section className="folio-banner offering relative overflow-hidden border-b border-border-hairline">
           <div className="relative mx-auto max-w-7xl px-6 pb-12 pt-4">
             <FadeUp className="flex max-w-3xl flex-col items-start gap-5">
               <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm uppercase text-on-accent-tint">

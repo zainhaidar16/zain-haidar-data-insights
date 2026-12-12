@@ -207,7 +207,7 @@ function Contact() {
       >
         <AmbientGlassBackdrop />
         <div className={`${DS_CONTAINER} relative`}>
-          <div className="mb-8 flex max-w-2xl flex-col gap-3 md:mb-10">
+          <div className="enquiry mb-8 flex max-w-2xl flex-col gap-3 md:mb-10">
             <span className="font-mono text-mono-sm font-medium uppercase text-accent">
               CONTACT
             </span>

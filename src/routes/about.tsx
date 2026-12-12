@@ -74,7 +74,7 @@ function About() {
         )}
 
         {/* 1. Bio + Portrait */}
-        <section className={`border-b border-border-hairline ${DS_SECTION}`}>
+        <section className={`biography border-b border-border-hairline ${DS_SECTION}`}>
           <div
             className={`${DS_CONTAINER} grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12`}
           >

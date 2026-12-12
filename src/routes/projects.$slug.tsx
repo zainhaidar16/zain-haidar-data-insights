@@ -77,7 +77,7 @@ function ProjectDetail() {
         </div>
 
         {/* Hero Header */}
-        <section className="mx-auto max-w-7xl px-6 pb-10 pt-4">
+        <section className="case-lead mx-auto max-w-7xl px-6 pb-10 pt-4">
           <div className="flex max-w-3xl flex-col items-start gap-5">
             <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm font-medium uppercase text-on-accent-tint">
               {categoryLabel}

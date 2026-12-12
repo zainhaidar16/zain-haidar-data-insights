@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/portfolio/Wordmark";
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
@@ -53,21 +54,14 @@ export function Header() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-50 border-b border-border-hairline bg-white/90 backdrop-blur-md">
+      <header className="masthead sticky top-0 z-50 border-b border-border-hairline bg-white/90 backdrop-blur-md">
         <div className={`${DS_CONTAINER} flex h-16 items-center justify-between gap-4`}>
           <Link
             to="/"
             className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             aria-label="Zain Haidar, home"
           >
-            <img
-              src="/brand/zain-haidar-logo.svg"
-              alt="Zain HAIDAR"
-              width="124"
-              height="32"
-              className="h-8 w-auto object-contain"
-            />
-          </Link>
+            <Wordmark /></Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
             {navigation.map((item) => {

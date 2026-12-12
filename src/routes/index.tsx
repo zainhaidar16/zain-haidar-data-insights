@@ -5,7 +5,6 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import {
-  AmbientGlassBackdrop,
   normalizePowerBi,
   ScrollProgressBar,
   SectionDivider,
@@ -48,15 +47,9 @@ function Home() {
       <ScrollProgressBar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* 1. Identity & Availability — immediately readable with zero JS entrance delay */}
-        <section className="relative overflow-hidden border-b border-border-hairline">
-          <AmbientGlassBackdrop />
-          <div
-            className="studio-dot-grid pointer-events-none absolute inset-0 opacity-50"
-            aria-hidden="true"
-          />
-
+        <section className="cover relative overflow-hidden border-b border-border-hairline">
           <div className={`${DS_CONTAINER} relative ${DS_SECTION}`}>
-            <div className="flex max-w-3xl flex-col items-start gap-5">
+            <div className="identity flex max-w-3xl flex-col items-start gap-5">
               <p className="font-mono text-mono-sm font-medium uppercase text-accent">
                 Data &amp; Business Intelligence Analyst
               </p>
@@ -65,19 +58,15 @@ function Home() {
                 Zain Haidar
               </h1>
 
-              <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border-hairline bg-white/90 px-3.5 py-2 font-mono text-mono-sm font-medium text-on-surface">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                <span>
-                  Vienna, Austria — Open to full-time, English-speaking roles in Austria and across
-                  Europe.
-                </span>
-              </p>
-
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
                 I use SQL and Python to check and prepare data, then build Power BI reports that
                 help teams track revenue, service levels and operational performance.
               </p>
 
+              <p className="availability">
+                <span aria-hidden="true" />
+                Vienna, Austria — Open to full-time, English-speaking roles in Austria and across Europe.
+              </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {primaryCaseCta.slug ? (
                   <Link

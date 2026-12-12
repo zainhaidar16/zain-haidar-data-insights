@@ -4,7 +4,7 @@ import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
 import { FinalCTA } from "@/components/portfolio/FinalCTA";
 import { ServiceCards } from "@/components/portfolio/ServicesMarketplace";
-import { AmbientGlassBackdrop, FadeUp } from "@/components/portfolio/EditorialMotion";
+import { FadeUp } from "@/components/portfolio/EditorialMotion";
 import { getServicesPageData } from "@/lib/public-data.functions";
 import { pageHead } from "@/lib/seo";
 
@@ -42,8 +42,7 @@ function Services() {
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Header */}
-        <section className="relative overflow-hidden border-b border-border-hairline py-10 md:py-14 lg:py-16">
-          <AmbientGlassBackdrop />
+        <section className="folio-banner services relative overflow-hidden border-b border-border-hairline py-10 md:py-14 lg:py-16">
           <div className="relative mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-6 px-4 md:flex-row md:items-end md:px-6 xl:px-8">
             <FadeUp className="flex max-w-2xl flex-col gap-3">
               <span className="font-mono text-mono-sm font-medium uppercase text-accent">

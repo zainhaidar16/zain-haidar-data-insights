@@ -365,3 +365,260 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Portfolio typography and navigation */
+:root {
+  --color-on-surface: #0c1932;
+  --color-primary: #10244b;
+  --color-surface-dark: #07142c;
+  --color-on-surface-dark-muted: #aec0da;
+  --color-on-surface-muted: #475973;
+  --color-surface-secondary: #f1f5fb;
+  --color-border-hairline: #d7e0ed;
+  --color-accent: #1c51dc;
+  --color-border-dark: #283959;
+}
+.brand-name {
+  margin-left: 0.65rem;
+  font: 700 1.15rem/1 var(--font-display);
+  letter-spacing: -0.055em;
+}
+.masthead {
+  background: rgb(255 255 255 / 0.97);
+}
+.masthead nav a {
+  font-size: 0.9rem;
+}
+#main-content h1,
+.system-card h1 {
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 1.035;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+#main-content h2.text-headline-lg {
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+#main-content .font-mono.uppercase {
+  letter-spacing: 0.085em;
+}
+:is(.masthead, #main-content) :is(a, button).bg-primary {
+  border-radius: 0.45rem;
+  transition: background 0.2s;
+}
+:is(.masthead, #main-content) :is(a, button).bg-primary:hover {
+  background: #153fbb;
+  opacity: 1;
+}
+
+/* The contour drawing is decorative and requires no client JS. */
+.cover,
+.folio-banner,
+.sign-in,
+.system-page {
+  background: #07142c url("/contours.svg") right center / auto 100% no-repeat;
+}
+.cover,
+.folio-banner {
+  --color-on-surface: white;
+  --color-on-surface-muted: #c6d4ec;
+  --color-accent: #93caff;
+  --color-primary: #285cf4;
+  isolation: isolate;
+}
+:is(.cover, .folio-banner)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #07142c 47%, transparent 66%);
+  z-index: -1;
+}
+.cover > div {
+  padding-block: clamp(4rem, 7vw, 7.3rem);
+}
+.identity {
+  width: 52%;
+  gap: 1.45rem;
+}
+.identity > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.identity > p:first-child:before {
+  content: "";
+  width: 2.4rem;
+  height: 2px;
+  background: #508dff;
+  flex: none;
+}
+#main-content .identity h1 {
+  font-size: clamp(3rem, 8.35vw, 6.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+.identity h1:after {
+  content: ".";
+  color: #548aff;
+}
+.identity .font-body {
+  max-width: 49ch;
+  line-height: 1.65;
+}
+.availability {
+  display: flex;
+  gap: 0.8rem;
+  color: #c6d4ec;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  max-width: 50ch;
+}
+.availability span {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #61e5b7;
+  margin-top: 0.53em;
+  box-shadow: 0 0 0 4px #61e5b71a;
+}
+.identity a.border {
+  background: #0b1c39;
+  border-color: #536888;
+}
+.identity a.border:hover {
+  background: #193260;
+}
+.identity a {
+  min-height: 50px;
+}
+.folio-banner {
+  background-size: min(52%, 720px) auto;
+}
+.folio-banner:before {
+  background: linear-gradient(90deg, #07142c 46%, #07142c22 95%);
+}
+.services:before {
+  background: linear-gradient(90deg, #07142c 43%, #07142c88);
+}
+.offering {
+  background-position: 125% 45%;
+}
+.case-lead {
+  padding-block: 3rem;
+  background: linear-gradient(110deg, #edf4ff, transparent 90%);
+}
+.case-lead > div:first-child {
+  border-left: 3px solid var(--color-accent);
+  padding-left: clamp(1rem, 3vw, 3rem);
+  max-width: 60rem;
+}
+.biography {
+  background: #f2f6fd;
+}
+.biography .max-w-md {
+  background: white;
+  transform: rotate(1.5deg);
+  box-shadow: 12px 14px 0 #204dde;
+  max-width: 22rem;
+}
+.enquiry {
+  border-left: 3px solid #285cf4;
+  padding-left: 1.5rem;
+}
+#main-content :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
+  outline: 2px solid #285cf4;
+  outline-offset: 3px;
+}
+#main-content [class~="group/spotlight"] {
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px #132f5f09;
+}
+#main-content [class~="group/spotlight"]:has(a.group:hover) {
+  box-shadow: 0 14px 38px #123e851c;
+  border-color: #92afea;
+}
+.project-frame {
+  padding: 5%;
+  background: #e8eef9;
+  overflow: hidden;
+}
+.project-frame img {
+  box-shadow: 0 5px 16px #173a7326;
+  transition: transform 0.35s;
+}
+a:hover .project-frame img {
+  transform: scale(1.04);
+}
+footer.bg-surface-dark {
+  border-top: 4px solid #285cf4;
+}
+.sign-in > .relative,
+.system-card {
+  background: white;
+  border-top: 4px solid #285cf4;
+}
+#main-content.sign-in h1 {
+  font-size: 2rem;
+}
+@media (max-width: 1023px) {
+  .masthead .brand-name {
+    display: none;
+  }
+  .cover {
+    background-size: 63% auto;
+    background-position: 125% center;
+  }
+  .identity {
+    width: 60%;
+  }
+  .folio-banner:before {
+    background: #07142cd9;
+  }
+}
+@media (max-width: 767px) {
+  .identity {
+    width: 100%;
+    gap: 1.1rem;
+  }
+  .cover {
+    background-size: 100% auto;
+    background-position: center bottom -15vw;
+  }
+  .cover:before {
+    background: linear-gradient(#07142c 0 calc(100% - 42vw), transparent);
+  }
+  .cover > div {
+    padding: 3rem 1.25rem 43vw;
+  }
+  #main-content .identity h1 {
+    font-size: 14vw;
+  }
+  .identity a {
+    width: 100%;
+    padding-inline: 1rem;
+    font-size: 0.95rem;
+  }
+  .identity > div {
+    width: 100%;
+  }
+  .identity .font-mono {
+    font-size: 0.68rem;
+  }
+  .biography .max-w-md {
+    max-width: min(20rem, 90%);
+  }
+  .case-lead {
+    padding-inline: 1rem;
+  }
+  .masthead .brand-name {
+    display: inline;
+  }
+}
+@media (max-width: 420px) {
+  .masthead .brand-name {
+    display: none;
+  }
+}
