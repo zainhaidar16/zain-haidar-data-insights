@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Copy } from "lucide-react";
 import { Header } from "@/components/portfolio/Header";
@@ -16,7 +15,8 @@ import {
   SpotlightCard,
   STUDIO_EASE,
 } from "@/components/portfolio/EditorialMotion";
-import { getProjectsPageData, getServiceDetailData } from "@/lib/public-data.functions";
+import { getServiceDetailData } from "@/lib/public-data.functions";
+import { SERVICE_EVIDENCE_NOTES } from "@/lib/project-discovery";
 import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/seo";
 
@@ -38,20 +38,14 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServiceDetail() {
-  const { service: s } = Route.useLoaderData();
+  const { service: s, relatedProjects } = Route.useLoaderData();
   const profile = useSiteContent();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
 
-  const { data: allProjectsData } = useQuery({
-    queryKey: ["public-projects-service-related"],
-    queryFn: () => getProjectsPageData(),
-    staleTime: 5 * 60 * 1000,
-  });
-
   if (!s) return null;
 
-  const relatedProjects = (allProjectsData?.projects ?? []).slice(0, 3);
+  const evidenceNote = SERVICE_EVIDENCE_NOTES[s.slug];
 
   const deliverables = s.deliverables?.length
     ? s.deliverables
@@ -139,15 +133,22 @@ function ServiceDetail() {
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left: Main Content (7 cols) */}
             <div className="flex flex-col gap-12 lg:col-span-7">
-              {s.full_description && (
+              {(s.full_description || evidenceNote) && (
                 <div className="flex flex-col gap-3">
                   <SectionDivider className="mb-1" />
                   <h2 className="font-headline text-headline-md font-semibold text-on-surface">
                     Where this helps
                   </h2>
-                  <p className="font-body text-body-md text-on-surface-muted text-pretty">
-                    {normalizePowerBi(s.full_description)}
-                  </p>
+                  {s.full_description && (
+                    <p className="max-w-[65ch] font-body text-body-md text-on-surface-muted text-pretty">
+                      {normalizePowerBi(s.full_description)}
+                    </p>
+                  )}
+                  {evidenceNote && (
+                    <p className="max-w-[65ch] rounded-lg border border-border-hairline bg-surface-secondary p-4 font-body text-body-sm text-on-surface">
+                      {evidenceNote}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -279,19 +280,19 @@ function ServiceDetail() {
 
                   <div className="divide-y divide-border-hairline border-y border-border-hairline">
                     <div className="flex items-center justify-between gap-4 py-3.5">
-                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-                        Typical Timeline
+                      <span className="font-mono text-mono-sm font-medium uppercase text-on-surface-muted">
+                        Timeline
                       </span>
-                      <span className="font-mono text-mono-md text-on-surface tabular-nums">
-                        2–4 Weeks
+                      <span className="font-mono text-mono-md font-medium text-on-surface">
+                        Confirmed per scope
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-4 py-3.5">
-                      <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                      <span className="font-mono text-mono-sm font-medium uppercase text-on-surface-muted">
                         Engagement Format
                       </span>
-                      <span className="font-mono text-mono-md text-on-surface">
-                        Fixed-scope / Retainer
+                      <span className="font-mono text-mono-md font-medium text-on-surface">
+                        Scoped project or advisory
                       </span>
                     </div>
                   </div>
@@ -361,20 +362,20 @@ function ServiceDetail() {
 
         {/* Related Case Studies Strip */}
         {relatedProjects.length > 0 && (
-          <section className="mx-auto max-w-7xl px-6 pb-16 pt-4">
+          <section className="mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 md:px-6 md:pb-16 xl:px-8">
             <SectionDivider />
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+              <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
                 Related case studies
               </h2>
               <Link
                 to="/projects"
-                className="editorial-link font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
+                className="editorial-link inline-flex min-h-[44px] items-center font-mono text-mono-sm font-medium text-on-surface-muted transition-colors hover:text-accent"
               >
                 View all projects →
               </Link>
             </div>
-            <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {relatedProjects.map((item) => (
                 <ProjectCard key={item.id} project={item} compact />
               ))}

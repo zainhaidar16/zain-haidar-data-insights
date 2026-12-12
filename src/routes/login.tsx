@@ -12,6 +12,7 @@ export const Route = createFileRoute("/login")({
     meta: [
       { title: "Sign in — Zain Haidar Studio" },
       { name: "description", content: "Sign in to Zain Haidar portfolio studio." },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: LoginPage,

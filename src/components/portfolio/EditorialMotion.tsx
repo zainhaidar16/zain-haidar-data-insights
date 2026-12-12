@@ -153,6 +153,10 @@ export function ScrollProgressBar() {
 
 /** Architectural 1px divider that draws left-to-right on scroll into view. */
 export function SectionDivider({ className = "mb-8" }: { className?: string }) {
+  const prefersReducedMotion = useReducedMotion();
+  if (prefersReducedMotion) {
+    return <div aria-hidden="true" className={`h-px w-full bg-border-hairline ${className}`} />;
+  }
   return (
     <motion.div
       aria-hidden="true"
@@ -172,13 +176,11 @@ interface FadeUpProps extends HTMLMotionProps<"div"> {
   y?: number;
 }
 
-export function FadeUp({
-  children,
-  delay = 0,
-  y = 18,
-  className = "",
-  ...rest
-}: FadeUpProps) {
+export function FadeUp({ children, delay = 0, y = 18, className = "", ...rest }: FadeUpProps) {
+  const prefersReducedMotion = useReducedMotion();
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
   return (
     <motion.div
       initial={{ opacity: 0, y }}
@@ -213,9 +215,7 @@ export function HeroShowcaseParallax({
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={prefersReducedMotion ? undefined : { y, scale }}>
-        {children}
-      </motion.div>
+      <motion.div style={prefersReducedMotion ? undefined : { y, scale }}>{children}</motion.div>
     </div>
   );
 }

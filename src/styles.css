@@ -3,7 +3,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Precision Cobalt & Carbon Studio Color Tokens (Stitch projects/16097480578379502350) */
+  /* Public Design System Color Tokens */
   --color-surface: #ffffff;
   --color-on-surface: #09090b;
   --color-surface-secondary: #f4f4f5;
@@ -12,13 +12,16 @@
   --color-on-surface-dark: #ffffff;
   --color-on-surface-dark-muted: #a1a1aa;
   --color-border-hairline: #e4e4e7;
+  --color-input-border: #71717a;
   --color-border-dark: #27272a;
   --color-primary: #09090b;
   --color-on-primary: #ffffff;
   --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
   --color-on-accent: #ffffff;
   --color-accent-tint: #eff6ff;
   --color-on-accent-tint: #1d4ed8;
+  --color-focus-dark: #93c5fd;
   --color-success-container: #dcfce7;
   --color-on-success-container: #15803d;
   --color-draft-container: #f4f4f5;
@@ -26,7 +29,7 @@
   --color-error: #dc2626;
   --color-on-error: #ffffff;
   --color-error-container: #fee2e2;
-  --color-on-error-container: #cb2323;
+  --color-on-error-container: #dc2626;
 
   /* Shadcn/UI & compatibility semantic aliases */
   --color-background: #ffffff;
@@ -44,7 +47,7 @@
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
   --color-border: #e4e4e7;
-  --color-input: #e4e4e7;
+  --color-input: #71717a;
   --color-ring: #2563eb;
 
   /* Typography Families */
@@ -56,76 +59,109 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Studio Type Scale */
-  --text-display-lg: 3.5rem;
-  --text-display-lg--line-height: 3.875rem;
-  --text-display-lg--letter-spacing: -0.03em;
+  /* Responsive Public Type Scale (phone / 768px / 1024px+ via CSS custom properties) */
+  /* H1: 32/38 -> 40/48 -> 48/56 (-0.025em) */
+  --text-display-lg: var(--ds-h1-size);
+  --text-display-lg--line-height: var(--ds-h1-leading);
+  --text-display-lg--letter-spacing: -0.025em;
 
   --text-display-lg-mobile: 2rem;
-  --text-display-lg-mobile--line-height: 2.25rem;
-  --text-display-lg-mobile--letter-spacing: -0.03em;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.025em;
 
-  --text-headline-lg: 2.25rem;
-  --text-headline-lg--line-height: 2.625rem;
-  --text-headline-lg--letter-spacing: -0.03em;
+  /* H2: 26/32 -> 28/36 -> 32/40 (-0.025em) */
+  --text-headline-lg: var(--ds-h2-size);
+  --text-headline-lg--line-height: var(--ds-h2-leading);
+  --text-headline-lg--letter-spacing: -0.025em;
 
-  --text-headline-lg-mobile: 1.75rem;
-  --text-headline-lg-mobile--line-height: 2.125rem;
-  --text-headline-lg-mobile--letter-spacing: -0.03em;
+  --text-headline-lg-mobile: 1.625rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: -0.025em;
 
-  --text-headline-md: 1.5rem;
-  --text-headline-md--line-height: 1.875rem;
-  --text-headline-md--letter-spacing: -0.03em;
+  /* H3: 20/26 -> 20/28 -> 22/28 (-0.02em) */
+  --text-headline-md: var(--ds-h3-size);
+  --text-headline-md--line-height: var(--ds-h3-leading);
+  --text-headline-md--letter-spacing: -0.02em;
 
-  --text-headline-sm: 1.125rem;
-  --text-headline-sm--line-height: 1.5rem;
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.625rem;
   --text-headline-sm--letter-spacing: -0.02em;
 
-  --text-title-lg: 1.125rem;
-  --text-title-lg--line-height: 1.5rem;
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
   --text-title-lg--letter-spacing: -0.02em;
 
   --text-title-md: 0.9375rem;
   --text-title-md--line-height: 1.375rem;
 
-  --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.75rem;
+  /* Lead: 17/26 -> 18/28 -> 18/28 */
+  --text-body-lg: var(--ds-lead-size);
+  --text-body-lg--line-height: var(--ds-lead-leading);
   --text-body-lg--letter-spacing: -0.01em;
 
-  --text-body-md: 0.9375rem;
-  --text-body-md--line-height: 1.5rem;
+  /* Body: 16/24 -> 16/26 -> 16/26 */
+  --text-body-md: 1rem;
+  --text-body-md--line-height: var(--ds-body-leading);
 
-  --text-body-sm: 0.8125rem;
-  --text-body-sm--line-height: 1.25rem;
+  /* Card copy: 15/22 -> 15/24 -> 15/24 */
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: var(--ds-card-leading);
 
+  /* Controls: Inter 600, 14/20 */
   --text-label-lg: 0.875rem;
   --text-label-lg--line-height: 1.25rem;
 
-  --text-label-md: 0.8125rem;
-  --text-label-md--line-height: 1.125rem;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
 
-  --text-label-sm: 0.75rem;
-  --text-label-sm--line-height: 1rem;
+  --text-label-sm: 0.8125rem;
+  --text-label-sm--line-height: 1.125rem;
 
-  --text-mono-lg: 1.5rem;
-  --text-mono-lg--line-height: 1.875rem;
+  /* Metadata: IBM Plex Mono 500, 13/18 -> 13/20 */
+  --text-mono-lg: 1.375rem;
+  --text-mono-lg--line-height: 1.75rem;
   --text-mono-lg--letter-spacing: -0.02em;
 
-  --text-mono-md: 0.875rem;
-  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: var(--ds-meta-leading);
 
-  --text-mono-sm: 0.75rem;
-  --text-mono-sm--line-height: 1rem;
-  --text-mono-sm--letter-spacing: 0.04em;
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: var(--ds-meta-leading);
+  --text-mono-sm--letter-spacing: 0.03em;
 
-  /* Radii */
+  /* Radii: 8px controls, 12px panels */
   --radius-sm: 4px;
-  --radius-md: 10px;
+  --radius-md: 8px;
   --radius-lg: 12px;
 }
 
-/* Admin & shadcn CSS variable tokens */
+/* Public Design System Responsive Tokens + Preserved Admin/Shadcn Aliases */
 :root {
+  /* Responsive type tokens (phone defaults) */
+  --ds-h1-size: 2rem;
+  --ds-h1-leading: 2.375rem;
+  --ds-h2-size: 1.625rem;
+  --ds-h2-leading: 2rem;
+  --ds-h3-size: 1.25rem;
+  --ds-h3-leading: 1.625rem;
+  --ds-lead-size: 1.0625rem;
+  --ds-lead-leading: 1.625rem;
+  --ds-body-leading: 1.5rem;
+  --ds-card-leading: 1.375rem;
+  --ds-meta-leading: 1.125rem;
+
+  /* Public spacing & layout tokens */
+  --ds-container-max: 1280px;
+  --ds-gutter: 16px;
+  --ds-section-y: 40px;
+  --ds-card-gap: 16px;
+  --ds-hit-min: 44px;
+  --ds-field-height: 48px;
+  --ds-radius-control: 8px;
+  --ds-radius-panel: 12px;
+  --ds-measure: 65ch;
+
+  /* Preserved Admin & shadcn CSS variable aliases (do not alter studio/admin styling) */
   --site-bg: #f4f4f5;
   --site-bg-soft: #f4f4f5;
   --background: #ffffff;
@@ -153,6 +189,43 @@
   --radius-card: 12px;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --ds-h1-size: 2.5rem;
+    --ds-h1-leading: 3rem;
+    --ds-h2-size: 1.75rem;
+    --ds-h2-leading: 2.25rem;
+    --ds-h3-size: 1.25rem;
+    --ds-h3-leading: 1.75rem;
+    --ds-lead-size: 1.125rem;
+    --ds-lead-leading: 1.75rem;
+    --ds-body-leading: 1.625rem;
+    --ds-card-leading: 1.5rem;
+    --ds-meta-leading: 1.25rem;
+    --ds-gutter: 24px;
+    --ds-section-y: 56px;
+    --ds-card-gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ds-h1-size: 3rem;
+    --ds-h1-leading: 3.5rem;
+    --ds-h2-size: 2rem;
+    --ds-h2-leading: 2.5rem;
+    --ds-h3-size: 1.375rem;
+    --ds-h3-leading: 1.75rem;
+    --ds-section-y: 64px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --ds-gutter: 32px;
+  }
+}
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -174,7 +247,6 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: clip;
   }
 
   .font-mono {
@@ -191,9 +263,32 @@
     outline-offset: 2px;
   }
 
-  [id] {
+  .bg-surface-dark :focus-visible,
+  footer.bg-surface-dark :focus-visible {
+    outline-color: var(--color-focus-dark);
+  }
+
+  [id],
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex] {
     scroll-margin-top: 96px;
   }
+}
+
+/* Shared Public Layout Container & Section Spacing */
+.ds-container {
+  width: 100%;
+  max-width: var(--ds-container-max);
+  margin-inline: auto;
+  padding-inline: var(--ds-gutter);
+}
+
+.ds-section {
+  padding-block: var(--ds-section-y);
 }
 
 /* Subtle architectural dot grid for hero / studio canvas */
@@ -262,7 +357,11 @@
   html {
     scroll-behavior: auto;
   }
-  .editorial-link::after {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

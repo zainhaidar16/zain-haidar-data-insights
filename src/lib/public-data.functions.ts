@@ -1,6 +1,8 @@
 import type { Database } from "@/integrations/supabase/types";
 import { createServerFn } from "@tanstack/react-start";
 import { getPublicSupabaseClient } from "./public-supabase.server";
+import { curateProject } from "@/data/project-evidence";
+import { selectProjectsForService, selectRelatedProjects } from "./project-discovery";
 import { z } from "zod";
 import type { Certification, Experience, Project, Service, Skill } from "@/lib/api";
 
@@ -18,7 +20,7 @@ function parseArray<T = unknown>(val: unknown): T[] {
 }
 
 function mapProjectRow(row: Database["public"]["Tables"]["projects"]["Row"]): Project {
-  return {
+  return curateProject({
     ...row,
     approach: parseArray<string>(row.approach),
     outcome: parseArray<string>(row.outcome),
@@ -30,7 +32,7 @@ function mapProjectRow(row: Database["public"]["Tables"]["projects"]["Row"]): Pr
     solution_steps: parseArray<{ title: string; description: string }>(row.solution_steps),
     business_impact: parseArray<string>(row.business_impact),
     gallery: parseArray<{ image_url: string; alt_text?: string; caption?: string }>(row.gallery),
-  } as Project;
+  } as Project);
 }
 
 function mapServiceRow(row: Database["public"]["Tables"]["services"]["Row"]): Service {
@@ -43,6 +45,34 @@ function mapServiceRow(row: Database["public"]["Tables"]["services"]["Row"]): Se
     process_steps: parseArray<{ title: string; description: string }>(row.process_steps),
     faq: parseArray<{ question: string; answer: string }>(row.faq),
   } as Service;
+}
+
+const PROJECT_CARD_COLUMNS =
+  "id, slug, title, category, short_description, outcome, technologies, metrics, image_url, sort_order, featured";
+
+async function fetchProjectCards(): Promise<Project[]> {
+  const { data, error } = await getPublicSupabaseClient()
+    .from("projects")
+    .select(PROJECT_CARD_COLUMNS)
+    .eq("status", "published")
+    .order("sort_order", { ascending: true });
+
+  if (error) throw error;
+  return (data ?? []).map((row) =>
+    curateProject({
+      ...row,
+      approach: [],
+      outcome: parseArray<string>(row.outcome),
+      technologies: parseArray<string>(row.technologies),
+      metrics: parseArray<{ label: string; value: string }>(row.metrics),
+      data_sources: [],
+      key_features: [],
+      challenges: [],
+      solution_steps: [],
+      business_impact: [],
+      gallery: [],
+    } as unknown as Project),
+  );
 }
 
 async function fetchProjects(limit?: number, featuredOnly = false): Promise<Project[]> {
@@ -76,7 +106,7 @@ async function fetchServices(limit?: number): Promise<Service[]> {
 
 export const getProjectsPageData = createServerFn({ method: "GET" }).handler(async () => {
   try {
-    const projects = await fetchProjects();
+    const projects = await fetchProjectCards();
     return { projects, unavailable: false };
   } catch {
     return { projects: [] as Project[], unavailable: true };
@@ -93,25 +123,28 @@ export const getServicesPageData = createServerFn({ method: "GET" }).handler(asy
 });
 
 export const getHomePageData = createServerFn({ method: "GET" }).handler(async () => {
-  const [projects, services, about] = await Promise.allSettled([
-    fetchProjects(),
-    fetchServices(),
-    fetchAboutData(),
+  const [projects, experiencesResult] = await Promise.allSettled([
+    fetchProjectCards(),
+    (async () =>
+      getPublicSupabaseClient()
+        .from("experience")
+        .select("*")
+        .order("sort_order", { ascending: true }))(),
   ]);
+
+  const experiencesOk = experiencesResult.status === "fulfilled" && !experiencesResult.value.error;
+  const experiences = experiencesOk
+    ? (experiencesResult.value.data ?? []).map((e) => ({
+        ...e,
+        bullet_points: parseArray<string>(e.bullet_points),
+      }))
+    : ([] as Experience[]);
+
   return {
     projects: projects.status === "fulfilled" ? projects.value : ([] as Project[]),
-    services: services.status === "fulfilled" ? services.value : ([] as Service[]),
-    ...(about.status === "fulfilled"
-      ? about.value
-      : {
-          experiences: [] as Experience[],
-          skills: [] as Skill[],
-          certifications: [] as Certification[],
-        }),
+    experiences: experiences as Experience[],
     projectsUnavailable: projects.status === "rejected",
-    contentUnavailable:
-      [projects, services, about].some((r) => r.status === "rejected") ||
-      (about.status === "fulfilled" && about.value.unavailable),
+    contentUnavailable: projects.status === "rejected" || !experiencesOk,
   };
 });
 
@@ -119,14 +152,31 @@ export const getProjectDetailData = createServerFn({ method: "GET" })
   .inputValidator((input) => z.object({ slug: z.string().min(1).max(200) }).parse(input))
   .handler(async ({ data }) => {
     try {
-      const { data: project, error } = await getPublicSupabaseClient()
-        .from("projects")
-        .select("*")
-        .eq("slug", data.slug)
-        .eq("status", "published")
-        .maybeSingle();
-      if (error) throw error;
-      return { project: project ? mapProjectRow(project) : null };
+      const [projectResult, cardsResult] = await Promise.allSettled([
+        getPublicSupabaseClient()
+          .from("projects")
+          .select("*")
+          .eq("slug", data.slug)
+          .eq("status", "published")
+          .maybeSingle(),
+        fetchProjectCards(),
+      ]);
+
+      if (projectResult.status === "rejected" || projectResult.value.error) {
+        throw projectResult.status === "rejected"
+          ? projectResult.reason
+          : projectResult.value.error;
+      }
+
+      const mappedProject = projectResult.value.data
+        ? mapProjectRow(projectResult.value.data)
+        : null;
+      const cards = cardsResult.status === "fulfilled" ? cardsResult.value : ([] as Project[]);
+      const relatedProjects = mappedProject
+        ? selectRelatedProjects(mappedProject, cards, 3)
+        : ([] as Project[]);
+
+      return { project: mappedProject, relatedProjects };
     } catch {
       throw new Error("Project details are temporarily unavailable. Please try again.");
     }
@@ -148,15 +198,33 @@ export const getServiceDetailData = createServerFn({ method: "GET" })
   .inputValidator((input) => z.object({ slug: z.string().min(1).max(200) }).parse(input))
   .handler(async ({ data }) => {
     try {
-      const { data: service, error } = await getPublicSupabaseClient()
-        .from("services")
-        .select("*")
-        .eq("slug", data.slug)
-        .eq("is_active", true)
-        .maybeSingle();
-      if (error) throw error;
+      const [serviceResult, cardsResult] = await Promise.allSettled([
+        getPublicSupabaseClient()
+          .from("services")
+          .select("*")
+          .eq("slug", data.slug)
+          .eq("is_active", true)
+          .maybeSingle(),
+        fetchProjectCards(),
+      ]);
+
+      if (serviceResult.status === "rejected" || serviceResult.value.error) {
+        throw serviceResult.status === "rejected"
+          ? serviceResult.reason
+          : serviceResult.value.error;
+      }
+
+      const mappedService = serviceResult.value.data
+        ? mapServiceRow(serviceResult.value.data)
+        : null;
+      const cards = cardsResult.status === "fulfilled" ? cardsResult.value : ([] as Project[]);
+      const relatedProjects = mappedService
+        ? selectProjectsForService(mappedService.slug, cards, 3)
+        : ([] as Project[]);
+
       return {
-        service: service ? mapServiceRow(service) : null,
+        service: mappedService,
+        relatedProjects,
       };
     } catch {
       throw new Error("Service details are temporarily unavailable. Please try again.");

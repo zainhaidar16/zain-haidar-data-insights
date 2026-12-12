@@ -22,18 +22,15 @@ export const Route = createFileRoute("/services/")({
 const engagementSteps = [
   {
     step: "01 · DISCOVERY & SCOPE",
-    detail:
-      "Align on business questions, data sources, and fixed deliverables before work begins.",
+    detail: "Align on business questions, data sources, and fixed deliverables before work begins.",
   },
   {
     step: "02 · BUILD & ITERATE",
-    detail:
-      "Rapid prototype-to-production cycles with async walkthroughs and metric validation.",
+    detail: "Rapid prototype-to-production cycles with async walkthroughs and metric validation.",
   },
   {
     step: "03 · HANDOVER & DOCS",
-    detail:
-      "Cleanly documented DAX, SQL, and refresh schedules so your team owns the system.",
+    detail: "Cleanly documented DAX, SQL, and refresh schedules so your team owns the system.",
   },
 ] as const;
 
@@ -45,26 +42,26 @@ function Services() {
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* Header */}
-        <section className="relative overflow-hidden border-b border-border-hairline py-12 lg:py-16">
+        <section className="relative overflow-hidden border-b border-border-hairline py-10 md:py-14 lg:py-16">
           <AmbientGlassBackdrop />
-          <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 md:flex-row md:items-end">
+          <div className="relative mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-6 px-4 md:flex-row md:items-end md:px-6 xl:px-8">
             <FadeUp className="flex max-w-2xl flex-col gap-3">
-              <span className="font-mono text-mono-sm uppercase text-accent">
-                SERVICES · {String(services.length).padStart(2, "0")} CAPABILITIES
+              <span className="font-mono text-mono-sm font-medium uppercase text-accent">
+                SERVICES ({String(services.length).padStart(2, "0")})
               </span>
-              <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface md:text-display-lg">
+              <h1 className="font-headline text-display-lg font-semibold text-on-surface">
                 Analytical Services
               </h1>
-              <p className="font-body text-body-lg text-on-surface-muted text-pretty">
-                Focused BI engineering, semantic modeling, and executive reporting engagements for
-                DACH &amp; European teams.
+              <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
+                Focused BI engineering, semantic modelling, and executive reporting engagements for
+                Austrian &amp; European teams.
               </p>
             </FadeUp>
             <motion.div whileTap={{ scale: 0.98 }} className="shrink-0">
               <Link
                 to="/contact"
                 search={{ intent: "freelance" }}
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-6 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
               >
                 Start a project →
               </Link>
@@ -73,8 +70,8 @@ function Services() {
         </section>
 
         {/* Flagship & 2-Column Grid Services */}
-        <section className="border-b border-border-hairline py-14 lg:py-16">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="border-b border-border-hairline py-10 md:py-14 lg:py-16">
+          <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 xl:px-8">
             <ServiceCards services={services} />
             {!services.length && (
               <div className="rounded-xl border border-border-hairline bg-surface p-8">
@@ -87,7 +84,7 @@ function Services() {
         </section>
 
         {/* 3-Step Engagement Strip */}
-        <section className="mx-auto max-w-7xl px-6 py-14">
+        <section className="mx-auto w-full max-w-[1280px] px-4 py-10 md:px-6 md:py-14 lg:py-16 xl:px-8">
           <FadeUp>
             <div className="grid grid-cols-1 divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface-secondary p-6 md:grid-cols-3 md:divide-x md:divide-y-0 lg:p-8">
               {engagementSteps.map((item, idx) => (
@@ -101,7 +98,9 @@ function Services() {
                         : "pt-5 md:pl-6 md:pt-0"
                   }`}
                 >
-                  <span className="font-mono text-mono-sm text-accent">{item.step}</span>
+                  <span className="font-mono text-mono-sm font-medium text-accent">
+                    {item.step}
+                  </span>
                   <p className="font-body text-body-sm text-on-surface-muted">{item.detail}</p>
                 </div>
               ))}

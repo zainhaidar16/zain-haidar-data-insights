@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Header } from "@/components/portfolio/Header";
 import { Footer } from "@/components/portfolio/Footer";
@@ -12,8 +11,10 @@ import {
   ScrollProgressBar,
   SectionDivider,
 } from "@/components/portfolio/EditorialMotion";
-import { getProjectDetailData, getProjectsPageData } from "@/lib/public-data.functions";
-import { pageHead } from "@/lib/seo";
+import { getProjectDetailData } from "@/lib/public-data.functions";
+import { getProjectEditorialMeta } from "@/data/project-evidence";
+import { getPublicReportAction } from "@/lib/portfolio-credibility";
+import { buildProjectJsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
@@ -28,21 +29,22 @@ export const Route = createFileRoute("/projects/$slug")({
           loaderData.project.short_description,
           "/projects/" + loaderData.project.slug,
           loaderData.project.image_url,
+          {
+            imageAlt: normalizePowerBi(loaderData.project.title),
+            ogType: "article",
+            jsonLd: buildProjectJsonLd(loaderData.project),
+          },
         )
       : {},
   component: ProjectDetail,
 });
 
 function ProjectDetail() {
-  const { project: p } = Route.useLoaderData();
-  const { data: allProjectsData } = useQuery({
-    queryKey: ["public-projects-related"],
-    queryFn: () => getProjectsPageData(),
-    staleTime: 5 * 60 * 1000,
-  });
+  const { project: p, relatedProjects } = Route.useLoaderData();
 
   if (!p) return null;
 
+  const editorial = getProjectEditorialMeta(p.slug);
   const images = p.gallery?.length
     ? p.gallery
     : p.image_url
@@ -50,11 +52,10 @@ function ProjectDetail() {
       : [];
 
   const primaryImage = images[0];
-  const relatedProjects = (allProjectsData?.projects ?? [])
-    .filter((item) => item.slug !== p.slug)
-    .slice(0, 3);
+  const primaryAction = getPublicReportAction(p);
+  const showSeparateGithub = Boolean(p.github_url) && primaryAction?.kind !== "source";
 
-  const categoryLabel = normalizePowerBi(p.category || p.study_type || "Case Study");
+  const categoryLabel = normalizePowerBi(p.study_type || p.category || "Case Study");
 
   return (
     <>
@@ -77,71 +78,88 @@ function ProjectDetail() {
 
         {/* Hero Header */}
         <section className="mx-auto max-w-7xl px-6 pb-10 pt-4">
-          <FadeUp className="flex max-w-3xl flex-col items-start gap-5">
-            <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm uppercase text-on-accent-tint">
+          <div className="flex max-w-3xl flex-col items-start gap-5">
+            <span className="rounded bg-accent-tint px-2.5 py-1 font-mono text-mono-sm font-medium uppercase text-on-accent-tint">
               {categoryLabel}
             </span>
 
-            <h1 className="font-headline text-display-lg-mobile font-semibold text-on-surface text-balance md:text-display-lg">
+            <h1 className="font-headline text-display-lg font-semibold text-on-surface text-balance">
               {normalizePowerBi(p.title)}
             </h1>
 
-            <p className="font-body text-body-lg text-on-surface-muted text-pretty">
+            <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
               {normalizePowerBi(p.hero_description || p.short_description)}
             </p>
 
-            {(p.live_url || p.github_url) && (
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                {p.live_url && (
-                  <motion.a
-                    whileTap={{ scale: 0.98 }}
-                    href={p.live_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
-                  >
-                    Open interactive report ↗
-                  </motion.a>
-                )}
-                {p.github_url && (
-                  <motion.a
-                    whileTap={{ scale: 0.98 }}
-                    href={p.github_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-hairline bg-surface px-5 py-2.5 font-label text-label-lg font-medium text-on-surface transition-colors duration-150 hover:bg-surface-secondary"
-                  >
-                    View source code ↗
-                  </motion.a>
-                )}
+            {(primaryAction || showSeparateGithub) && (
+              <div className="flex flex-col items-start gap-2.5 pt-1">
+                <div className="flex flex-wrap items-center gap-3">
+                  {primaryAction &&
+                    (primaryAction.kind === "external-report" || primaryAction.kind === "source" ? (
+                      <motion.a
+                        whileTap={{ scale: 0.98 }}
+                        href={primaryAction.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
+                      >
+                        {primaryAction.label} ↗
+                      </motion.a>
+                    ) : (
+                      <motion.a
+                        whileTap={{ scale: 0.98 }}
+                        href={primaryAction.href}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
+                      >
+                        {primaryAction.label} ↓
+                      </motion.a>
+                    ))}
+                  {showSeparateGithub && p.github_url && (
+                    <motion.a
+                      whileTap={{ scale: 0.98 }}
+                      href={p.github_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border-hairline bg-surface px-5 py-2.5 font-label text-label-lg font-semibold text-on-surface transition-colors duration-150 hover:bg-surface-secondary"
+                    >
+                      View source code ↗
+                    </motion.a>
+                  )}
+                </div>
+                {primaryAction &&
+                  primaryAction.kind !== "external-report" &&
+                  primaryAction.notice && (
+                    <p className="font-body text-body-sm text-on-surface-muted">
+                      {primaryAction.notice}
+                    </p>
+                  )}
               </div>
             )}
-          </FadeUp>
+          </div>
 
           {/* 4-Column Monospace Metadata Strip */}
-          <FadeUp
-            delay={0.08}
-            className="mt-10 grid grid-cols-2 divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface lg:grid-cols-4 lg:divide-x lg:divide-y-0"
-          >
+          <div className="mt-10 grid grid-cols-1 divide-y divide-border-hairline rounded-xl border border-border-hairline bg-surface sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             <div className="flex flex-col gap-1 p-5">
-              <span className="font-mono text-mono-sm uppercase text-on-surface-muted">Role</span>
-              <span className="font-mono text-mono-md text-on-surface">
+              <span className="font-mono text-mono-sm font-medium uppercase text-on-surface-muted">
+                Role
+              </span>
+              <span className="font-mono text-mono-md font-medium text-on-surface">
                 {p.study_type || "Data Analyst & BI Developer"}
               </span>
             </div>
             <div className="flex flex-col gap-1 p-5">
-              <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+              <span className="font-mono text-mono-sm font-medium uppercase text-on-surface-muted">
                 Domain / Dataset
               </span>
-              <span className="font-mono text-mono-md text-on-surface">
+              <span className="font-mono text-mono-md font-medium text-on-surface">
                 {normalizePowerBi(p.data_sources?.[0] || p.category || "Analytics Study")}
               </span>
             </div>
             <div className="flex flex-col gap-1 p-5">
-              <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+              <span className="font-mono text-mono-sm font-medium uppercase text-on-surface-muted">
                 Core Stack
               </span>
-              <span className="font-mono text-mono-md text-on-surface">
+              <span className="font-mono text-mono-md font-medium text-on-surface">
                 {p.technologies
                   .slice(0, 3)
                   .map((t) => normalizePowerBi(t))
@@ -149,31 +167,42 @@ function ProjectDetail() {
               </span>
             </div>
             <div className="flex flex-col gap-1 p-5">
-              <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
+              <span className="font-mono text-mono-sm font-medium uppercase text-on-surface-muted">
                 Scope / Type
               </span>
-              <span className="font-mono text-mono-md text-on-surface">
+              <span className="font-mono text-mono-md font-medium text-on-surface">
                 {p.period_note || p.study_type || "Case Study"}
               </span>
             </div>
-          </FadeUp>
+          </div>
         </section>
 
-        {/* Full-Width 16:10 Primary Visual Showcase */}
+        {/* Full-Width 16:9 Primary Visual Showcase (contain, no hover crop) */}
         {primaryImage && (
-          <section id="showcase" className="mx-auto max-w-7xl px-6 pb-14">
-            <FadeUp>
-              <div className="group aspect-[16/10] overflow-hidden rounded-xl border border-border-hairline bg-surface-secondary p-2 transition-colors duration-200 hover:border-accent">
-                <img
-                  src={primaryImage.image_url}
-                  alt={primaryImage.alt_text || p.title}
-                  width="1200"
-                  height="750"
-                  loading="eager"
-                  className="h-full w-full rounded-lg bg-surface object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015]"
-                />
-              </div>
-            </FadeUp>
+          <section
+            id="showcase"
+            className="mx-auto w-full max-w-[1280px] px-4 pb-12 md:px-6 md:pb-14 xl:px-8"
+          >
+            <div className="aspect-[16/9] rounded-xl border border-border-hairline bg-surface-secondary p-2">
+              <img
+                src={
+                  p.image_srcset ? (p.image_url ?? primaryImage.image_url) : primaryImage.image_url
+                }
+                srcSet={p.image_srcset}
+                sizes={
+                  p.image_srcset
+                    ? "(max-width: 767px) 94vw, (max-width: 1279px) 92vw, 1216px"
+                    : undefined
+                }
+                alt={primaryImage.alt_text || p.title}
+                width="1200"
+                height="675"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="h-full w-full rounded-lg bg-surface object-contain"
+              />
+            </div>
           </section>
         )}
 
@@ -185,12 +214,17 @@ function ProjectDetail() {
               {/* 01 / The Business Question */}
               <article id="question" className="flex scroll-mt-24 flex-col gap-4">
                 <SectionDivider className="mb-2" />
-                <span className="font-mono text-mono-sm uppercase text-accent">
+                <span className="font-mono text-mono-sm font-medium uppercase text-accent">
                   01 / THE BUSINESS QUESTION
                 </span>
                 <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                  Framing the decision behind the data
+                  {editorial?.business_question || "Framing the decision behind the data"}
                 </h2>
+                {editorial?.intended_reader && (
+                  <p className="font-mono text-mono-sm font-medium text-on-surface-muted">
+                    Intended reader: {editorial.intended_reader}
+                  </p>
+                )}
                 <p className="max-w-[65ch] font-body text-body-md text-on-surface-muted text-pretty">
                   {normalizePowerBi(p.project_goal || p.problem || p.short_description)}
                 </p>
@@ -199,9 +233,40 @@ function ProjectDetail() {
                     {normalizePowerBi(p.description)}
                   </p>
                 )}
+                {(editorial?.provenance ||
+                  editorial?.grain ||
+                  editorial?.verified_query_or_note ||
+                  editorial?.reconciliation_note) && (
+                  <div className="mt-2 flex max-w-[65ch] flex-col gap-3 rounded-xl border border-border-hairline bg-surface-secondary p-5">
+                    <span className="font-mono text-mono-sm font-medium uppercase text-accent">
+                      Provenance, Grain &amp; Reconciliation
+                    </span>
+                    {editorial.provenance && (
+                      <p className="font-body text-body-sm text-on-surface">
+                        <strong>Provenance:</strong> {editorial.provenance}
+                      </p>
+                    )}
+                    {editorial.grain && (
+                      <p className="font-body text-body-sm text-on-surface">
+                        <strong>Row grain:</strong> {editorial.grain}
+                      </p>
+                    )}
+                    {editorial.verified_query_or_note && (
+                      <p className="font-body text-body-sm text-on-surface">
+                        <strong>Verified calculation:</strong> {editorial.verified_query_or_note}
+                      </p>
+                    )}
+                    {editorial.reconciliation_note && (
+                      <p className="font-body text-body-sm text-on-surface-muted">
+                        <strong>Reconciliation &amp; caveats:</strong>{" "}
+                        {editorial.reconciliation_note}
+                      </p>
+                    )}
+                  </div>
+                )}
                 {p.contribution && (
                   <div className="mt-2 max-w-[65ch] rounded-lg border border-border-hairline bg-surface-secondary p-5">
-                    <span className="font-mono text-mono-sm uppercase text-accent">
+                    <span className="font-mono text-mono-sm font-medium uppercase text-accent">
                       My Contribution
                     </span>
                     <p className="mt-1.5 font-body text-body-md text-on-surface">
@@ -219,7 +284,7 @@ function ProjectDetail() {
                     02 / DATA PREPARATION &amp; APPROACH
                   </span>
                   <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                    Modeling, transformation, and analytical workflow
+                    Modelling, transformation, and analytical workflow
                   </h2>
                   {!!p.approach?.length && (
                     <ol className="m-0 flex max-w-[65ch] list-none flex-col gap-3 p-0 pt-1 font-body text-body-md text-on-surface-muted">
@@ -474,22 +539,28 @@ function ProjectDetail() {
               </div>
 
               <div className="flex flex-col gap-4 rounded-xl border border-border-hairline bg-surface-secondary p-6">
-                <h3 className="font-headline text-headline-sm font-medium text-on-surface">
-                  Need a similar dashboard?
+                <h3 className="font-headline text-headline-sm font-semibold text-on-surface">
+                  Discuss this work
                 </h3>
                 <p className="font-body text-body-sm text-on-surface-muted">
-                  I build clean Power BI models and reporting pipelines tailored to your team’s
-                  weekly decisions.
+                  Open to full-time, English-speaking Data Analyst, BI Analyst, and Power BI
+                  Developer roles in Austria and Europe.
                 </p>
-                <motion.div whileTap={{ scale: 0.98 }}>
+                <div className="flex flex-col gap-2.5">
                   <Link
                     to="/contact"
-                    search={{ intent: "freelance" }}
-                    className="inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 font-label text-label-md font-medium text-on-primary transition-opacity duration-150 hover:opacity-90"
+                    search={{ intent: "employment" }}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 font-label text-label-md font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
                   >
-                    Start a project →
+                    Discuss a role →
                   </Link>
-                </motion.div>
+                  <Link
+                    to="/projects"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-border-hairline bg-surface px-4 py-2.5 font-label text-label-md font-semibold text-on-surface transition-colors hover:bg-white"
+                  >
+                    All projects
+                  </Link>
+                </div>
               </div>
             </aside>
           </div>
@@ -497,20 +568,20 @@ function ProjectDetail() {
 
         {/* Related Projects Strip */}
         {relatedProjects.length > 0 && (
-          <section className="mx-auto max-w-7xl px-6 pb-16 pt-4">
+          <section className="mx-auto w-full max-w-[1280px] px-4 pb-12 pt-4 md:px-6 md:pb-16 xl:px-8">
             <SectionDivider />
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg">
+              <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
                 More selected work
               </h2>
               <Link
                 to="/projects"
-                className="editorial-link font-mono text-mono-sm text-on-surface-muted transition-colors hover:text-accent"
+                className="editorial-link inline-flex min-h-[44px] items-center font-mono text-mono-sm font-medium text-on-surface-muted transition-colors hover:text-accent"
               >
                 All projects →
               </Link>
             </div>
-            <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {relatedProjects.map((item) => (
                 <ProjectCard key={item.id} project={item} compact />
               ))}

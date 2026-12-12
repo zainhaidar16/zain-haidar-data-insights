@@ -30,7 +30,7 @@ const narratives: Record<
     decision:
       "Make reruns and failures explicit. The example includes regression checks and recovery instructions.",
     limit:
-      "A small synthetic demonstration of workflow behavior, not a production warehouse or a claimed commercial result.",
+      "A small synthetic demonstration of workflow behaviour, not a production warehouse or a claimed commercial result.",
   },
 };
 export function EditorialWork({
