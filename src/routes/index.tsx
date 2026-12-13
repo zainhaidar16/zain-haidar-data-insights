@@ -27,8 +27,8 @@ export const Route = createFileRoute("/")({
   loader: () => getHomePageData(),
   head: () =>
     pageHead(
-      "Zain Haidar | Data & BI Analyst in Vienna, Austria",
-      "Zain Haidar — Data & Business Intelligence Analyst in Vienna, Austria. SQL, Python, and Power BI case studies for revenue, service levels, and operational reporting.",
+      "Zain Haidar | Data Analytics, Business Intelligence & AI Automation",
+      "Zain Haidar — Data & Business Intelligence Analyst in Vienna, Austria. Power BI dashboards, SQL and Python data pipelines, and AI workflow automation.",
       "/",
       undefined,
       { titleMode: "exact" },
@@ -51,15 +51,15 @@ function Home() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <section className="analyst-lead">
           <div className="intro">
-            <small>Data &amp; Business Intelligence Analyst</small>
+            <small>Data Analytics, Business Intelligence &amp; AI Automation</small>
             <h1>
               Zain
               <br />
               Haidar<span aria-hidden="true">.</span>
             </h1>
             <p>
-              I build Power BI reports and use SQL and Python to check what the numbers actually
-              mean.
+              I build Power BI dashboards, connect data with SQL and Python, and automate recurring
+              work with n8n.
             </p>
             <div className="actions">
               <Link to="/projects" className="work-link">
@@ -67,6 +67,9 @@ function Home() {
               </Link>
               <Link to="/contact" search={{ intent: "employment" }}>
                 Discuss a role <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <Link to="/services">
+                Explore services <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>
           </div>

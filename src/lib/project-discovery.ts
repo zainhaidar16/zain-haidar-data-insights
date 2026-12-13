@@ -180,6 +180,7 @@ const SERVICE_TO_PROJECT_SLUGS: Record<string, readonly string[]> = {
     "it-help-desk-dashboard",
     "insurance-claims-analysis-dashboard",
   ],
+  "ai-knowledge-assistants": ["movie-recommendation-system"],
   "analytics-web-solutions": ["telco-customer-churn-prediction"],
   // Forecasting intentionally maps to [] until a dated holdout & naive-benchmark forecasting case is published.
   "forecasting-trend-analysis": [],
@@ -195,7 +196,7 @@ export const SERVICE_EVIDENCE_NOTES: Record<string, string> = {
   "sql-data-analysis":
     "Led by the Restaurant Order Analysis and Enron SQL studies, demonstrating how order-line vs distinct-order grain and duplicate rows change aggregated totals.",
   "dashboard-automation":
-    "Covers scheduled refresh workflows, explicit failure alerts, and documented team ownership without blanket uptime guarantees.",
+    "The dashboards below illustrate reporting outputs. Scheduling, alerts and approval rules are agreed separately.",
   "analytics-web-solutions":
     "Secondary capability narrowed to demonstrated analytical web interfaces (such as the Streamlit churn workflow) rather than full-scale custom SaaS portals.",
   "forecasting-trend-analysis":

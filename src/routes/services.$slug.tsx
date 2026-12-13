@@ -1,6 +1,6 @@
 import { coverFor } from "@/components/portfolio/covers";
 import { useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Copy } from "lucide-react";
 import { Header } from "@/components/portfolio/Header";
@@ -22,6 +22,16 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: async ({ params }) => {
+    const aliases = new Map([
+      ["data-analysis-reporting", "power-bi-dashboards"],
+      ["sql-data-analysis", "etl-data-cleaning"],
+      ["analytics-web-solutions", "ai-knowledge-assistants"],
+      ["forecasting-trend-analysis", "power-bi-dashboards"],
+      ["data-cleaning", "etl-data-cleaning"],
+      ["report-automation", "dashboard-automation"],
+    ]);
+    const slug = aliases.get(params.slug);
+    if (slug) throw redirect({ to: "/services/$slug", params: { slug }, statusCode: 301 });
     const data = await getServiceDetailData({ data: { slug: params.slug } });
     if (!data.service) throw notFound();
     return data;

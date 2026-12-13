@@ -12,7 +12,7 @@ export const Route = createFileRoute("/services/")({
   loader: () => getServicesPageData(),
   head: () =>
     pageHead(
-      "Freelance data services",
+      "Data analytics and AI automation services",
       "Power BI dashboards, data preparation, and reporting automation. Clear scope, useful deliverables, and documented handover.",
       "/services",
     ),
@@ -26,11 +26,11 @@ const engagementSteps = [
   },
   {
     step: "02 · BUILD & ITERATE",
-    detail: "Rapid prototype-to-production cycles with async walkthroughs and metric validation.",
+    detail: "Review a working example and test it against expected results and edge cases.",
   },
   {
     step: "03 · HANDOVER & DOCS",
-    detail: "Cleanly documented DAX, SQL, and refresh schedules so your team owns the system.",
+    detail: "Get the files, validation checks and instructions to run the workflow yourself.",
   },
 ] as const;
 
@@ -49,11 +49,11 @@ function Services() {
                 SERVICES ({String(services.length).padStart(2, "0")})
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-                Analytics services
+                Analytics &amp; automation
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                Focused BI engineering, semantic modelling, and executive reporting engagements for
-                Austrian &amp; European teams.
+                Build a dashboard, connect your data or automate a recurring task. Document,
+                knowledge and CRM pilots start with sample data and a human review.
               </p>
             </FadeUp>
             <motion.div whileTap={{ scale: 0.98 }} className="service-action shrink-0">

@@ -443,6 +443,7 @@ body {
     sans-serif;
   transition: 0.24s;
 }
+.intro .actions { flex-wrap: wrap; }
 .intro .actions svg {
   display: inline;
   width: 21px;

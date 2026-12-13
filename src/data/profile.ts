@@ -1,6 +1,6 @@
 export const profile = {
   name: "Zain Haidar",
-  role: "Data Analyst & Power BI Specialist",
+  role: "Data Analytics, Business Intelligence & AI Automation",
   location: "Vienna, Austria",
   email: "zainhaider5@hotmail.com",
   linkedin: "https://www.linkedin.com/in/zain-haidar",
@@ -22,8 +22,8 @@ export const capabilities = [
     tools: ["SQL", "Python", "Pandas"],
   },
   {
-    title: "Reporting workflows",
-    description: "Data preparation, repeatable scripts, and documented reporting processes.",
-    tools: ["Python", "SQL", "Excel"],
+    title: "AI & workflow automation",
+    description: "Automated reporting, exception checks and document search.",
+    tools: ["Python", "n8n", "REST APIs"],
   },
 ];

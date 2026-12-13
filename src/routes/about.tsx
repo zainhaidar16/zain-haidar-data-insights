@@ -85,9 +85,9 @@ function About() {
                 Hi, I’m Zain.
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                I began by building database applications and reporting interfaces, then moved into
-                operational KPI definition, SQL and Python data preparation, and Power BI reporting
-                for business teams.
+                I build Power BI dashboards and use SQL, Python and n8n to automate reporting. My AI
+                work includes retrieval-augmented generation (RAG) and a freelance contract covering
+                Python programming for model evaluation.
               </p>
               <p className="max-w-[65ch] font-body text-body-md text-on-surface-muted text-pretty">
                 Based in Vienna while completing an MSc in Computer Science at the University of

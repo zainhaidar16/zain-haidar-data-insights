@@ -155,7 +155,15 @@ export const EVIDENCE_LINKED_SKILL_GROUPS = [
   },
   {
     task: "Python analysis & reporting automation",
-    skills: ["Python", "Pandas", "Reporting automation", "Excel reporting", "Git & GitHub"],
+    skills: [
+      "Python",
+      "Pandas",
+      "n8n",
+      "REST APIs",
+      "Reporting automation",
+      "Excel reporting",
+      "Git & GitHub",
+    ],
     note: "Repeatable Python data preparation, classification evaluation, and documented reporting scripts.",
     evidence: [
       {
@@ -165,9 +173,9 @@ export const EVIDENCE_LINKED_SKILL_GROUPS = [
     ],
   },
   {
-    task: "Complementary freelance contract scope",
-    skills: ["Python for generative AI training & model evaluation"],
-    note: "Current Upwork contract resumed in December 2026; listed as active contracted scope alongside core BI and data analysis work.",
-    evidence: [],
+    task: "Machine learning & generative AI",
+    skills: ["Machine learning", "LLMs", "RAG", "AI model evaluation"],
+    note: "My projects cover churn prediction and retrieval-based movie recommendations. My current contract covers Python programming for generative AI training and model evaluation.",
+    evidence: [{ label: "Movie recommendation system", slug: "movie-recommendation-system" }],
   },
 ] as const;

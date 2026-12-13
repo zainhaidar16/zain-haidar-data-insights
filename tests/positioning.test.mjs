@@ -15,7 +15,7 @@ const read = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 test("Issue 07 & 08: Home opens with immediate identity/availability, Pitchside CTA, and ordered hiring sections", () => {
   const home = read("../src/routes/index.tsx");
   assert.match(home, /Zain Haidar/);
-  assert.match(home, /Data &amp; Business Intelligence Analyst/);
+  assert.match(home, /Data Analytics, Business Intelligence &amp; AI Automation/);
   assert.match(
     home,
     /Vienna, Austria — Open to full-time, English-speaking roles in Austria and across\s+Europe\./,
@@ -81,7 +81,7 @@ test("Issue 09 & 30: About matches CV degrees, removes GPS coordinates, and fram
   assert.equal(CONFIRMED_EDUCATION[1].institution, "PMAS Arid Agriculture University");
   assert.ok(
     EVIDENCE_LINKED_SKILL_GROUPS.some((g) =>
-      /Complementary freelance contract scope/i.test(g.task),
+      /Machine learning & generative AI/i.test(g.task) && /current contract covers Python programming/.test(g.note),
     ),
   );
   // No unverified sub-second or universal ERP claims in DataWorkflow or Services
