@@ -190,6 +190,11 @@ function Home() {
                         {e.company}
                         {e.location ? ` — ${e.location}` : ""}
                       </p>
+                      {e.is_current && e.description && (
+                        <p className="mt-1 max-w-[65ch] font-body text-body-sm text-on-surface-muted">
+                          {normalizePowerBi(e.description)}
+                        </p>
+                      )}
                     </div>
                     <span
                       className={`shrink-0 self-start rounded px-2.5 py-1 font-mono text-mono-sm font-medium tabular-nums sm:self-auto ${

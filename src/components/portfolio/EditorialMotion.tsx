@@ -1,15 +1,42 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import {
   motion,
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type HTMLMotionProps,
 } from "framer-motion";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+const getMotionPreference = () => window.matchMedia(motionQuery).matches;
+const getServerMotionPreference = () => false;
+
+// Server and first client render must agree on which elements exist.
+// React applies the device preference immediately after hydration.
+function useReducedMotion() {
+  return useSyncExternalStore(
+    subscribeToMotionPreference,
+    getMotionPreference,
+    getServerMotionPreference,
+  );
+}
 
 export const STUDIO_EASE = [0.2, 0, 0, 1] as const;
 export const EDITORIAL_EASE = STUDIO_EASE;
