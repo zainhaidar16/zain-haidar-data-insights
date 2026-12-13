@@ -129,6 +129,7 @@ test("Issue 34: Person and CreativeWork JSON-LD share author @id, login is noind
     "Zain Haidar | Data & BI Analyst in Vienna, Austria",
   );
 
-  const login = readFile("src/routes/login.tsx");
+  const login = readFile("src/routes/admin.login.tsx");
+  assert.ok(readFile("src/routes/login.tsx").includes('to: "/admin/login", statusCode: 301'));
   assert.match(login, /name:\s*"robots",\s*content:\s*"noindex, nofollow"/);
 });
