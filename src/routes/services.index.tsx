@@ -1,3 +1,4 @@
+import { WorkflowSamples } from "@/components/portfolio/WorkflowSamples";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Header } from "@/components/portfolio/Header";
@@ -83,6 +84,7 @@ function Services() {
           </div>
         </section>
 
+        <WorkflowSamples />
         {/* 3-Step Engagement Strip */}
         <section className="mx-auto w-full max-w-[1280px] px-4 py-10 md:px-6 md:py-14 lg:py-16 xl:px-8">
           <FadeUp>
