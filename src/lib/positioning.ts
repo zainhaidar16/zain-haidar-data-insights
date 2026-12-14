@@ -175,7 +175,7 @@ export const EVIDENCE_LINKED_SKILL_GROUPS = [
   {
     task: "Machine learning & generative AI",
     skills: ["Machine learning", "LLMs", "RAG", "AI model evaluation"],
-    note: "My projects cover churn prediction and retrieval-based movie recommendations. My current contract covers Python programming for generative AI training and model evaluation.",
+    note: "I test churn predictions against a baseline and use retrieval-augmented generation to ground movie recommendations in film data.",
     evidence: [{ label: "Movie recommendation system", slug: "movie-recommendation-system" }],
   },
 ] as const;

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About & experience",
-      "Zain Haidar — Data & Business Intelligence Analyst based in Vienna, Austria. Career timeline, education, task-linked skills, and learning record.",
+      "Zain Haidar — Data & Business Intelligence Analyst based in Vienna, Austria. Professional experience, education, technical skills and certifications.",
       "/about",
       undefined,
       { jsonLd: buildPersonJsonLd() },
@@ -85,9 +85,9 @@ function About() {
                 Hi, I’m Zain.
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                I build Power BI dashboards and use SQL, Python and n8n to automate reporting. My AI
-                work includes retrieval-augmented generation (RAG) and a freelance contract covering
-                Python programming for model evaluation.
+                I build Power BI dashboards and use SQL, Python and n8n to automate reporting. I
+                also work with retrieval-augmented generation (RAG) and evaluate AI-generated Python
+                code.
               </p>
               <p className="max-w-[65ch] font-body text-body-md text-on-surface-muted text-pretty">
                 Based in Vienna while completing an MSc in Computer Science at the University of
@@ -138,7 +138,7 @@ function About() {
           </div>
         </section>
 
-        {/* 2. Structured Career Timeline */}
+        {/* 2. Professional experience */}
         <section
           id="experience"
           className={`scroll-mt-24 border-b border-border-hairline bg-surface-secondary ${DS_SECTION}`}
@@ -147,7 +147,7 @@ function About() {
             <SectionDivider />
             <div className="mb-8 flex flex-col gap-1 md:mb-10">
               <span className="font-mono text-mono-sm font-medium uppercase text-accent">
-                CAREER TIMELINE
+                WORK HISTORY
               </span>
               <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
                 Experience
@@ -178,7 +178,7 @@ function About() {
                     <h3 className="font-headline text-headline-md font-semibold text-on-surface">
                       {normalizePowerBi(e.title)} — {e.company}
                     </h3>
-                    {e.description && (
+                    {!e.bullet_points?.length && e.description && (
                       <p className="max-w-[65ch] font-body text-body-md text-on-surface-muted">
                         {normalizePowerBi(e.description)}
                       </p>

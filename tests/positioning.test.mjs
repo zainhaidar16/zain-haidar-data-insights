@@ -70,7 +70,7 @@ test("Issue 08: selectHiringCases prefers Pitchside, IT Help Desk, and Insurance
   });
 });
 
-test("Issue 09 & 30: About matches CV degrees, removes GPS coordinates, and frames AI contract strictly as scope", () => {
+test("Issue 09 & 30: About matches CV degrees, removes GPS coordinates, and keeps AI skills independent of contract details", () => {
   const about = read("../src/routes/about.tsx");
   assert.doesNotMatch(about, /48\.2082/);
   assert.match(about, /Europe\/Vienna/);
@@ -81,9 +81,10 @@ test("Issue 09 & 30: About matches CV degrees, removes GPS coordinates, and fram
   assert.equal(CONFIRMED_EDUCATION[1].institution, "PMAS Arid Agriculture University");
   assert.ok(
     EVIDENCE_LINKED_SKILL_GROUPS.some((g) =>
-      /Machine learning & generative AI/i.test(g.task) && /current contract covers Python programming/.test(g.note),
+      /Machine learning & generative AI/i.test(g.task) && /retrieval-augmented generation/.test(g.note) && !/contract/i.test(g.note),
     ),
   );
+  assert.doesNotMatch(about, /career timeline|freelance contract|current contract/i);
   // No unverified sub-second or universal ERP claims in DataWorkflow or Services
   const workflow = read("../src/components/portfolio/DataWorkflow.tsx");
   assert.doesNotMatch(workflow, /sub-second/i);

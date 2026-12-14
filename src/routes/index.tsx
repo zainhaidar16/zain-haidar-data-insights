@@ -161,7 +161,7 @@ function Home() {
                   hash="experience"
                   className="editorial-link group inline-flex min-h-[44px] items-center gap-1.5 font-label text-label-md font-semibold text-on-surface transition-colors hover:text-accent"
                 >
-                  <span>Full timeline &amp; education</span>
+                  <span>Experience &amp; education</span>
                   <ArrowRight
                     size={16}
                     aria-hidden="true"
@@ -193,7 +193,7 @@ function Home() {
                         {e.company}
                         {e.location ? ` — ${e.location}` : ""}
                       </p>
-                      {e.is_current && e.description && (
+                      {e.description && (
                         <p className="mt-1 max-w-[65ch] font-body text-body-sm text-on-surface-muted">
                           {normalizePowerBi(e.description)}
                         </p>
