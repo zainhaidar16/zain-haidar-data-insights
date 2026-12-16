@@ -1,3 +1,4 @@
+import { SkillGroups } from "@/components/portfolio/SkillGroups";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FeaturedAnalysis } from "@/components/portfolio/ChannelComparison";
 import { PITCHSIDE_SLUG } from "@/lib/positioning";
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { projects, experiences, projectsUnavailable, contentUnavailable } = Route.useLoaderData();
+  const { projects, skills, experiences, projectsUnavailable, contentUnavailable } = Route.useLoaderData();
   const profile = useSiteContent();
   const selected = selectHiringCases(projects);
   const primaryCaseCta = getHomePrimaryCaseCta(projects);
@@ -278,6 +279,7 @@ function Home() {
                 </SpotlightCard>
               ))}
             </div>
+            <SkillGroups skills={skills} />
           </div>
         </section>
 

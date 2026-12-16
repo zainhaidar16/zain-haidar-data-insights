@@ -123,11 +123,16 @@ export const getServicesPageData = createServerFn({ method: "GET" }).handler(asy
 });
 
 export const getHomePageData = createServerFn({ method: "GET" }).handler(async () => {
-  const [projects, experiencesResult] = await Promise.allSettled([
+  const [projects, experiencesResult, skillsResult] = await Promise.allSettled([
     fetchProjectCards(),
     (async () =>
       getPublicSupabaseClient()
         .from("experience")
+        .select("*")
+        .order("sort_order", { ascending: true }))(),
+    (async () =>
+      getPublicSupabaseClient()
+        .from("skills")
         .select("*")
         .order("sort_order", { ascending: true }))(),
   ]);
@@ -142,6 +147,9 @@ export const getHomePageData = createServerFn({ method: "GET" }).handler(async (
 
   return {
     projects: projects.status === "fulfilled" ? projects.value : ([] as Project[]),
+    skills: skillsResult.status === "fulfilled" && !skillsResult.value.error
+      ? (skillsResult.value.data ?? []) as Skill[]
+      : ([] as Skill[]),
     experiences: experiences as Experience[],
     projectsUnavailable: projects.status === "rejected",
     contentUnavailable: projects.status === "rejected" || !experiencesOk,
@@ -241,7 +249,6 @@ async function fetchAboutData() {
       getPublicSupabaseClient()
         .from("skills")
         .select("*")
-        .order("category", { ascending: true })
         .order("sort_order", { ascending: true }),
       getPublicSupabaseClient()
         .from("certifications")

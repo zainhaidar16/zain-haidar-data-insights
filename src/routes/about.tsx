@@ -1,3 +1,4 @@
+import { SkillGroups } from "@/components/portfolio/SkillGroups";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download } from "lucide-react";
 import { Header } from "@/components/portfolio/Header";
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/about")({
 
 function About() {
   const profile = useSiteContent();
-  const { experiences, certifications, unavailable } = Route.useLoaderData();
+  const { skills, experiences, certifications, unavailable } = Route.useLoaderData();
 
   const credentialSummary = summarizeCredentials(certifications);
   const credentialSections = [
@@ -318,6 +319,7 @@ function About() {
                 </SpotlightCard>
               ))}
             </div>
+            <SkillGroups skills={skills} />
           </div>
         </section>
 
