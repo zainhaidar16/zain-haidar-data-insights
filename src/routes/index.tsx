@@ -17,7 +17,6 @@ import { getHomePageData } from "@/lib/public-data.functions";
 import { DS_CASE_GRID, DS_CONTAINER, DS_SECTION } from "@/lib/design-system";
 import { formatProjectCountDisplay } from "@/lib/portfolio-credibility";
 import {
-  EVIDENCE_LINKED_SKILL_GROUPS,
   getHomePrimaryCaseCta,
   selectHiringCases,
 } from "@/lib/positioning";
@@ -229,56 +228,6 @@ function Home() {
         <section id="skills" className={`border-b border-border-hairline ${DS_SECTION}`}>
           <div className={DS_CONTAINER}>
             <SectionDivider />
-            <div className="mb-8 flex flex-col gap-1 md:mb-10">
-              <span className="font-mono text-mono-sm font-medium uppercase text-accent">
-                SKILLS &amp; EVIDENCE
-              </span>
-              <h2 className="font-headline text-headline-lg font-semibold text-on-surface">
-                How I work
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-              {EVIDENCE_LINKED_SKILL_GROUPS.map((group) => (
-                <SpotlightCard key={group.task} disableLift className="h-full p-5 md:p-6">
-                  <div className="flex h-full flex-col justify-between gap-4">
-                    <div className="flex flex-col gap-3">
-                      <h3 className="font-headline text-headline-sm font-semibold text-on-surface">
-                        {group.task}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {group.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="rounded border border-border-hairline bg-surface-secondary px-2.5 py-1 font-mono text-mono-sm font-medium text-on-surface"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                      <p className="max-w-[65ch] font-body text-body-sm text-on-surface-muted">
-                        {group.note}
-                      </p>
-                    </div>
-
-                    {group.evidence.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border-hairline pt-3">
-                        {group.evidence.map((ev) => (
-                          <Link
-                            key={ev.slug}
-                            to="/projects/$slug"
-                            params={{ slug: ev.slug }}
-                            className="inline-flex min-h-[44px] items-center font-mono text-mono-sm font-medium text-accent hover:text-accent-hover hover:underline"
-                          >
-                            {ev.label} →
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </SpotlightCard>
-              ))}
-            </div>
             <SkillGroups skills={skills} />
           </div>
         </section>

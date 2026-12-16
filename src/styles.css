@@ -947,3 +947,49 @@ a:hover .editorial-cover {
     object-fit: contain;
   }
 }
+
+/* Skills remain visible without JavaScript, hover, or scroll timeline support. */
+.expertise-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.expertise-card {
+  position:relative; isolation:isolate; overflow:hidden; min-width:0; display:flex;
+  flex-direction:column; gap:1.15rem; padding:clamp(1.15rem,2.4vw,2rem);
+  background:#fff; border:1px solid #d6d6ce; border-radius:1rem;
+  color:#161614; overflow-wrap:anywhere; box-shadow:0 3px 8px #16161405;
+}
+.expertise-heading { display:flex; align-items:center; gap:1rem; }
+.expertise-heading h3 { font:600 clamp(1.17rem,1.65vw,1.5rem)/1.16 var(--font-headline); letter-spacing:-.035em; text-wrap:balance; }
+.expertise-icon { display:grid; place-items:center; width:46px; height:46px; flex:none; border-radius:13px; background:#ffe7df; color:#a62913; }
+.expertise-index { margin-left:auto; color:#6b6b62; font:500 .78rem var(--font-mono); }
+.expertise-tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.expertise-tags li { font-size:.9375rem; line-height:1.4; font-weight:500; background:#f3f3ef; padding:.32rem .68rem; border-radius:.42rem; }
+.expertise-learning h4 { font:500 .75rem var(--font-mono); text-transform:uppercase; letter-spacing:.09em; color:#a62913; margin-bottom:.35rem; }
+.expertise-learning p { color:#50504c; font-size:.97rem; line-height:1.55; }
+.expertise-links { display:flex; flex-wrap:wrap; column-gap:1.2rem; margin-top:auto; padding-top:.35rem; border-top:1px solid #deded7; }
+.expertise-links a { display:inline-flex; align-items:center; gap:.25rem; min-height:44px; color:#a62913; font-size:.9rem; font-weight:600; }
+.expertise-links a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
+.expertise-card:focus-within { border-color:#b32c13; }
+@media(max-width: 760px) {
+  .expertise-grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .expertise-heading { gap:.7rem; }
+  .expertise-index { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    @keyframes skill-enter { from { translate:0 26px; opacity:.65; } to { translate:0 0; opacity:1; } }
+    .expertise-card { animation:skill-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 36%; }
+    .expertise-card:nth-child(even) { animation-range:entry 0% entry 48%; }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .expertise-card, .expertise-icon, .expertise-tags li, .expertise-links svg { transition:transform .42s cubic-bezier(.2,.8,.2,1); }
+    .expertise-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:#b32c13; transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+    .expertise-card::after { content:""; z-index:-1; position:absolute; inset:-60% -30% 0 30%; background:radial-gradient(ellipse,#ffe7df 0%,transparent 67%); opacity:0; transition:opacity .45s; }
+    .expertise-card:is(:hover,:focus-within) { transform:translateY(-5px); }
+    .expertise-card:is(:hover,:focus-within)::before { transform:scaleX(1); }
+    .expertise-card:is(:hover,:focus-within)::after { opacity:.75; }
+    .expertise-card:is(:hover,:focus-within) .expertise-icon { transform:rotate(-8deg) scale(1.1); }
+    .expertise-card:hover .expertise-tags li { transform:translateY(-2px); }
+    .expertise-tags li:nth-child(2n) { transition-delay:45ms; }
+    .expertise-tags li:nth-child(3n) { transition-delay:90ms; }
+    .expertise-links a:is(:hover,:focus-visible) svg { transform:translate(3px,-3px); }
+  }
+}
