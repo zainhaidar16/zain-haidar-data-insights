@@ -155,6 +155,7 @@ export function selectRelatedProjects(
 }
 
 const SERVICE_TO_PROJECT_SLUGS: Record<string, readonly string[]> = {
+  "python-data-analysis-automation": ["telco-customer-churn-prediction"],
   "power-bi-dashboards": [
     "pitchside-pro-revenue-performance-dashboard",
     "it-help-desk-dashboard",

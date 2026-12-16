@@ -22,7 +22,7 @@ export const Route = createFileRoute("/services/")({
 const engagementSteps = [
   {
     step: "01 · DISCOVERY & SCOPE",
-    detail: "Align on business questions, data sources, and fixed deliverables before work begins.",
+    detail: "Agree on the deliverables, price and timeline before work begins.",
   },
   {
     step: "02 · BUILD & ITERATE",
@@ -52,8 +52,7 @@ function Services() {
                 Analytics &amp; automation
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                Build a dashboard, connect your data or automate a recurring task. Document,
-                knowledge and CRM pilots start with sample data and a human review.
+                Choose a service to see an example, what you’ll receive and what I need to prepare a quote.
               </p>
             </FadeUp>
             <motion.div whileTap={{ scale: 0.98 }} className="service-action shrink-0">
@@ -63,13 +62,13 @@ function Services() {
                 search={{ intent: "freelance" }}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-6 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
               >
-                Start a project →
+                Request a quote →
               </Link>
             </motion.div>
           </div>
         </section>
 
-        {/* Flagship & 2-Column Grid Services */}
+        {/* Service catalogue */}
         <section className="border-b border-border-hairline py-10 md:py-14 lg:py-16">
           <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 xl:px-8">
             <ServiceCards services={services} />

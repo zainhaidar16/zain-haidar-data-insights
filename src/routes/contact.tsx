@@ -20,7 +20,7 @@ import { submitLead } from "@/lib/leads.functions";
 export const Route = createFileRoute("/contact")({
   loader: () => getServicesPageData(),
   validateSearch: (search) =>
-    z.object({ intent: z.enum(["employment", "freelance"]).optional() }).parse(search),
+    z.object({ intent: z.enum(["employment", "freelance"]).optional(), service: z.string().optional().catch(undefined) }).parse(search),
   head: () =>
     pageHead(
       "Contact",
@@ -53,9 +53,12 @@ function Contact() {
   const profile = useSiteContent();
   const { services } = Route.useLoaderData();
   const search = Route.useSearch();
-  const [form, setForm] = useState<Enquiry>({ ...initial, intent: search.intent || "employment" });
+  const requested = search.intent === "freelance"
+    ? services.find(item => item.slug === search.service)?.title ?? ""
+    : "";
+  const [form, setForm] = useState<Enquiry>({ ...initial, service: requested, intent: search.intent || "employment" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [optionalOpen, setOptionalOpen] = useState(false);
+  const [optionalOpen, setOptionalOpen] = useState(Boolean(requested));
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -64,9 +67,10 @@ function Contact() {
 
   useEffect(() => {
     if (search.intent) {
-      setForm((prev) => ({ ...prev, intent: search.intent! }));
+      setForm((prev) => ({ ...prev, intent: search.intent!, service: requested }));
     }
-  }, [search.intent]);
+    if (requested) setOptionalOpen(true);
+  }, [search.intent, requested]);
 
   const update = (name: keyof Enquiry, value: string) => {
     setForm((prev) => ({ ...prev, [name]: value }));

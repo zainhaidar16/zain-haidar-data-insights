@@ -993,3 +993,62 @@ a:hover .editorial-cover {
     .expertise-links a:is(:hover,:focus-visible) svg { transform:translate(3px,-3px); }
   }
 }
+
+/* Service catalogue and project briefs */
+.svc-grid .svc-card { gap:1rem; }
+.svc-top,.svc-actions,.svc-quote>div,.svc-scope li {display:flex;align-items:center;gap:.9rem}
+.svc-mark {display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:15px;color:#a62913;background:#ffe7df}
+.svc-label {font:600 .76rem/1.45 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#a62913}
+.svc-wave {margin-left:auto;max-width:28%;fill:#b32c13}
+.svc-wave rect {transform-box:fill-box;transform-origin:center}
+.svc-card h2,.svc-page h2 {font:600 clamp(1.45rem,2.1vw,2rem)/1.13 var(--font-headline);letter-spacing:-.04em;text-wrap:balance}
+.svc-card p,.svc-page p,.svc-page dd {font-size:1.04rem;line-height:1.6;color:#50504c;max-width:64ch}
+.svc-actions {margin-top:auto;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #deded7;padding-top:.7rem;gap:.3rem .8rem}
+.svc-actions a,.svc-back,.svc-button,.svc-quote a,.svc-quote button {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-weight:600;min-height:44px;font-size:.95rem}
+.svc-actions a:first-child,.svc-back {color:#a62913}
+.svc-actions a:last-child {border:1px solid #cecec6;border-radius:9px;padding:.55rem .95rem}
+.svc-actions a:last-child:hover {background:#161614;color:white}
+.svc-actions a:first-child:is(:hover,:focus-visible),.svc-back:hover,.svc-quote a:hover {text-decoration:underline;text-underline-offset:4px}
+.svc-page {width:min(100%,1248px);padding:clamp(1rem,3vw,2.5rem) clamp(1rem,3vw,2rem) 4rem;margin:auto;color:#161614;overflow-wrap:anywhere}
+.svc-split,.svc-example {display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:clamp(2rem,6vw,6rem);padding:clamp(2rem,5vw,4.5rem) 0}
+.svc-intro,.svc-scope {display:grid;gap:1.4rem;min-width:0}
+.svc-intro h1 {font:600 clamp(2.2rem,4.7vw,4.4rem)/1.02 var(--font-headline);letter-spacing:-.055em;text-wrap:balance}
+.svc-intro p,.svc-example p {font-size:clamp(1.05rem,1.45vw,1.22rem)}
+.svc-scope,.svc-quote {background:#161614;color:white;border-radius:1.25rem;padding:clamp(1.3rem,3.2vw,3rem)}
+.svc-scope li {padding:.85rem 0;border-top:1px solid #44443e}
+.svc-scope svg {flex:none;color:#ffa58c}
+.svc-button {padding:.88rem 1.25rem;border-radius:.65rem;background:#b32c13;color:white}
+.svc-button svg {color:inherit}
+.svc-button:hover {background:#96240e}
+.svc-example {background:#ecece6;border-radius:1.25rem;padding:clamp(1.3rem,4vw,3.5rem);grid-template-columns:1fr 1.25fr}
+.svc-example h2 {margin-top:.7rem}
+.svc-block {padding:clamp(2.5rem,5vw,4.5rem) 0}
+.svc-block+.svc-block {border-top:1px solid #cecec6}
+.svc-block h2 {margin-bottom:1.5rem}
+.svc-steps {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.svc-steps li {border-radius:1rem;border:1px solid #cecec6;background:white;padding:1.4rem}
+.svc-steps p {margin-top:.6rem}
+.svc-page dl>div {display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;padding:1.15rem 0;border-top:1px solid #cecec6}
+.svc-page dt {font-size:1.1rem;font-weight:600}
+.svc-quote p {color:#e8e8e1;margin:.75rem 0 1.5rem}
+.svc-quote>div {flex-wrap:wrap;gap:.75rem 1.6rem}
+.svc-quote button {cursor:pointer;min-width:0;text-align:left}
+@media(max-width:800px){
+ .svc-split,.svc-example,.svc-steps,.svc-page dl>div {grid-template-columns:minmax(0,1fr)}
+ .svc-page dl>div {gap:.4rem}
+}
+@media(max-width:460px){
+ .svc-actions a {font-size:.875rem}
+ .svc-actions a:last-child {padding:.5rem}
+ .svc-quote button {font-size:.85rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes svc-pulse {0%,100%{transform:scaleY(1)}45%{transform:scaleY(.28)}75%{transform:scaleY(1.12)}}
+ .svc-intro .svc-wave rect,.svc-card:focus-within .svc-wave rect {animation:svc-pulse .85s ease-in-out}
+ .svc-mark,.svc-actions svg,.svc-button svg {transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+ @media(hover:hover) and (pointer:fine){
+  .svc-card:hover .svc-wave rect {animation:svc-pulse .85s ease-in-out}
+  .svc-card:hover .svc-mark {transform:rotate(-8deg) scale(1.08)}
+  .svc-actions a:hover svg,.svc-button:hover svg {transform:translate(3px,-3px)}
+ }
+}
