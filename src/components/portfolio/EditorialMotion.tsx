@@ -68,7 +68,7 @@ export function SpotlightCard({
   const mouseY = useMotionValue(-300);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
@@ -118,7 +118,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="pointer-events-none fixed left-0 right-0 top-16 z-50 h-[2px] bg-accent"
+      className="pointer-events-none reading-progress fixed left-0 right-0 z-50 h-[2px] bg-accent"
     />
   );
 }
@@ -155,10 +155,10 @@ export function FadeUp({ children, delay = 0, y = 18, className = "", ...rest }:
   }
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0.88, y: Math.min(y, 14) }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={STUDIO_VIEWPORT}
-      transition={{ duration: 0.45, delay, ease: STUDIO_EASE }}
+      transition={{ duration: 0.45, delay: Math.min(delay, 0.18), ease: STUDIO_EASE }}
       className={className}
       {...rest}
     >

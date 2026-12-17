@@ -33,7 +33,7 @@ export function ChannelComparison() {
             <div key={i}>
               {i ? "App" : "Web"}
               <span aria-hidden="true">
-                <em style={{ width: (value / Math.max(...measure.values)) * 100 + "%" }} />
+                <em style={{ transform: `scaleX(${value / Math.max(...measure.values)})` }} />
               </span>
               <b>
                 ${value.toFixed(measure.unit ? 1 : 2)}

@@ -57,7 +57,7 @@ function AdminLoginPage() {
   return (
     <main className="sign-in relative flex min-h-screen items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16">
       <motion.section
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0.9, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: STUDIO_EASE }}
         aria-labelledby="login-heading"

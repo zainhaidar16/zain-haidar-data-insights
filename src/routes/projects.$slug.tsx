@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ChannelComparison } from "@/components/portfolio/ChannelComparison";
 import { PITCHSIDE_SLUG } from "@/lib/positioning";
 import { coverFor } from "@/components/portfolio/covers";
@@ -45,6 +46,28 @@ export const Route = createFileRoute("/projects/$slug")({
 function ProjectDetail() {
   const { project: p, relatedProjects } = Route.useLoaderData();
 
+  const [current, setCurrent] = useState("");
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main article[id]"))
+      .filter(el => ["question", "approach", "results", "report", "next"].includes(el.id));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = Math.max(130, window.innerHeight * 0.28);
+      const section = sections.filter(el => el.getBoundingClientRect().top <= line).pop();
+      setCurrent(section?.id ?? "");
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [p?.slug]);
+
   if (!p) return null;
 
   const editorial = getProjectEditorialMeta(p.slug);
@@ -69,7 +92,7 @@ function ProjectDetail() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 pb-4 pt-8">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-muted transition-colors duration-150 hover:text-accent"
+            className="case-back inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-muted transition-colors duration-150 hover:text-accent"
           >
             <span aria-hidden="true">←</span>
             <span>All projects</span>
@@ -478,14 +501,14 @@ function ProjectDetail() {
                 </span>
                 <nav aria-label="Case study sections" className="flex flex-col gap-2">
                   <a
-                    href="#question"
-                    className="border-l-2 border-accent py-0.5 pl-3 font-mono text-mono-sm text-accent"
+                    href="#question" aria-current={current === "question" ? "location" : undefined}
+                    className="border-l-2 border-border-hairline py-0.5 pl-3 font-mono text-mono-sm text-on-surface-muted"
                   >
                     01 / The Business Question
                   </a>
                   {(!!p.approach?.length || !!p.challenges?.length) && (
                     <a
-                      href="#approach"
+                      href="#approach" aria-current={current === "approach" ? "location" : undefined}
                       className="border-l-2 border-border-hairline py-0.5 pl-3 font-mono text-mono-sm text-on-surface-muted transition-colors hover:border-accent hover:text-on-surface"
                     >
                       02 / Data Preparation &amp; Approach
@@ -493,7 +516,7 @@ function ProjectDetail() {
                   )}
                   {(!!p.outcome?.length || !!p.findings?.length) && (
                     <a
-                      href="#results"
+                      href="#results" aria-current={current === "results" ? "location" : undefined}
                       className="border-l-2 border-border-hairline py-0.5 pl-3 font-mono text-mono-sm text-on-surface-muted transition-colors hover:border-accent hover:text-on-surface"
                     >
                       03 / Key Findings &amp; Output
@@ -501,7 +524,7 @@ function ProjectDetail() {
                   )}
                   {images.length > 0 && (
                     <a
-                      href="#report"
+                      href="#report" aria-current={current === "report" ? "location" : undefined}
                       className="border-l-2 border-border-hairline py-0.5 pl-3 font-mono text-mono-sm text-on-surface-muted transition-colors hover:border-accent hover:text-on-surface"
                     >
                       Report Gallery
@@ -509,7 +532,7 @@ function ProjectDetail() {
                   )}
                   {(!!p.limitations?.length || p.recommendation) && (
                     <a
-                      href="#next"
+                      href="#next" aria-current={current === "next" ? "location" : undefined}
                       className="border-l-2 border-border-hairline py-0.5 pl-3 font-mono text-mono-sm text-on-surface-muted transition-colors hover:border-accent hover:text-on-surface"
                     >
                       04 / Limitations &amp; Next Steps

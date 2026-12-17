@@ -220,6 +220,7 @@ function Contact() {
               Reach out about full-time Data Analyst, BI Analyst, or Power BI Developer roles in
               Austria and Europe, or a scoped freelance project.
             </p>
+            <a className="form-jump lg:hidden" href="#enquiry-form">Go to the enquiry form ↓</a>
           </div>
 
           {/* 7/5 Split: Direct channels appear FIRST on phones, sticky sidebar on desktop */}
@@ -347,7 +348,7 @@ function Contact() {
             {/* Form Card (order-2 on mobile, right 7 cols on desktop) */}
             <div className="order-2 flex min-w-0 flex-col gap-4 lg:col-span-7">
               <SpotlightCard disableLift className="p-5 md:p-8">
-                <form
+                <form id="enquiry-form" tabIndex={-1}
                   className="flex flex-col gap-6"
                   noValidate
                   onSubmit={send}

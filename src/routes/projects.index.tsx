@@ -66,9 +66,7 @@ function Projects() {
                 Project archive
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                Curated BI, SQL, and Python case studies lead by default. Switch to All to browse
-                the complete archive, or search by tool, domain, or metric (for example DAX, SLA, or
-                restaurant).
+                Start with selected work, choose a category or search all projects by tool, industry or metric.
               </p>
             </FadeUp>
           </div>

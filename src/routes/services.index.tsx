@@ -55,7 +55,7 @@ function Services() {
                 I help teams understand their numbers, connect their data and spend less time on routine work.
               </p>
             </FadeUp>
-            <motion.div whileTap={{ scale: 0.98 }} className="service-action shrink-0">
+            <motion.div whileTap={{ scale: 0.98 }} className="service-action">
               <a href="#services" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">Explore services ↓</a>
             </motion.div>
           </div>
