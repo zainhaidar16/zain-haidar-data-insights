@@ -1,9 +1,23 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { getDashboardStats, getRecentLeads, DashboardStats, Lead } from "@/lib/adminApi";
-import { FadeUp, SpotlightCard } from "@/components/portfolio/EditorialMotion";
-import { AlertCircle } from "lucide-react";
+import {
+  getDashboardStats,
+  getRecentLeads,
+  DashboardStats,
+  Lead,
+} from "@/lib/adminApi";
+
+import {
+  AlertCircle,
+  ArrowUpRight,
+  FolderKanban,
+  Layers,
+  Inbox,
+  Database,
+  Award,
+  Briefcase,
+} from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -36,7 +50,10 @@ function AdminDashboardIndex() {
           return;
         }
 
-        const [statsData, leadsData] = await Promise.all([getDashboardStats(), getRecentLeads()]);
+        const [statsData, leadsData] = await Promise.all([
+          getDashboardStats(),
+          getRecentLeads(),
+        ]);
 
         setStats(statsData);
         setRecentLeads(leadsData);
@@ -74,84 +91,64 @@ function AdminDashboardIndex() {
   const metrics = stats
     ? [
         {
+          icon: FolderKanban,
           label: "Projects",
           href: "/admin/projects",
           value: stats.totalProjects,
-          badge: `${stats.publishedProjects} Published`,
-          badgeClass: "bg-success-container text-on-success-container",
-          valueClass: "text-on-surface",
+          badge: `${stats.publishedProjects} published`,
         },
         {
+          icon: Layers,
           label: "Services",
           href: "/admin/services",
           value: stats.totalServices,
-          badge: `${stats.activeServices} Active`,
-          badgeClass: "bg-accent-tint text-on-accent-tint",
-          valueClass: "text-on-surface",
+          badge: `${stats.activeServices} active`,
         },
         {
+          icon: Inbox,
           label: "Enquiries",
           href: "/admin/leads",
           value: stats.totalLeads,
-          badge: `${stats.newLeads} New`,
-          badgeClass: "bg-accent-tint text-on-accent-tint",
-          valueClass: stats.newLeads > 0 ? "text-accent" : "text-on-surface",
+          badge: `${stats.newLeads} new`,
         },
         {
+          icon: Database,
           label: "Skills",
           href: "/admin/skills",
           value: stats.totalSkills,
-          badge: "Toolkit",
-          badgeClass: "bg-surface-secondary text-on-surface-muted",
-          valueClass: "text-on-surface",
+          badge: "",
         },
         {
-          label: "Courses & Certifications",
+          icon: Award,
+          label: "Certifications",
           href: "/admin/certifications",
           value: stats.totalCertifications,
-          badge: "Verified",
-          badgeClass: "bg-surface-secondary text-on-surface-muted",
-          valueClass: "text-on-surface",
+          badge: "",
         },
         {
+          icon: Briefcase,
           label: "Experience",
           href: "/admin/experience",
           value: stats.totalExperience,
-          badge: "Roles",
-          badgeClass: "bg-surface-secondary text-on-surface-muted",
-          valueClass: "text-on-surface",
+          badge: "",
         },
       ]
     : [];
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Action Header */}
-      <FadeUp className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-6">
+      <section className="studio-intro">
         <div>
-          <h2 className="font-headline text-headline-sm font-medium text-on-surface">
-            Studio telemetry
-          </h2>
-          <p className="font-body text-body-sm text-on-surface-muted">
-            Live content inventory synced to zainhaidar.me
-          </p>
+          <h2>Portfolio overview</h2>
+          <p>Manage your content and follow up on enquiries.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            to="/admin/leads"
-            className="rounded-lg border border-border-hairline bg-white/80 px-4 py-2 font-label text-label-md font-medium text-on-surface backdrop-blur-sm transition-colors hover:border-accent/40 hover:bg-white"
-          >
+        <div className="studio-actions">
+          <Link to="/admin/projects">Manage projects</Link>
+          <Link to="/admin/leads" className="admin-action-primary">
             Open enquiries
           </Link>
-          <Link
-            to="/admin/projects"
-            className="rounded-lg bg-primary px-4 py-2 font-label text-label-md font-medium text-on-primary transition-opacity hover:opacity-90"
-          >
-            Manage projects
-          </Link>
         </div>
-      </FadeUp>
-
+      </section>
       {error && (
         <div
           role="alert"
@@ -162,53 +159,37 @@ function AdminDashboardIndex() {
         </div>
       )}
 
-      {/* Compact 3x2 KPI Grid with SpotlightCard */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {metrics.map((m, idx) => (
-          <FadeUp key={m.label} delay={idx * 0.06}>
-            <SpotlightCard>
-              <Link to={m.href} className="group flex items-center justify-between p-6">
-                <div>
-                  <span className="block font-label text-label-sm text-on-surface-muted">
-                    {m.label}
-                  </span>
-                  <span
-                    className={`mt-1 block font-mono text-mono-lg font-semibold tabular-nums ${m.valueClass}`}
-                  >
-                    {m.value}
-                  </span>
-                </div>
-                <span
-                  className={`rounded-full px-2.5 py-1 font-mono text-mono-sm ${m.badgeClass}`}
-                >
-                  {m.badge}
-                </span>
-              </Link>
-            </SpotlightCard>
-          </FadeUp>
+      <div className="studio-metrics">
+        {metrics.map((m) => (
+          <Link to={m.href} key={m.href} className="studio-metric">
+            <span className="studio-label">
+              <m.icon size={19} aria-hidden="true" />
+              {m.label}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </span>
+            <span className="studio-value">{m.value}</span>
+            {m.badge && <span className="studio-note">{m.badge}</span>}
+          </Link>
         ))}
       </div>
-
-      {/* Padded Recent Enquiries Table */}
-      <FadeUp delay={0.12}>
-        <SpotlightCard disableLift>
-          <div className="flex items-center justify-between border-b border-border-hairline px-6 py-4">
-            <h3 className="font-headline text-headline-sm font-medium text-on-surface">
-              Recent Enquiries
-            </h3>
-            <Link
-              to="/admin/leads"
-              className="group inline-flex items-center gap-1 font-mono text-mono-sm text-accent hover:underline"
+      <section className="admin-card studio-recent">
+        <div className="studio-table-title">
+          <h3 className="font-headline text-headline-sm font-medium text-on-surface">
+            Recent enquiries
+          </h3>
+          <Link
+            to="/admin/leads"
+            className="group inline-flex items-center gap-1 font-mono text-mono-sm text-accent hover:underline"
+          >
+            <span>View all</span>
+            <span
+              className="transition-transform duration-200 group-hover:translate-x-[4px]"
+              aria-hidden="true"
             >
-              <span>View all</span>
-              <span
-                className="transition-transform duration-200 group-hover:translate-x-[4px]"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </Link>
-          </div>
+              →
+            </span>
+          </Link>
+        </div>
 
         {error ? (
           <p className="p-6 font-body text-body-sm text-on-surface-muted">
@@ -216,11 +197,15 @@ function AdminDashboardIndex() {
           </p>
         ) : recentLeads.length === 0 ? (
           <div className="p-12 text-center font-body text-body-sm text-on-surface-muted">
-            No enquiries yet. New messages from your contact form will appear here.
+            No enquiries yet. New messages from your contact form will appear
+            here.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table aria-label="Recent enquiries" className="w-full border-collapse text-left">
+            <table
+              aria-label="Recent enquiries"
+              className="w-full border-collapse text-left"
+            >
               <thead className="border-b border-border-hairline bg-surface-secondary">
                 <tr>
                   <th
@@ -253,14 +238,17 @@ function AdminDashboardIndex() {
                 {recentLeads.map((lead) => {
                   const statusClass: Record<string, string> = {
                     new: "bg-accent-tint text-on-accent-tint",
-                    contacted: "bg-accent-tint text-on-accent-tint",
-                    in_progress: "bg-accent-tint text-on-accent-tint",
+                    contacted: "bg-surface-secondary text-on-surface",
+                    in_progress: "bg-surface-secondary text-on-surface",
                     closed: "bg-success-container text-on-success-container",
                     rejected: "bg-error-container text-on-error-container",
                   };
 
                   return (
-                    <tr key={lead.id} className="transition-colors hover:bg-surface-secondary/50">
+                    <tr
+                      key={lead.id}
+                      className="transition-colors hover:bg-surface-secondary/50"
+                    >
                       <td className="px-6 py-4">
                         <span className="block font-label text-label-md font-medium text-on-surface">
                           {lead.name}
@@ -272,7 +260,8 @@ function AdminDashboardIndex() {
                       </td>
                       <td className="px-6 py-4">
                         <span className="block font-body text-body-sm capitalize text-on-surface">
-                          {lead.project_type?.replace(/_/g, " ") || "General Inquiry"}
+                          {lead.project_type?.replace(/_/g, " ") ||
+                            "General enquiry"}
                         </span>
                         {lead.budget && (
                           <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
@@ -283,7 +272,8 @@ function AdminDashboardIndex() {
                       <td className="px-6 py-4">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-mono-sm capitalize ${
-                            statusClass[lead.status] || "bg-draft-container text-on-draft-container"
+                            statusClass[lead.status] ||
+                            "bg-draft-container text-on-draft-container"
                           }`}
                         >
                           {lead.status.replace(/_/g, " ")}
@@ -291,11 +281,14 @@ function AdminDashboardIndex() {
                       </td>
                       <td className="whitespace-nowrap px-6 py-4 text-right font-mono text-mono-sm text-on-surface-muted tabular-nums">
                         {lead.created_at
-                          ? new Date(lead.created_at).toLocaleDateString("en-GB", {
-                              day: "2-digit",
-                              month: "short",
-                              year: "numeric",
-                            })
+                          ? new Date(lead.created_at).toLocaleDateString(
+                              "en-GB",
+                              {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              },
+                            )
                           : "N/A"}
                       </td>
                     </tr>
@@ -305,8 +298,7 @@ function AdminDashboardIndex() {
             </table>
           </div>
         )}
-        </SpotlightCard>
-      </FadeUp>
+      </section>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/portfolio/ThemeToggle";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -47,7 +48,9 @@ function AdminLoginPage() {
       navigate({ to: "/admin" });
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Failed to sign in. Please check your credentials.",
+        err instanceof Error
+          ? err.message
+          : "Failed to sign in. Please check your credentials.",
       );
     } finally {
       setLoading(false);
@@ -56,6 +59,9 @@ function AdminLoginPage() {
 
   return (
     <main className="sign-in relative flex min-h-screen items-center justify-center overflow-hidden bg-surface-secondary px-6 py-16">
+      <div className="studio-login-theme">
+        <ThemeToggle />
+      </div>
       <motion.section
         initial={{ opacity: 0.9, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -74,20 +80,24 @@ function AdminLoginPage() {
             />
           </Link>
           <span className="pt-1 font-mono text-mono-sm uppercase text-accent">
-            PORTFOLIO STUDIO ACCESS
+            Portfolio admin
           </span>
           <h1
             id="login-heading"
             className="font-headline text-headline-lg-mobile font-semibold text-on-surface md:text-headline-lg"
           >
-            Welcome back
+            Sign in
           </h1>
           <p className="font-body text-body-sm text-on-surface-muted">
-            Sign in to manage your published work and enquiries.
+            Manage your portfolio and enquiries.
           </p>
         </div>
 
-        <form onSubmit={handleLogin} aria-busy={loading} className="flex flex-col gap-4">
+        <form
+          onSubmit={handleLogin}
+          aria-busy={loading}
+          className="flex flex-col gap-4"
+        >
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-md font-medium text-on-surface">
               Email address
@@ -150,7 +160,9 @@ function AdminLoginPage() {
             disabled={loading}
             className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-medium text-on-primary transition-opacity duration-150 hover:opacity-90 disabled:opacity-60"
           >
-            {loading && <Loader2 size={17} className="animate-spin" aria-hidden="true" />}
+            {loading && (
+              <Loader2 size={17} className="animate-spin" aria-hidden="true" />
+            )}
             <span>{loading ? "Signing in…" : "Sign in"}</span>
           </motion.button>
         </form>

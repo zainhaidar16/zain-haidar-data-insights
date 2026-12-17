@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/portfolio/ThemeToggle";
 import {
   Sheet,
   SheetContent,
@@ -6,9 +7,15 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import adminCss from "../admin.css?url";
-import { createFileRoute, useNavigate, Link, Outlet, useLocation } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  useNavigate,
+  Link,
+  Outlet,
+  useLocation,
+} from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+
 import { supabase } from "@/lib/supabase";
 import {
   Loader2,
@@ -97,7 +104,9 @@ function AdminLayout() {
       <main className="admin-shell flex min-h-screen items-center justify-center bg-surface-secondary font-body">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="h-7 w-7 animate-spin text-accent" />
-          <span className="font-mono text-mono-sm text-on-surface-muted">Verifying session…</span>
+          <span className="font-mono text-mono-sm text-on-surface-muted">
+            Verifying session…
+          </span>
         </div>
       </main>
     );
@@ -115,8 +124,8 @@ function AdminLayout() {
             Administrator access required
           </h1>
           <p className="mt-2 font-body text-body-sm text-on-surface-muted">
-            This session cannot open the administration area. If your access was just updated, sign
-            out and sign in again.
+            This session cannot open the administration area. If your access was
+            just updated, sign out and sign in again.
           </p>
           <button
             type="button"
@@ -135,7 +144,7 @@ function AdminLayout() {
     { label: "Projects", href: "/admin/projects", icon: FolderKanban },
     { label: "Experience", href: "/admin/experience", icon: Briefcase },
     { label: "Skills", href: "/admin/skills", icon: Database },
-    { label: "Courses & certifications", href: "/admin/certifications", icon: Award },
+    { label: "Certifications", href: "/admin/certifications", icon: Award },
     { label: "Services", href: "/admin/services", icon: Settings },
     { label: "Enquiries", href: "/admin/leads", icon: Inbox },
   ] as const;
@@ -146,11 +155,12 @@ function AdminLayout() {
       : currentPath === href || currentPath.startsWith(href + "/");
 
   const getPageTitle = () => {
-    if (currentPath === "/admin") return "Portfolio overview";
+    if (currentPath === "/admin") return "Dashboard";
     if (currentPath.startsWith("/admin/projects")) return "Projects";
     if (currentPath.startsWith("/admin/experience")) return "Experience";
     if (currentPath.startsWith("/admin/skills")) return "Skills";
-    if (currentPath.startsWith("/admin/certifications")) return "Courses & certifications";
+    if (currentPath.startsWith("/admin/certifications"))
+      return "Courses & certifications";
     if (currentPath.startsWith("/admin/services")) return "Services";
     if (currentPath.startsWith("/admin/leads")) return "Enquiries";
     return "Portfolio admin";
@@ -166,7 +176,7 @@ function AdminLayout() {
       </a>
 
       {/* Desktop Fixed 240px Left Sidebar */}
-      <aside className="sticky top-0 hidden min-h-screen w-[240px] shrink-0 self-start flex-col justify-between border-r border-border-hairline bg-surface md:flex">
+      <aside className="sticky top-0 hidden h-dvh overflow-y-auto w-[240px] shrink-0 self-start flex-col justify-between border-r border-border-hairline bg-surface md:flex">
         <div className="flex flex-col">
           <div className="flex flex-col gap-1.5 border-b border-border-hairline p-6">
             <Link to="/admin" aria-label="Zain Haidar Studio">
@@ -179,11 +189,14 @@ function AdminLayout() {
               />
             </Link>
             <span className="font-mono text-mono-sm uppercase text-on-surface-muted">
-              PORTFOLIO ADMIN
+              Portfolio admin
             </span>
           </div>
 
-          <nav aria-label="Admin navigation" className="flex flex-col gap-1 p-2.5">
+          <nav
+            aria-label="Admin navigation"
+            className="flex flex-col gap-1 p-2.5"
+          >
             {sidebarLinks.map((link) => {
               const Icon = link.icon;
               const active = isRouteActive(link.href);
@@ -199,15 +212,10 @@ function AdminLayout() {
                       : "text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface"
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="admin-active-nav"
-                      transition={{ type: "spring", stiffness: 440, damping: 36 }}
-                      className="absolute inset-0 rounded-r-lg border-l-[3px] border-accent bg-accent-tint"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <Icon className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Icon
+                    className="relative z-10 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span className="relative z-10 truncate">{link.label}</span>
                 </Link>
               );
@@ -220,7 +228,7 @@ function AdminLayout() {
             to="/"
             className="flex items-center justify-between rounded-lg px-3.5 py-2 font-label text-label-md text-on-surface-muted transition-colors hover:bg-surface-secondary hover:text-on-surface"
           >
-            <span>View website ↗</span>
+            <span>View website ↗︎</span>
           </Link>
           <button
             type="button"
@@ -243,9 +251,10 @@ function AdminLayout() {
             height="24"
             className="h-6 w-auto object-contain"
           />
-          <span className="font-mono text-mono-sm uppercase text-on-surface-muted">ADMIN</span>
+          <span className="studio-mobile-title">{getPageTitle()}</span>
         </div>
 
+        <ThemeToggle />
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
             <button
@@ -258,7 +267,7 @@ function AdminLayout() {
           </SheetTrigger>
           <SheetContent
             side="left"
-            className="flex w-[260px] flex-col justify-between bg-white/95 p-5 backdrop-blur-lg"
+            className="studio-drawer overflow-y-auto flex w-[280px] flex-col justify-between bg-white/95 p-5 backdrop-blur-lg"
           >
             <div>
               <SheetTitle className="font-headline text-headline-sm font-semibold text-on-surface">
@@ -267,7 +276,10 @@ function AdminLayout() {
               <SheetDescription className="font-body text-body-sm text-on-surface-muted">
                 Manage your website content and enquiries.
               </SheetDescription>
-              <nav aria-label="Mobile admin navigation" className="mt-5 flex flex-col gap-1">
+              <nav
+                aria-label="Mobile admin navigation"
+                className="mt-5 flex flex-col gap-1"
+              >
                 {sidebarLinks.map(({ label, href, icon: Icon }) => {
                   const active = isRouteActive(href);
                   return (
@@ -295,7 +307,7 @@ function AdminLayout() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-lg px-3 py-2 font-label text-label-md text-on-surface-muted hover:bg-surface-secondary hover:text-on-surface"
               >
-                View website ↗
+                View website ↗︎
               </Link>
               <button
                 type="button"
@@ -320,16 +332,13 @@ function AdminLayout() {
           <h1 className="font-headline text-headline-md font-semibold text-on-surface">
             {getPageTitle()}
           </h1>
-          <span className="inline-flex items-center gap-2 rounded-full border border-border-hairline bg-surface-secondary px-3.5 py-1 font-mono text-mono-sm text-on-surface">
-            <span className="h-2 w-2 rounded-full bg-on-success-container" aria-hidden="true" />
-            <span>Signed in</span>
-          </span>
+          <ThemeToggle />
         </header>
 
         <main
           id="admin-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl flex-1 p-6 md:p-8"
+          className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6 lg:p-8"
         >
           <Outlet />
         </main>
