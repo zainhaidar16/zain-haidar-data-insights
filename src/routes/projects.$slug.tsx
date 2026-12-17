@@ -571,7 +571,7 @@ function ProjectDetail() {
                         href={l.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-mono text-mono-sm text-accent hover:underline"
+                        className="inline-flex min-h-[44px] items-center break-words border-b border-border-hairline font-mono text-mono-sm text-accent hover:underline"
                       >
                         {l.label} ↗
                       </a>
