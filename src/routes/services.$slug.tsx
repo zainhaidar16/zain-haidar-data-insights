@@ -13,12 +13,13 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/services/$slug")({
   loader: async ({ params }) => {
     const aliases = new Map([
-      ["data-analysis-reporting", "power-bi-dashboards"],
+      ["data-analysis-reporting", "python-data-analysis-automation"],
+      ["crm-marketing-automation", "dashboard-automation"],
       ["sql-data-analysis", "etl-data-cleaning"],
       ["analytics-web-solutions", "ai-knowledge-assistants"],
-      ["forecasting-trend-analysis", "power-bi-dashboards"],
-      ["data-cleaning", "etl-data-cleaning"],
-      ["report-automation", "dashboard-automation"],
+      ["forecasting-trend-analysis", "predictive-analytics"],
+      ["data-cleaning", "data-cleaning-preparation"],
+      ["report-automation", "reporting-automation"],
     ]);
     const slug = aliases.get(params.slug);
     if (slug) throw redirect({ to: "/services/$slug", params: { slug }, statusCode: 301 });
@@ -61,7 +62,7 @@ function ServiceDetail() {
             <ServiceMark service={s} />
             <h1>{s.title}</h1>
             <p>{s.hero_description || s.short_description}</p>
-            <ServiceTools service={s} />
+            <div><h2 className="svc-tools-title">Tools &amp; technologies</h2><ServiceTools service={s} /></div>
           </div>
           <section className="svc-scope">
             <h2>What you receive</h2>

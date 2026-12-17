@@ -155,7 +155,9 @@ export function selectRelatedProjects(
 }
 
 const SERVICE_TO_PROJECT_SLUGS: Record<string, readonly string[]> = {
-  "python-data-analysis-automation": ["telco-customer-churn-prediction"],
+  "python-data-analysis-automation": ["restaurant-order-analysis", "insurance-claims-analysis-dashboard"],
+  "predictive-analytics": ["telco-customer-churn-prediction"],
+  "data-cleaning-preparation": ["enron-emails-dataset-analysis"],
   "power-bi-dashboards": [
     "pitchside-pro-revenue-performance-dashboard",
     "it-help-desk-dashboard",
@@ -176,7 +178,8 @@ const SERVICE_TO_PROJECT_SLUGS: Record<string, readonly string[]> = {
     "enron-emails-dataset-analysis",
     "mexico-toy-sales-dashboard",
   ],
-  "dashboard-automation": [
+  "dashboard-automation": [],
+  "reporting-automation": [
     "pitchside-pro-revenue-performance-dashboard",
     "it-help-desk-dashboard",
     "insurance-claims-analysis-dashboard",

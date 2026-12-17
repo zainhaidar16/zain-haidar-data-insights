@@ -49,27 +49,20 @@ function Services() {
                 SERVICES ({String(services.length).padStart(2, "0")})
               </span>
               <h1 className="font-headline text-display-lg font-semibold text-on-surface">
-                Analytics &amp; automation
+                Data analysis &amp; automation
               </h1>
               <p className="max-w-[65ch] font-body text-body-lg text-on-surface-muted text-pretty">
-                Choose a service to see an example, what you’ll receive and what I need to prepare a quote.
+                I help teams understand their numbers, connect their data and spend less time on routine work.
               </p>
             </FadeUp>
             <motion.div whileTap={{ scale: 0.98 }} className="service-action shrink-0">
-              <img src="/editorial/plate21.svg" className="mb-5 w-full" alt="" />
-              <Link
-                to="/contact"
-                search={{ intent: "freelance" }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-6 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
-              >
-                Request a quote →
-              </Link>
+              <a href="#services" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">Explore services ↓</a>
             </motion.div>
           </div>
         </section>
 
         {/* Service catalogue */}
-        <section className="border-b border-border-hairline py-10 md:py-14 lg:py-16">
+        <section id="services" className="border-b border-border-hairline py-10 md:py-14 lg:py-16">
           <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 xl:px-8">
             <ServiceCards services={services} />
             {!services.length && (
