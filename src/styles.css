@@ -1147,3 +1147,59 @@ html:has(#enquiry-form) {scroll-padding-top:107px}
 @media(max-width:900px){html:has(#enquiry-form) {scroll-padding-top:90px}}
 #main-content:has(#enquiry-form) :is([id],a,button,input,textarea,select) {scroll-margin-top:0}
 #main-content #privacy a[href^="mailto:"] {display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+
+/* Stored preferences override the OS. System tracks OS changes without a reload. */
+.theme-picker {position:relative;display:inline-flex;align-items:center;color:var(--color-on-surface)}
+.theme-picker svg {position:absolute;pointer-events:none}
+.theme-picker svg:first-child {left:9px}
+.theme-picker svg:last-child {right:7px}
+.theme-picker select {appearance:none;background:transparent;cursor:pointer;height:44px;width:110px;padding:0 22px 0 32px;border:1px solid var(--color-border-hairline);border-radius:4px;color:inherit;font:600 14px Archivo,sans-serif}
+.theme-picker select:hover {border-color:currentColor}
+.theme-picker select:focus-visible {outline:2px solid var(--color-accent);outline-offset:3px}
+.theme-picker option {background:var(--color-surface);color:var(--color-on-surface)}
+@media(min-width:768px) and (max-width:970px){
+ .masthead > div nav {gap:3px}
+ .masthead > div nav a {padding-inline:6px;font-size:14px}
+ .masthead > div:first-child {gap:8px}
+ .masthead a[download] {font-size:13px;gap:4px}
+ .theme-picker select {width:53px;color:transparent;font-size:16px;padding:0}
+}
+html {color-scheme:light}
+html[data-theme="dark"] {
+ color-scheme:dark;
+ --color-surface:#141412;--color-on-surface:#faf9f5;--color-surface-secondary:#242421;
+ --color-on-surface-muted:#c6c5bd;--color-border-hairline:#484842;--color-input-border:#909088;
+ --color-primary:#f5f4ed;--color-on-primary:#161614;--color-primary-foreground:#161614;
+ --color-accent:#ff947a;--color-accent-hover:#ffb39e;--color-accent-tint:#44251d;--color-on-accent-tint:#ffb39e;
+ --color-background:#141412;--color-foreground:#faf9f5;--color-card:#20201d;--color-card-foreground:#faf9f5;
+ --color-popover:#242421;--color-popover-foreground:#faf9f5;--color-secondary:#242421;--color-secondary-foreground:#faf9f5;
+ --color-muted:#292925;--color-muted-foreground:#c6c5bd;--color-border:#484842;--color-ring:#ff947a;
+ --color-input:#909088;--color-error:#ff9883;--color-on-surface-dark-muted:#c6c5bd;
+ --panel:#20201d;--theme-ink:#faf9f5;--theme-muted:#c6c5bd;
+ --theme-rule:#484842;--theme-tag:#30302b;--theme-wash:#43261e;--theme-link:#ff947a;
+}
+
+html[data-theme="dark"] {
+  & body {--paper:#141412;--ink:#10100f}
+  & .masthead img, & .system-card img[src*="zain-haidar-logo."], & .sign-in img[src*="zain-haidar-logo."] {filter:brightness(0) invert(1)}
+  & .masthead :is(nav a,a[download]), & .svc-page, & .expertise-card {color:var(--theme-ink)}
+  & .masthead > nav a[download] {background:var(--color-surface-secondary)}
+  & :is(.masthead nav a,.intro a:not(.work-link)):hover {color:var(--theme-link)}
+  & :is(.intro .work-link,.masthead button,.system-card,.sign-in>section,.expertise-card,.svc-steps li,.svc-scope,.svc-quote,.services.folio-banner,.case-heading:has(.case-art),.svc-example,.channel-chart) {background-color:var(--panel);border-color:var(--theme-rule)}
+  & :is(.intro .work-link,.services.folio-banner a,.case-heading:has(.case-art) h1,.case-heading:has(.case-art) p,.services.folio-banner h1,.services.folio-banner p) {color:var(--theme-ink)}
+  & :is(.intro .work-link:hover,.service-action a:hover,.service-action a:focus-visible) {background:#ff694b!important;color:#10100f!important}
+  & .case-heading:has(.case-art) a.bg-primary {color:#161614}
+  & :is(.svc-page p,.svc-page dd,.svc-card p,.expertise-learning p,.expertise-index) {color:var(--theme-muted)}
+  & :is(.svc-label,.svc-back,.svc-open,.expertise-learning h4,.expertise-links a,.expertise-icon,.svc-mark,.system-code) {color:var(--theme-link)}
+  & :is(.expertise-icon,.svc-mark), & #main-content nav[aria-label="Case study sections"] [aria-current] {background:var(--theme-wash)}
+  & .expertise-tags li {background:var(--theme-tag)}
+  & .expertise-card::after {background:radial-gradient(ellipse,#562d23,transparent 68%)}
+  & :is(.expertise-links,.svc-scope li,.svc-page dl>div,.svc-block+.svc-block,.intro .work-link) {border-color:var(--theme-rule)}
+  & :is(.expertise-card:focus-within,#main-content .svc-card:focus-within,.feature .pitch:focus-visible) {outline-color:var(--theme-link);border-color:var(--theme-link)}
+  & :is([class~="bg-white/75"],[class~="bg-white/90"],[class~="bg-white/95"],.bg-white):not(.masthead) {background-color:var(--panel)}
+  & [class~="border-zinc-200/80"] {border-color:var(--theme-rule)}
+  & :is(#experience,#skills) [class~="group/spotlight"] {border-top-color:var(--theme-rule)}
+  & .masthead>div:first-child {border-bottom-color:var(--theme-rule)}
+  & [class~="bg-surface-dark"] a.bg-surface {color:#161614}
+  & :is(input,textarea,select)::placeholder {color:#b4b4aa}
+}

@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Zain Haidar" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#FFFFFF" },
+
       {
         name: "facebook-domain-verification",
         content: "5birgdgrl0melauac9n2x01iyjazu0",
@@ -173,6 +173,19 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function () {
+          var root = document.documentElement;
+          var os = matchMedia("(prefers-color-scheme: dark)");
+          function apply(mode) {
+            root.dataset.theme = mode === "system" ? (os.matches ? "dark" : "light") : mode;
+            root.dataset.mode = mode;
+          }
+          var saved;
+          try { saved = localStorage.getItem("zain-rare-theme"); } catch (e) {}
+          apply(saved === "dark" || saved === "light" ? saved : "system");
+          os.addEventListener("change", function () { apply(root.dataset.mode); });
+          window.addEventListener("portfolio-theme-change", function (event) { apply(event.detail); });
+        })()` }} />
         <HeadContent />
       </head>
       <body className="flex min-h-screen flex-col bg-surface font-body text-on-surface antialiased">

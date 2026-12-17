@@ -1,32 +1,43 @@
 import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { ChevronDown, Monitor, Moon, Sun } from "lucide-react";
+
+const key = "zain-rare-theme";
+type Mode = "light" | "dark" | "system";
+function readMode(): Mode {
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch { /* Storage is optional. */ }
+  return "system";
+}
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState("light");
+  const [mode, setMode] = useState<Mode>("system");
   useEffect(() => {
-    const sync = () => setTheme(document.documentElement.dataset.theme || "light");
-    sync();
-    window.addEventListener("portfolio-theme-change", sync);
-    return () => window.removeEventListener("portfolio-theme-change", sync);
+    const sync = () => {
+      const current = readMode();
+      window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: current }));
+      setMode(current);
+    };
+    setMode((document.documentElement.dataset.mode as Mode) || readMode());
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
-  function toggle() {
-    const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-    window.dispatchEvent(new Event("portfolio-theme-change"));
-    try {
-      localStorage.setItem("zain-rare-theme", next);
-    } catch {
-      // Ignore storage errors in restricted browsing contexts.
-    }
-  }
+  const Icon = mode === "dark" ? Moon : mode === "light" ? Sun : Monitor;
   return (
-    <button
-      className="icon-button theme-toggle"
-      onClick={toggle}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      title={theme === "dark" ? "Light theme" : "Dark theme"}
-    >
-      {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-    </button>
+    <label className="theme-picker">
+      <Icon aria-hidden="true" size={17} />
+      <select aria-label="Color theme" value={mode} onChange={event => {
+        const next = event.target.value as Mode;
+        window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: next }));
+        setMode(next);
+        try { localStorage.setItem(key, next); } catch { /* Retain the session selection. */ }
+      }}>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system">System</option>
+      </select>
+      <ChevronDown aria-hidden="true" size={14} />
+    </label>
   );
 }
