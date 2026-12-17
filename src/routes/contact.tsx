@@ -626,14 +626,13 @@ function Contact() {
                 restricted to the website administrator and they are never displayed publicly.
               </p>
               <p className="max-w-[65ch] font-body text-body-sm text-on-surface-muted">
-                To ask about an enquiry or request its deletion, email{" "}
+                To ask about an enquiry or request its deletion, email me at<br />
                 <a
                   href={`mailto:${profile.email}`}
                   className="font-mono text-on-surface underline decoration-border-hairline underline-offset-4 hover:text-accent"
                 >
                   {profile.email}
                 </a>
-                .
               </p>
             </div>
           </section>

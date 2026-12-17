@@ -1141,3 +1141,9 @@ footer a.bg-primary:hover {
   html.scroll-smooth {scroll-behavior:auto!important}
   #main-content a:hover span, #main-content a:hover img {translate:none!important}
 }
+
+/* Contact fields live inside a clipped card. Keep the header inset on the viewport. */
+html:has(#enquiry-form) {scroll-padding-top:107px}
+@media(max-width:900px){html:has(#enquiry-form) {scroll-padding-top:90px}}
+#main-content:has(#enquiry-form) :is([id],a,button,input,textarea,select) {scroll-margin-top:0}
+#main-content #privacy a[href^="mailto:"] {display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
