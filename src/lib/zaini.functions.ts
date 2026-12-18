@@ -24,7 +24,7 @@ export const askZaini = createServerFn({ method: "POST" })
             z.object({
               question: z.string().max(500),
               reply: z.string().max(1200),
-              sources: z.array(z.string().max(200)).max(2),
+              sources: z.array(z.string().max(200)).max(5),
             }),
           )
           .max(4),

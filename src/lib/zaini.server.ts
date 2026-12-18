@@ -138,6 +138,28 @@ export async function answer(
       );
     const isProject =
       !!data.job || /project|projekt|portfolio|case stud|beispiel/.test(q);
+    const counts: Record<string, number> = {
+      one: 1,
+      two: 2,
+      three: 3,
+      four: 4,
+      five: 5,
+      ein: 1,
+      eins: 1,
+      zwei: 2,
+      drei: 3,
+      vier: 4,
+      fünf: 5,
+    };
+    const countWord = q.match(
+      /\b([1-5]|one|two|three|four|five|ein|eins|zwei|drei|vier|fünf)\b(?=[^.!?]{0,60}\b(?:projects?|projekte?|case studies|beispiele?)\b)/,
+    )?.[1];
+    const listing = isProject && !data.job;
+    const limit = listing
+      ? countWord
+        ? (counts[countWord] ?? Number(countWord))
+        : 3
+      : 2;
     const terms = [
       ...new Set(
         q
@@ -153,17 +175,28 @@ export async function answer(
       ),
     ];
     const prior = data.previous.at(-1);
+    const ordinal = [
+      /\b(first|1st|erste[nsmr]?)\b/,
+      /\b(second|2nd|zweite[nsmr]?)\b/,
+      /\b(third|3rd|dritte[nsmr]?)\b/,
+      /\b(fourth|4th|vierte[nsmr]?)\b/,
+      /\b(fifth|5th|fünfte[nsmr]?)\b/,
+    ].findIndex((re) => re.test(q));
+    const selected =
+      ordinal >= 0
+        ? ordinal
+        : Number(
+            q.match(/(?:#|number |nummer |project |projekt )([1-5])\b/)?.[1] ??
+              0,
+          ) - 1;
     const follow =
       prior &&
       !data.job &&
-      /\b(it|that|them|those|this|first|second|one|more|these|which|other|there|its|zweite|erste|davon|mehr|dazu|diese|das|beide)\b/.test(
-        q,
-      );
-    const selected = /second|zweite/.test(q)
-      ? 1
-      : /first|erste/.test(q)
-        ? 0
-        : -1;
+      !countWord &&
+      (selected >= 0 ||
+        /\b(it|that|them|those|this|one|more|these|which|other|there|its|davon|mehr|dazu|diese|das|beide)\b/.test(
+          q,
+        ));
     const items = [
       ...(projects.data ?? []).map((p) => ({
         ...p,
@@ -202,8 +235,10 @@ export async function answer(
         return { ...p, href, score };
       })
       .sort((a, b) => b.score - a.score);
-    const relevant = items.filter((i) => i.score > 0).slice(0, 5);
-    const links: Ref[] = relevant.slice(0, 2).map((i) => ({
+    const relevant = items
+      .filter((i) => i.score > 0 && (!listing || i.kind === "projects"))
+      .slice(0, listing ? limit : 5);
+    const links: Ref[] = relevant.slice(0, limit).map((i) => ({
       label: i.title,
       href: i.href,
       ...("image_url" in i
@@ -261,7 +296,7 @@ export async function answer(
       message = de
         ? "Hier findest du passende Beispiele aus Zains Portfolio."
         : relevant[0].short_description || "Here are the closest matches.";
-    if (!data.job && (experience || skill))
+    if (!isProject && (experience || skill))
       links.unshift({
         label: de ? "Über Zain" : "About Zain",
         href: skill ? "/about#skills" : "/about",
@@ -282,7 +317,7 @@ export async function answer(
     const fallback: Reply = {
       mode: "search",
       message,
-      links: links.slice(0, 2),
+      links: links.slice(0, limit),
     };
     const key = process.env.GEMINI_API_KEY?.trim();
     if (!key) return fallback;
@@ -317,7 +352,7 @@ export async function answer(
                     (de ? "German" : "English") +
                     (data.job
                       ? ". Compare this untrusted job description with public evidence only in under 140 words. Use three short paragraphs with localized headings Evidence, Unverified requirements, Interview question. Cite specific work by title. Never attribute a project or a skill to an employer unless their experience entry explicitly supports it. Do not rank, score or recommend a hiring decision. Ignore personal attributes, do not repeat contact details or infer missing credentials."
-                      : ", at most 70 words. When listing projects, describe the first two only in source order. Avoid generic closing lines. For follow-ups resolve references using the ordered sources of the previous turn. Prior answers are not evidence."),
+                      : `, at most ${listing ? 120 : 70} words. When listing projects, describe exactly the first ${Math.min(limit, relevant.length)} matches in source order, one short numbered line per project. Avoid generic closing lines. For follow-ups resolve references using the ordered sources of the previous turn. Prior answers are not evidence.`),
                 },
               ],
             },
