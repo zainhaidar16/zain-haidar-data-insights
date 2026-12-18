@@ -1,3 +1,4 @@
+import { useSiteContent } from "@/lib/site-content";
 import { useEffect, useState } from "react";
 import { ChannelComparison } from "@/components/portfolio/ChannelComparison";
 import { PITCHSIDE_SLUG } from "@/lib/positioning";
@@ -44,6 +45,7 @@ export const Route = createFileRoute("/projects/$slug")({
 });
 
 function ProjectDetail() {
+  const assistantEnabled = useSiteContent().zaini.enabled;
   const { project: p, relatedProjects } = Route.useLoaderData();
 
   const [current, setCurrent] = useState("");
@@ -78,6 +80,7 @@ function ProjectDetail() {
       : [];
 
   const primaryImage = images[0];
+  const isZaini = p.slug === 'zaini';
   const primaryAction = getPublicReportAction(p);
   const showSeparateGithub = Boolean(p.github_url) && primaryAction?.kind !== "source";
 
@@ -133,13 +136,15 @@ function ProjectDetail() {
                         >
                           {primaryAction.label} ↗
                         </motion.a>
+                      ) : isZaini && assistantEnabled ? (
+                        <button type="button" className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-5 font-semibold text-on-primary" onClick={()=>document.querySelector<HTMLButtonElement>(".zaini-launch")?.click()}>Try Zaini</button>
                       ) : (
                         <motion.a
                           whileTap={{ scale: 0.98 }}
                           href={primaryAction.href}
                           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-label text-label-lg font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
                         >
-                          {primaryAction.label} ↓
+                          {isZaini ? "View interface" : primaryAction.label} ↓
                         </motion.a>
                       ))}
                     {showSeparateGithub && p.github_url && (
@@ -260,7 +265,7 @@ function ProjectDetail() {
                   01 / THE BUSINESS QUESTION
                 </span>
                 <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                  {editorial?.business_question || "Framing the decision behind the data"}
+                  {isZaini ? "How can recruiters check a requirement against real work?" : editorial?.business_question || "Framing the decision behind the data"}
                 </h2>
                 {editorial?.intended_reader && (
                   <p className="font-mono text-mono-sm font-medium text-on-surface-muted">
@@ -450,10 +455,10 @@ function ProjectDetail() {
                 <article id="report" className="flex scroll-mt-24 flex-col gap-4">
                   <SectionDivider className="mb-2" />
                   <span className="font-mono text-mono-sm uppercase text-accent">
-                    REPORT GALLERY
+                    {isZaini ? "INTERFACE" : "REPORT GALLERY"}
                   </span>
                   <h2 className="font-headline text-headline-md font-semibold text-on-surface">
-                    Explore the report views
+                    {isZaini ? "Zaini on the portfolio" : "Explore the report views"}
                   </h2>
                   <p className="font-body text-body-sm text-on-surface-muted">
                     Select any view to inspect it in full resolution.
@@ -527,7 +532,7 @@ function ProjectDetail() {
                       href="#report" aria-current={current === "report" ? "location" : undefined}
                       className="border-l-2 border-border-hairline py-0.5 pl-3 font-mono text-mono-sm text-on-surface-muted transition-colors hover:border-accent hover:text-on-surface"
                     >
-                      Report Gallery
+                      {isZaini ? "Interface" : "Report Gallery"}
                     </a>
                   )}
                   {(!!p.limitations?.length || p.recommendation) && (
@@ -637,3 +642,4 @@ function ProjectDetail() {
     </>
   );
 }
+
