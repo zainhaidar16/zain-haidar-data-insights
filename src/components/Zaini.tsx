@@ -197,7 +197,7 @@ function Chat({ path }: { path: string }) {
                     <p>{reply.message}</p>
                     {reply.links.map((l) => (
                       <a key={l.href} href={l.href}>
-                        {l.label} ↗
+                        {l.label} ↗︎
                       </a>
                     ))}
                   </>
