@@ -1,3 +1,4 @@
+import { faqSchema } from "./zaini.types";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getPublicSupabaseClient } from "./public-supabase.server";
@@ -35,12 +36,18 @@ export const getSiteSettings = createServerFn({ method: "GET" }).handler(
       data?.find((r) => r.key === "portfolio")?.value,
     );
     const settings = z
-      .object({ enabled: z.boolean(), notes: z.string().max(1200) })
+      .object({
+        faq: faqSchema.catch([]),
+        enabled: z.boolean(),
+        notes: z.string().max(1200),
+      })
       .safeParse(data?.find((r) => r.key === "zaini")?.value);
     return {
       ...profile,
       zaini: {
-        ...(settings.success ? settings.data : { enabled: false, notes: "" }),
+        ...(settings.success
+          ? settings.data
+          : { enabled: false, notes: "", faq: [] }),
         configured: Boolean(process.env.GEMINI_API_KEY?.trim()),
       },
     };

@@ -1,5 +1,6 @@
 import { coverFor } from "@/components/portfolio/covers";
-import { setResponseHeader } from "@tanstack/react-start/server";
+import { faqSchema, readLines } from "./zaini.types";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { getPublicSupabaseClient } from "./public-supabase.server";
 import { z } from "zod";
 type Input = {
@@ -42,6 +43,7 @@ function allowed(ip: string) {
 const publicSettings = z.object({
   enabled: z.boolean(),
   notes: z.string().max(1200),
+  faq: faqSchema.catch([]),
 });
 const profile = z.object({
   name: z.string(),
@@ -71,14 +73,15 @@ export function extractText(value: unknown) {
   return (out.data.candidates[0]?.content.parts ?? [])
     .filter((p) => !p.thought && p.text)
     .map((p) => p.text)
-    .join(" ")
-    .trim()
+    .join("")
     .slice(0, 1200);
 }
 export async function answer(
   data: Input,
   ip: string,
   db: Client,
+  progress: (s: string) => void,
+  usage: { input: number; output: number; failed: boolean },
 ): Promise<Reply> {
   const de = data.lang === "de";
   const offline: Reply = {
@@ -319,12 +322,20 @@ export async function answer(
       message,
       links: links.slice(0, limit),
     };
+    const faq = config.faq.find(
+      (f) =>
+        f.question.toLowerCase().replace(/[?!.]+$/, "") ===
+        q.replace(/[?!.]+$/, ""),
+    );
+    if (faq && !data.job)
+      return { ...fallback, message: faq.answer, links: [] };
     const key = process.env.GEMINI_API_KEY?.trim();
     if (!key) return fallback;
     try {
       const context = {
         profile: person,
         publicNotes: config.notes,
+        frequentQuestions: config.faq,
         skills: skills.data,
         experience: jobs.data,
         matches: (relevant.length ? relevant : items.slice(0, 3)).map((i) => ({
@@ -336,7 +347,7 @@ export async function answer(
         })),
       };
       const res = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse",
         {
           method: "POST",
           headers: {
@@ -376,16 +387,106 @@ export async function answer(
           signal: AbortSignal.timeout(14000),
         },
       );
-      setResponseHeader("x-zaini-provider-status", String(res.status));
-      if (!res.ok) return fallback;
-      const text = extractText(await res.json());
-      return text && !/https?:|www\.|<[^>]+>/i.test(text)
-        ? { mode: "ai", message: text, links: fallback.links }
-        : fallback;
+      if (!res.ok || !res.body) throw Error("provider unavailable");
+      let text = "",
+        finished = false,
+        unsafe = false;
+      await readLines(res.body, (line) => {
+        if (!line.startsWith("data:")) return;
+        const raw = line.slice(5).trim();
+        if (!raw || raw === "[DONE]") return;
+        const chunk = JSON.parse(raw);
+        if (chunk.error) throw Error("stream error");
+        const meta = chunk.usageMetadata;
+        if (meta) {
+          usage.input = meta.promptTokenCount ?? usage.input;
+          usage.output = Math.max(
+            usage.output,
+            (meta.candidatesTokenCount || 0) + (meta.thoughtsTokenCount || 0),
+            (meta.totalTokenCount || 0) - usage.input,
+          );
+        }
+        const candidate = chunk.candidates?.[0];
+        if (candidate?.finishReason)
+          finished = candidate.finishReason === "STOP";
+        const bit = extractText(chunk);
+        if (!bit) return;
+        text = (text + bit).slice(0, 1200);
+        unsafe ||= /https?:|www\.|[<>]/i.test(text);
+        if (!unsafe) progress(text);
+      });
+      if (unsafe || !finished || !text.trim()) throw Error("incomplete");
+      return { mode: "ai", message: text.trim(), links: fallback.links };
     } catch {
+      usage.failed = true;
       return fallback;
     }
   } catch {
     return offline;
   }
+}
+function topic(d: Input) {
+  if (d.job) return "Job match";
+  const q = d.question.toLowerCase();
+  if (/project|projekt|dashboard|portfolio/.test(q)) return "Projects";
+  if (/service|leistung|cost|budget|preis|automat/.test(q)) return "Services";
+  if (/experience|erfahrung|career|work history/.test(q)) return "Experience";
+  if (/skill|kenntnisse|python|sql|power bi|tool/.test(q)) return "Skills";
+  if (/hir(e|ing)|available|job|stelle|verfügbar|contact/.test(q))
+    return "Hiring";
+  return "Other";
+}
+export function streamAnswer(
+  data: Input & { conversation: string },
+  ip: string,
+  db: Client,
+) {
+  const encoder = new TextEncoder();
+  let cancelled = false;
+  const body = new ReadableStream<Uint8Array>({
+    cancel() {
+      cancelled = true;
+    },
+    async start(controller) {
+      const emit = (event: unknown) => {
+        if (!cancelled)
+          controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+      };
+      const usage = { input: 0, output: 0, failed: false };
+      try {
+        const reply = await answer(
+          data,
+          ip,
+          db,
+          (partial) => emit({ partial }),
+          usage,
+        );
+        let token: string | undefined;
+        try {
+          const result = await (db as SupabaseClient)
+            .rpc("zaini_record", {
+              c: data.conversation,
+              t: topic(data),
+              r: usage.failed ? "failed" : reply.mode,
+              i: usage.input,
+              o: usage.output,
+            })
+            .abortSignal(AbortSignal.timeout(2000));
+          if (typeof result.data === "string") token = result.data;
+        } catch {
+          /* Metrics must never interrupt a reply. */
+        }
+        emit({ reply: { ...reply, token } });
+      } finally {
+        if (!cancelled) controller.close();
+      }
+    },
+  });
+  return new Response(body, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-store, no-transform",
+      "X-Accel-Buffering": "no",
+    },
+  });
 }

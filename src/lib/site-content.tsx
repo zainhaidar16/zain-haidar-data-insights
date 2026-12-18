@@ -1,6 +1,11 @@
 import { createContext, useContext } from "react";
 export interface SiteContent {
-  zaini: { enabled: boolean; notes: string; configured: boolean };
+  zaini: {
+    faq: import("./zaini.types").FAQ;
+    enabled: boolean;
+    notes: string;
+    configured: boolean;
+  };
   name: string;
   role: string;
   location: string;

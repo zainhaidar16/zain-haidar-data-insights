@@ -1,3 +1,5 @@
+import { readLines, type Reply } from "@/lib/zaini.types";
+import { Vote } from "./ZainiVote";
 import { ZainiBrief } from "./ZainiBrief";
 import { Maximize2, Minimize2, Copy, Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -6,7 +8,7 @@ import { ArrowUp, ArrowUpRight, RotateCcw, X } from "lucide-react";
 import { askZaini } from "@/lib/zaini.functions";
 import { useSiteContent } from "@/lib/site-content";
 
-type Turn = { question: string; reply?: Awaited<ReturnType<typeof askZaini>> };
+type Turn = { question: string; reply?: Reply };
 export function Zaini() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const profile = useSiteContent();
@@ -43,6 +45,8 @@ function Chat({ path }: { path: string }) {
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const request = useRef(0);
+  const conversation = useRef("");
+  const [partial, update] = useState("");
   const [de, setDe] = useState(false);
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -66,6 +70,8 @@ function Chat({ path }: { path: string }) {
     show("chat");
     copy("");
     request.current++;
+    conversation.current = "";
+    update("");
     setTurns([]);
     setText("");
   }
@@ -73,14 +79,16 @@ function Chat({ path }: { path: string }) {
     const question = q.trim();
     if (!question || busy) return;
     show("chat");
+    update("");
     const token = ++request.current;
     const history = turns.slice(-9);
     setText("");
     setTurns([...history, { question }]);
     try {
-      const reply = await askZaini({
+      const response = await askZaini({
         data: {
           question,
+          conversation: (conversation.current ||= crypto.randomUUID()),
           lang: de ? "de" : "en",
           page: path,
           job,
@@ -91,6 +99,14 @@ function Chat({ path }: { path: string }) {
           })),
         },
       });
+      if (!response.body) throw Error();
+      let reply: Reply | undefined;
+      await readLines(response.body, (line) => {
+        const event = JSON.parse(line);
+        if (event.partial && token === request.current) update(event.partial);
+        if (event.reply) reply = event.reply;
+      });
+      if (!reply) throw Error();
       if (token === request.current)
         setTurns([...history, { question, reply }]);
     } catch {
@@ -317,6 +333,9 @@ function Chat({ path }: { path: string }) {
                               : "Zaini"}
                         </small>
                         <p>{reply.message}</p>
+                        {reply.token && (
+                          <Vote key={reply.token} token={reply.token} de={de} />
+                        )}
                         <button
                           className="za-copy"
                           type="button"
@@ -405,7 +424,10 @@ function Chat({ path }: { path: string }) {
                         )}
                       </>
                     ) : (
-                      <p>{de ? "Ich suche…" : "Checking the portfolio…"}</p>
+                      <p className="za-stream" aria-live="off">
+                        {partial ||
+                          (de ? "Ich suche…" : "Checking the portfolio…")}
+                      </p>
                     )}
                   </div>
                 ))}
