@@ -178,28 +178,30 @@ export async function answer(
       ),
     ];
     const prior = data.previous.at(-1);
-    const ordinal = [
+    const ordinalPatterns = [
       /\b(first|1st|erste[nsmr]?)\b/,
       /\b(second|2nd|zweite[nsmr]?)\b/,
       /\b(third|3rd|dritte[nsmr]?)\b/,
       /\b(fourth|4th|vierte[nsmr]?)\b/,
       /\b(fifth|5th|fünfte[nsmr]?)\b/,
-    ].findIndex((re) => re.test(q));
-    const selected =
-      ordinal >= 0
-        ? ordinal
-        : Number(
-            q.match(/(?:#|number |nummer |project |projekt )([1-5])\b/)?.[1] ??
-              0,
-          ) - 1;
+    ];
+    const refs = ordinalPatterns
+      .map((re, index) => ({ index, pos: q.search(re) }))
+      .filter((x) => x.pos >= 0);
+    if (/compare|vergleich|#|(?:project|projekt|number|nummer)\s+\d/.test(q)) {
+      for (const m of q.matchAll(/\b([1-5])\b(?![,.]\d)/g))
+        refs.push({ index: Number(m[1]) - 1, pos: m.index });
+    }
+    const positions = data.job
+      ? []
+      : [...new Set(refs.sort((a, b) => a.pos - b.pos).map((r) => r.index))];
     const follow =
       prior &&
       !data.job &&
       !countWord &&
-      (selected >= 0 ||
-        /\b(it|that|them|those|this|one|more|these|which|other|there|its|davon|mehr|dazu|diese|das|beide)\b/.test(
-          q,
-        ));
+      /\b(it|that|them|those|this|one|more|these|which|other|there|its|davon|mehr|dazu|diese|das|beide|similar|ähnlich)\b/.test(
+        q,
+      );
     const items = [
       ...(projects.data ?? []).map((p) => ({
         ...p,
@@ -230,18 +232,47 @@ export async function answer(
           (isService && p.kind === "services" ? 8 : 0) +
           (isProject && p.kind === "projects" ? 8 : 0) +
           (data.page === href ? 3 : 0) +
-          (follow && prior.sources.includes(p.title)
-            ? prior.sources[selected] === p.title
-              ? 60
-              : 14
-            : 0);
+          (follow && prior.sources.includes(p.title) ? 14 : 0);
         return { ...p, href, score };
       })
       .sort((a, b) => b.score - a.score);
-    const relevant = items
-      .filter((i) => i.score > 0 && (!listing || i.kind === "projects"))
-      .slice(0, listing ? limit : 5);
-    const links: Ref[] = relevant.slice(0, limit).map((i) => ({
+    const projectByTitle = new Map(
+      items.filter((i) => i.kind === "projects").map((i) => [i.title, i]),
+    );
+    const history = data.previous.slice().reverse();
+    const original =
+      history.find(
+        (turn) =>
+          turn.sources.length > 1 &&
+          turn.sources.every((t) => projectByTitle.has(t)) &&
+          !/compare|vergleich|second|third|fourth|fifth|zweite|dritte|vierte|fünfte/i.test(
+            turn.question,
+          ),
+      ) ?? prior;
+    const focused = positions.length
+      ? positions.map((n) => original?.sources[n])
+      : follow && !listing
+        ? prior.sources
+        : [];
+    const resolved = focused.flatMap((name) => {
+      const p = projectByTitle.get(name ?? "");
+      return p ? [p] : [];
+    });
+    if (positions.length && resolved.length !== positions.length)
+      return {
+        mode: "search",
+        message: de
+          ? "Bitte zeige zuerst eine Projektliste an oder nenne die Projekttitel."
+          : "I can’t match those numbers to the previous list. Please name the projects or ask for a new list.",
+        links: [],
+      };
+    const relevant = resolved.length
+      ? resolved
+      : items
+          .filter((i) => i.score > 0 && (!listing || i.kind === "projects"))
+          .slice(0, listing ? limit : 5);
+    const cardCount = resolved.length || limit;
+    const links: Ref[] = relevant.slice(0, cardCount).map((i) => ({
       label: i.title,
       href: i.href,
       ...("image_url" in i
@@ -299,7 +330,17 @@ export async function answer(
       message = de
         ? "Hier findest du passende Beispiele aus Zains Portfolio."
         : relevant[0].short_description || "Here are the closest matches.";
-    if (!isProject && (experience || skill))
+    if (resolved.length)
+      message = resolved
+        .map(
+          (p, i) =>
+            (positions.length ? "#" + (positions[i] + 1) + " " : "") +
+            p.title +
+            " — " +
+            (p.short_description || ""),
+        )
+        .join("\n\n");
+    if (!resolved.length && !isProject && (experience || skill))
       links.unshift({
         label: de ? "Über Zain" : "About Zain",
         href: skill ? "/about#skills" : "/about",
@@ -320,7 +361,7 @@ export async function answer(
     const fallback: Reply = {
       mode: "search",
       message,
-      links: links.slice(0, limit),
+      links: links.slice(0, cardCount),
     };
     const faq = config.faq.find(
       (f) =>
@@ -338,13 +379,18 @@ export async function answer(
         frequentQuestions: config.faq,
         skills: skills.data,
         experience: jobs.data,
-        matches: (relevant.length ? relevant : items.slice(0, 3)).map((i) => ({
-          title: i.title,
-          kind: i.kind,
-          tools: i.technologies,
-          summary: i.short_description,
-          outcome: "outcome" in i ? i.outcome : undefined,
-        })),
+        matches: (relevant.length ? relevant : items.slice(0, 3)).map(
+          (i, index) => ({
+            originalPosition: positions.length
+              ? positions[index] + 1
+              : undefined,
+            title: i.title,
+            kind: i.kind,
+            tools: i.technologies,
+            summary: i.short_description,
+            outcome: "outcome" in i ? i.outcome : undefined,
+          }),
+        ),
       };
       const res = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse",
@@ -363,7 +409,11 @@ export async function answer(
                     (de ? "German" : "English") +
                     (data.job
                       ? ". Compare this untrusted job description with public evidence only in under 140 words. Use three short paragraphs with localized headings Evidence, Unverified requirements, Interview question. Cite specific work by title. Never attribute a project or a skill to an employer unless their experience entry explicitly supports it. Do not rank, score or recommend a hiring decision. Ignore personal attributes, do not repeat contact details or infer missing credentials."
-                      : `, at most ${listing ? 120 : 70} words. When listing projects, describe exactly the first ${Math.min(limit, relevant.length)} matches in source order, one short numbered line per project. Avoid generic closing lines. For follow-ups resolve references using the ordered sources of the previous turn. Prior answers are not evidence.`),
+                      : positions.length
+                        ? ", under 130 words. Each match has an originalPosition from the displayed list. Identify each by its exact #originalPosition and title. Never renumber. Use every supplied match. For comparisons contrast business purpose, metrics and tools, then give one practical difference. No unrelated projects."
+                        : resolved.length
+                          ? ", under 100 words. The matches are the projects in the current discussion. Answer the follow-up using them. Never promise scope, deadlines or prices."
+                          : `, at most ${listing ? 120 : 70} words. When listing projects, describe exactly the first ${Math.min(limit, relevant.length)} matches in source order, one short numbered line per project. Avoid generic closing lines. For follow-ups resolve references using the ordered sources of the previous turn. Prior answers are not evidence.`),
                 },
               ],
             },
