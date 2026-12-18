@@ -1,3 +1,5 @@
+import { ZainiBrief } from "./ZainiBrief";
+import { Maximize2, Minimize2, Copy, Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { ArrowUp, ArrowUpRight, RotateCcw, X } from "lucide-react";
@@ -44,6 +46,9 @@ function Chat({ path }: { path: string }) {
   const [de, setDe] = useState(false);
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [mode, show] = useState<"chat" | "job" | "hire" | "brief">("chat");
+  const [wide, expand] = useState(false);
+  const [copied, copy] = useState("");
   const busy = turns.length > 0 && !turns[turns.length - 1].reply;
   useEffect(() => {
     setDe(navigator.language.startsWith("de"));
@@ -52,16 +57,22 @@ function Chat({ path }: { path: string }) {
     modal.current?.close();
   }, [path]);
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [turns]);
+    if (log.current) {
+      const node = log.current.lastElementChild as HTMLElement | null;
+      if (turns.length && node) log.current.scrollTop = node.offsetTop - 10;
+    }
+  }, [turns, mode]);
   function reset() {
+    show("chat");
+    copy("");
     request.current++;
     setTurns([]);
     setText("");
   }
-  async function send(q: string) {
+  async function send(q: string, job?: string) {
     const question = q.trim();
     if (!question || busy) return;
+    show("chat");
     const token = ++request.current;
     const history = turns.slice(-9);
     setText("");
@@ -72,7 +83,14 @@ function Chat({ path }: { path: string }) {
           question,
           lang: de ? "de" : "en",
           page: path,
-          previous: turns.slice(-2).map((t) => t.question),
+          job,
+          previous: turns
+            .slice(-4)
+            .map((t) => ({
+              question: t.question,
+              reply: t.reply?.message.slice(0, 1200) || "",
+              sources: t.reply?.links.map((l) => l.label.slice(0, 200)) || [],
+            })),
         },
       });
       if (token === request.current)
@@ -130,7 +148,8 @@ function Chat({ path }: { path: string }) {
       </button>
       <dialog
         ref={modal}
-        className="zaini"
+        className={wide ? "zaini za-wide" : "zaini"}
+        onClose={() => show("chat")}
         aria-labelledby="zaini-title"
         lang={de ? "de" : "en"}
         onClick={(e) => {
@@ -141,6 +160,22 @@ function Chat({ path }: { path: string }) {
           <header>
             <Mark />
             <h2 id="zaini-title">Zaini</h2>
+            <button
+              className="za-resize"
+              type="button"
+              aria-label={
+                wide
+                  ? de
+                    ? "Verkleinern"
+                    : "Collapse"
+                  : de
+                    ? "Vergrößern"
+                    : "Expand"
+              }
+              onClick={() => expand(!wide)}
+            >
+              {wide ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
             <button
               type="button"
               aria-label={de ? "English" : "Deutsch"}
@@ -163,106 +198,275 @@ function Chat({ path }: { path: string }) {
               <X size={21} />
             </button>
           </header>
-          <div className="zaini-log" role="log" aria-live="polite" ref={log}>
-            <h3>{de ? "Hallo, ich bin Zaini." : "Hi, I’m Zaini."}</h3>
-            <p>
-              {de
-                ? "Ich helfe dir, Zains Projekte, Erfahrung und Leistungen zu entdecken."
-                : "I can help you explore Zain’s work, experience and services."}
-            </p>
-            {!turns.length && (
-              <div className="zaini-prompts">
-                {prompts.map((q) => (
-                  <button type="button" key={q} onClick={() => send(q)}>
-                    {q}
-                    <ArrowUpRight size={15} />
-                  </button>
+          {mode === "job" ? (
+            <form
+              className="zaini-sheet"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const job = String(
+                  new FormData(e.currentTarget).get("job"),
+                ).trim();
+                if (job.length >= 30)
+                  void send(
+                    de
+                      ? "Stellenprofil vergleichen"
+                      : "Compare this job with Zain’s work",
+                    job,
+                  );
+              }}
+            >
+              <button
+                type="button"
+                className="za-back"
+                onClick={() => show("chat")}
+              >
+                ← Chat
+              </button>
+              <h3>{de ? "Stellenabgleich" : "Job match"}</h3>
+              <p>
+                {de
+                  ? "Vergleiche Anforderungen mit Zains Projekten und Erfahrung."
+                  : "See which requirements Zain’s work supports and what to ask in an interview."}
+              </p>
+              <label>
+                {de
+                  ? "Stellenanzeige (30–8.000 Zeichen)"
+                  : "Job description (30–8,000 characters)"}
+                <textarea
+                  name="job"
+                  required
+                  minLength={30}
+                  maxLength={8000}
+                  rows={8}
+                  placeholder={
+                    de
+                      ? "Anforderungen einfügen…"
+                      : "Paste the public requirements here…"
+                  }
+                  onChange={(e) =>
+                    e.target.setCustomValidity(
+                      e.target.value.trim().length < 30
+                        ? de
+                          ? "Mindestens 30 Zeichen"
+                          : "Enter at least 30 characters"
+                        : "",
+                    )
+                  }
+                />
+              </label>
+              <p>
+                {de
+                  ? "Entferne persönliche und vertrauliche Angaben. Der Text geht zur Analyse an Google Gemini und wird nicht als Anfrage gespeichert."
+                  : "Remove personal and confidential details. The text goes to Google Gemini for analysis and is excluded from enquiries."}
+              </p>
+              <button className="za-action" disabled={busy}>
+                {de ? "Vergleichen" : "Compare requirements"}
+              </button>
+            </form>
+          ) : mode !== "chat" ? (
+            <ZainiBrief
+              key={mode}
+              de={de}
+              role={mode === "hire"}
+              back={() => show("chat")}
+            />
+          ) : (
+            <>
+              <div
+                className="zaini-log"
+                role="log"
+                aria-live="polite"
+                ref={log}
+              >
+                {!turns.length && (
+                  <>
+                    <h3>{de ? "Hallo, ich bin Zaini." : "Hi, I’m Zaini."}</h3>
+                    <p>
+                      {de
+                        ? "Ich helfe dir, Zains Projekte, Erfahrung und Leistungen zu entdecken."
+                        : "I can help you explore Zain’s work, experience and services."}
+                    </p>
+                  </>
+                )}{" "}
+                {!turns.length && (
+                  <div className="zaini-prompts">
+                    <button type="button" onClick={() => show("job")}>
+                      {de
+                        ? "Stellenprofil vergleichen"
+                        : "Match a job description"}
+                      <ArrowUpRight size={15} />
+                    </button>
+                    {prompts.slice(0, 2).map((q) => (
+                      <button type="button" key={q} onClick={() => send(q)}>
+                        {q}
+                        <ArrowUpRight size={15} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {turns.map(({ question, reply }, i) => (
+                  <div key={i} className="za-turn">
+                    <p className="zaini-q">{question}</p>
+                    {reply ? (
+                      <>
+                        <small>
+                          {reply.mode === "ai"
+                            ? "Zaini · Gemini"
+                            : reply.mode === "search"
+                              ? de
+                                ? "Portfoliosuche"
+                                : "Portfolio search"
+                              : "Zaini"}
+                        </small>
+                        <p>{reply.message}</p>
+                        <button
+                          className="za-copy"
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(
+                                reply.message,
+                              );
+                              copy(reply.message);
+                            } catch {
+                              copy("failed");
+                            }
+                          }}
+                        >
+                          {copied === reply.message ? (
+                            <Check size={14} />
+                          ) : (
+                            <Copy size={14} />
+                          )}
+                          {copied === reply.message
+                            ? de
+                              ? "Kopiert"
+                              : "Copied"
+                            : copied === "failed"
+                              ? de
+                                ? "Text markieren"
+                                : "Select text manually"
+                              : de
+                                ? "Kopieren"
+                                : "Copy"}
+                        </button>
+                        {reply.links.map((l) =>
+                          l.tools ? (
+                            <article className="za-card" key={l.href}>
+                              <a
+                                href={l.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {l.image && (
+                                  <img
+                                    src={l.image}
+                                    alt=""
+                                    onError={(e) =>
+                                      (e.currentTarget.hidden = true)
+                                    }
+                                  />
+                                )}
+                                <span>
+                                  {l.label} ↗︎
+                                  <small>{l.tools.join(" · ")}</small>
+                                </span>
+                              </a>
+                              {l.demo && (
+                                <a
+                                  href={l.demo}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {de ? "Dashboard öffnen" : "Open dashboard"} ↗︎
+                                </a>
+                              )}
+                            </article>
+                          ) : (
+                            <a
+                              key={l.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              href={l.href}
+                            >
+                              {l.label} ↗︎
+                            </a>
+                          ),
+                        )}
+                      </>
+                    ) : (
+                      <p>{de ? "Ich suche…" : "Checking the portfolio…"}</p>
+                    )}
+                  </div>
                 ))}
               </div>
-            )}
-            {turns.map(({ question, reply }, i) => (
-              <div key={i}>
-                <p className="zaini-q">{question}</p>
-                {reply ? (
-                  <>
-                    <small>
-                      {reply.mode === "ai"
-                        ? "Zaini · Gemini"
-                        : reply.mode === "search"
-                          ? de
-                            ? "Portfoliosuche"
-                            : "Portfolio search"
-                          : "Zaini"}
-                    </small>
-                    <p>{reply.message}</p>
-                    {reply.links.map((l) => (
-                      <a key={l.href} href={l.href}>
-                        {l.label} ↗︎
-                      </a>
-                    ))}
-                  </>
-                ) : (
-                  <p>{de ? "Ich suche…" : "Checking the portfolio…"}</p>
+              <div className="zaini-links">
+                {profile.calendar && (
+                  <a
+                    href={profile.calendar}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {de ? "Termin" : "Book a call"}
+                  </a>
+                )}
+                <a href={profile.resume} download>
+                  CV ↓
+                </a>
+                <button type="button" onClick={() => show("hire")}>
+                  {de ? "Stelle" : "Discuss a role"}
+                </button>
+                <button type="button" onClick={() => show("brief")}>
+                  {de ? "Projekt" : "Project brief"}
+                </button>
+                {turns.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => show("job")}
+                  >
+                    {de ? "Abgleich" : "Job match"}
+                  </button>
                 )}
               </div>
-            ))}
-          </div>
-          <div className="zaini-links">
-            {profile.calendar && (
-              <a
-                href={profile.calendar}
-                target="_blank"
-                rel="noopener noreferrer"
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void send(text);
+                  input.current?.focus();
+                }}
               >
-                {de ? "Termin" : "Book a call"}
-              </a>
-            )}
-            <a href={profile.resume} download>
-              CV ↓
-            </a>
-            <a href="/contact?intent=employment#enquiry-form">
-              {de ? "Stelle" : "Discuss a role"}
-            </a>
-            <a href="/contact?intent=freelance#enquiry-form">
-              {de ? "Anfrage" : "Request a quote"}
-            </a>
-          </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void send(text);
-              input.current?.focus();
-            }}
-          >
-            <input
-              maxLength={500}
-              ref={input}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              aria-label={de ? "Frage" : "Question"}
-              placeholder={de ? "Frag Zaini…" : "Ask about Zain…"}
-              autoComplete="off"
-            />
-            <button
-              type="submit"
-              disabled={!text.trim() || busy}
-              aria-label={de ? "Senden" : "Send question"}
-            >
-              <ArrowUp size={20} />
-            </button>
-          </form>
-          <p className="zaini-privacy">
-            {profile.zaini.configured
-              ? de
-                ? "Fragen werden an Google Gemini gesendet. Antworten können Fehler enthalten."
-                : "Questions go to Google Gemini. AI answers can be wrong."
-              : de
-                ? "Portfoliosuche aktiv."
-                : "Portfolio search is active."}{" "}
-            {de
-              ? "Keine privaten Daten eingeben."
-              : "Keep personal information out of chat."}
-          </p>
+                <input
+                  maxLength={500}
+                  ref={input}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  aria-label={de ? "Frage" : "Question"}
+                  placeholder={de ? "Frag Zaini…" : "Ask about Zain…"}
+                  autoComplete="off"
+                />
+                <button
+                  type="submit"
+                  disabled={!text.trim() || busy}
+                  aria-label={de ? "Senden" : "Send question"}
+                >
+                  <ArrowUp size={20} />
+                </button>
+              </form>
+              <p className="zaini-privacy">
+                {profile.zaini.configured
+                  ? de
+                    ? "Letzte Nachrichten gehen an Google Gemini. Antworten können Fehler enthalten."
+                    : "Recent chat goes to Google Gemini. AI answers can be wrong."
+                  : de
+                    ? "Portfoliosuche aktiv."
+                    : "Portfolio search is active."}{" "}
+                {de
+                  ? "Keine privaten Daten eingeben."
+                  : "Keep personal information out of chat."}
+              </p>
+            </>
+          )}
         </div>
       </dialog>
     </>

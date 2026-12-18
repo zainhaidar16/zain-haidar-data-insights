@@ -61,7 +61,7 @@ html:has(.zaini[open]) {
   line-height: 1.5;
 }
 .zaini header,
-.zaini form,
+.zaini form:not(.zaini-sheet),
 .zaini-prompts button,
 .zaini-links {
   display: flex;
@@ -164,28 +164,28 @@ html:has(.zaini[open]) {
 .zaini-links a:hover {
   text-decoration: underline;
 }
-.zaini form {
+.zaini form:not(.zaini-sheet) {
   border: 1px solid var(--color-border-hairline);
   padding: 4px 4px 4px 15px;
   border-radius: 28px;
   margin: 0 14px;
   background: var(--color-surface-secondary);
 }
-.zaini form:focus-within {
+.zaini form:not(.zaini-sheet):focus-within {
   border-color: var(--color-accent);
 }
-.zaini form input {
+.zaini form:not(.zaini-sheet) input {
   min-width: 0;
   flex: 1;
   background: transparent;
   font-size: 16px;
   outline: none;
 }
-.zaini form button {
+.zaini form:not(.zaini-sheet) button {
   background: #ae3017;
   color: white;
 }
-.zaini form button:disabled {
+.zaini form:not(.zaini-sheet) button:disabled {
   opacity: 0.5;
 }
 .zaini-privacy {
@@ -251,5 +251,146 @@ html:has(.zaini[open]) {
     animation: none;
     transition: none;
     transform: none !important;
+  }
+}
+.zaini.za-wide {
+  width: min(720px, 100vw - 32px);
+}
+.za-wide .zaini-panel {
+  height: min(880px, 100dvh - 60px);
+}
+.zaini-log {
+  position: relative;
+}
+.za-turn {
+  padding-bottom: 10px;
+}
+.zaini .za-copy,
+.zaini .za-back,
+.zaini-links button {
+  border-radius: 8px;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px;
+  font-size: 13px;
+}
+.za-card {
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.za-card:hover {
+  border-color: var(--color-accent);
+}
+.za-card a:first-child {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 12px;
+  padding: 10px;
+  margin: 0;
+}
+.za-card img {
+  width: 30%;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.za-card small {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.za-card a + a {
+  font-size: 13px;
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border-hairline);
+}
+.zaini .zaini-sheet {
+  padding: 18px 22px 24px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+}
+.zaini-sheet > * {
+  flex-shrink: 0;
+}
+.zaini-sheet label {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.zaini-sheet
+  :is(input:not([type="checkbox"], [type="hidden"]), textarea, select) {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid var(--color-border-hairline);
+  background: var(--color-surface-secondary);
+  border-radius: 10px;
+  padding: 9px;
+}
+.za-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.zaini-sheet .za-consent {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  font-weight: 400;
+}
+.za-consent input {
+  margin-top: 3px;
+  accent-color: #ae3017;
+}
+.zaini .za-action {
+  border-radius: 14px;
+  background: #ae3017;
+  color: #fff;
+}
+.zaini .za-back {
+  align-self: start;
+}
+.zaini-sheet p {
+  font-size: 14px;
+}
+@media (max-width: 550px) {
+  .zaini,
+  .zaini.za-wide {
+    inset: 0;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  .zaini .zaini-panel {
+    height: 100dvh;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .zaini .za-resize {
+    display: none;
+  }
+  .zaini-links a {
+    width: auto;
+  }
+  .zaini-links {
+    gap: 4px;
+  }
+  .za-pair {
+    grid-template-columns: 1fr;
   }
 }

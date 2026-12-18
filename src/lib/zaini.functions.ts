@@ -18,7 +18,16 @@ export const askZaini = createServerFn({ method: "POST" })
           .string()
           .max(180)
           .regex(/^\/(?:[a-z0-9-]+\/?)*$/i),
-        previous: z.array(z.string().max(500)).max(2),
+        job: z.string().trim().min(30).max(8000).optional(),
+        previous: z
+          .array(
+            z.object({
+              question: z.string().max(500),
+              reply: z.string().max(1200),
+              sources: z.array(z.string().max(200)).max(2),
+            }),
+          )
+          .max(4),
       })
       .parse(input),
   )
