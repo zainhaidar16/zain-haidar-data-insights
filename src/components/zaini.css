@@ -1,0 +1,255 @@
+.zaini-launch,
+.zaini {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) auto;
+  font-family: Archivo, Arial, sans-serif;
+  box-shadow:
+    0 12px 48px #16090028,
+    0 2px 6px #16090014;
+}
+.zaini-launch {
+  z-index: 45;
+  background: #ae3017;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 650;
+  padding: 13px 20px;
+  border-radius: 32px;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.zaini-launch:hover {
+  transform: translateY(-4px);
+  background: #93220f;
+}
+.zaini-launch svg {
+  transition: transform 0.35s;
+}
+.zaini-launch:hover svg {
+  transform: rotate(-12deg);
+}
+html:has(.zaini[open]) {
+  overflow: hidden;
+}
+.zaini {
+  margin: 0;
+  padding: 0;
+  width: min(410px, 100vw - 32px);
+  max-width: none;
+  max-height: none;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 24px;
+}
+.zaini[open] {
+  animation: zaini-enter 0.28s ease-out;
+}
+.zaini::backdrop {
+  background: #12100c45;
+}
+.zaini-panel {
+  display: flex;
+  flex-direction: column;
+  height: min(648px, 100dvh - 40px - env(safe-area-inset-bottom));
+  font-size: 15px;
+  line-height: 1.5;
+}
+.zaini header,
+.zaini form,
+.zaini-prompts button,
+.zaini-links {
+  display: flex;
+  align-items: center;
+}
+.zaini header {
+  padding: 10px 12px 10px 20px;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+.zaini header > svg,
+.zaini-log a,
+.zaini-links a {
+  color: var(--color-accent);
+}
+.zaini h2 {
+  flex: 1;
+  font-size: 21px;
+  font-weight: 700;
+  margin-left: 10px;
+  letter-spacing: -0.04em;
+}
+.zaini button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.zaini button:hover {
+  background: var(--color-accent-tint);
+  color: var(--color-on-accent-tint);
+}
+.zaini :focus-visible,
+.zaini-launch:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.zaini-log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.zaini h3 {
+  font-size: 28px;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.zaini-log p {
+  white-space: pre-line;
+}
+.zaini-log small {
+  color: var(--color-on-surface-muted);
+}
+.zaini-prompts {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+}
+.zaini-prompts button {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--color-border-hairline);
+  border-radius: 14px;
+  padding: 10px 14px;
+  text-align: left;
+}
+.zaini-log .zaini-q {
+  background: var(--color-accent-tint);
+  color: var(--color-on-accent-tint);
+  width: fit-content;
+  max-width: 90%;
+  margin: 18px 0 14px auto;
+  padding: 10px 14px;
+  border-radius: 16px 16px 3px 16px;
+}
+.zaini-log a {
+  display: block;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zaini-links {
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  font-weight: 600;
+  font-size: 13px;
+  border-top: 1px solid var(--color-border-hairline);
+}
+.zaini-links a {
+  padding: 12px 4px;
+}
+.zaini-links a:hover {
+  text-decoration: underline;
+}
+.zaini form {
+  border: 1px solid var(--color-border-hairline);
+  padding: 4px 4px 4px 15px;
+  border-radius: 28px;
+  margin: 0 14px;
+  background: var(--color-surface-secondary);
+}
+.zaini form:focus-within {
+  border-color: var(--color-accent);
+}
+.zaini form input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+.zaini form button {
+  background: #ae3017;
+  color: white;
+}
+.zaini form button:disabled {
+  opacity: 0.5;
+}
+.zaini-privacy {
+  padding: 10px 20px 16px;
+  font-size: 12px;
+  color: var(--color-on-surface-muted);
+}
+.admin-shell .zaini-settings {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  margin: 18px 0;
+}
+.zaini-settings textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 6px;
+}
+.zaini-settings button {
+  justify-self: start;
+}
+@keyframes zaini-enter {
+  from {
+    transform: translateY(12px) scale(0.98);
+    opacity: 0;
+  }
+}
+@media (max-width: 550px) {
+  .zaini-launch span {
+    display: none;
+  }
+  .zaini-launch {
+    padding: 13px;
+  }
+  .zaini-links a {
+    width: 50%;
+    text-align: center;
+    padding: 6px;
+  }
+  .zaini-links {
+    padding: 4px;
+  }
+}
+@media (max-height: 500px) {
+  .zaini-links {
+    display: none;
+  }
+  .zaini header,
+  .zaini-privacy {
+    padding-block: 3px;
+  }
+  .zaini-log {
+    padding: 10px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zaini[open],
+  .zaini-launch,
+  .zaini-launch svg {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}

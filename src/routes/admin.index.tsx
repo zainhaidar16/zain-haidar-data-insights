@@ -1,3 +1,4 @@
+import { ZainiSettings } from "@/components/ZainiSettings";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -299,6 +300,7 @@ function AdminDashboardIndex() {
           </div>
         )}
       </section>
+      <ZainiSettings />
     </div>
   );
 }

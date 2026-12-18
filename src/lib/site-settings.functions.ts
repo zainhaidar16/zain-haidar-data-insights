@@ -3,7 +3,10 @@ import { z } from "zod";
 import { getPublicSupabaseClient } from "./public-supabase.server";
 const url = z
   .string()
-  .refine((v) => /^https:\/\//.test(v) || /^\/(?!\/)/.test(v), "Use an HTTPS or local URL");
+  .refine(
+    (v) => /^https:\/\//.test(v) || /^\/(?!\/)/.test(v),
+    "Use an HTTPS or local URL",
+  );
 const schema = z.object({
   name: z.string(),
   role: z.string(),
@@ -20,12 +23,26 @@ const schema = z.object({
   intro: z.string(),
   about: z.string(),
 });
-export const getSiteSettings = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await getPublicSupabaseClient()
-    .from("site_settings")
-    .select("value")
-    .eq("key", "portfolio")
-    .single();
-  if (error) throw new Error("Portfolio settings are temporarily unavailable");
-  return schema.parse(data.value);
-});
+export const getSiteSettings = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { data, error } = await getPublicSupabaseClient()
+      .from("site_settings")
+      .select("key,value")
+      .in("key", ["portfolio", "zaini"]);
+    if (error)
+      throw new Error("Portfolio settings are temporarily unavailable");
+    const profile = schema.parse(
+      data?.find((r) => r.key === "portfolio")?.value,
+    );
+    const settings = z
+      .object({ enabled: z.boolean(), notes: z.string().max(1200) })
+      .safeParse(data?.find((r) => r.key === "zaini")?.value);
+    return {
+      ...profile,
+      zaini: {
+        ...(settings.success ? settings.data : { enabled: false, notes: "" }),
+        configured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      },
+    };
+  },
+);

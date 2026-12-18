@@ -1,3 +1,4 @@
+import { Zaini } from "@/components/Zaini";
 import { useEffect } from "react";
 import { SiteContentContext } from "@/lib/site-content";
 import { getSiteSettings } from "@/lib/site-settings.functions";
@@ -13,6 +14,7 @@ import {
 import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
+import zainiCss from "../components/zaini.css?url";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -62,7 +64,13 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
+function ErrorComponent({
+  error,
+  reset,
+}: {
+  error: unknown;
+  reset: () => void;
+}) {
   console.error(error);
   const router = useRouter();
 
@@ -88,7 +96,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           This page did not load
         </h1>
         <p className="mt-2 font-body text-body-md text-on-surface-muted">
-          A temporary error occurred while loading this page. Try again or return to the portfolio.
+          A temporary error occurred while loading this page. Try again or
+          return to the portfolio.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -119,61 +128,66 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: () => getSiteSettings(),
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      {
-        title: "Zain Haidar — Data & Business Intelligence Analyst",
-      },
-      {
-        name: "description",
-        content:
-          "Zain Haidar is a Data and Business Intelligence Analyst based in Vienna, working with Power BI, SQL, and Python.",
-      },
-      { name: "author", content: "Zain Haidar" },
-      { property: "og:site_name", content: "Zain Haidar" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    loader: () => getSiteSettings(),
+    head: () => ({
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        {
+          title: "Zain Haidar — Data & Business Intelligence Analyst",
+        },
+        {
+          name: "description",
+          content:
+            "Zain Haidar is a Data and Business Intelligence Analyst based in Vienna, working with Power BI, SQL, and Python.",
+        },
+        { name: "author", content: "Zain Haidar" },
+        { property: "og:site_name", content: "Zain Haidar" },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
 
-      {
-        name: "facebook-domain-verification",
-        content: "5birgdgrl0melauac9n2x01iyjazu0",
-      },
-    ],
-    links: [
-      { rel: "icon", type: "image/svg+xml", href: "/brand/signal-mark.svg" },
-      { rel: "apple-touch-icon", href: "/brand/signal-touch-icon.png" },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/editorial/anton-latin-400-normal.woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/editorial/archivo-latin-wght-normal.woff2",
-        crossOrigin: "anonymous",
-      },
-      { rel: "stylesheet", href: appCss },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
-});
+        {
+          name: "facebook-domain-verification",
+          content: "5birgdgrl0melauac9n2x01iyjazu0",
+        },
+      ],
+      links: [
+        { rel: "icon", type: "image/svg+xml", href: "/brand/signal-mark.svg" },
+        { rel: "apple-touch-icon", href: "/brand/signal-touch-icon.png" },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/editorial/anton-latin-400-normal.woff2",
+          crossOrigin: "anonymous",
+        },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/editorial/archivo-latin-wght-normal.woff2",
+          crossOrigin: "anonymous",
+        },
+        { rel: "stylesheet", href: appCss },
+        { rel: "stylesheet", href: zainiCss },
+      ],
+    }),
+    shellComponent: RootShell,
+    component: RootComponent,
+    notFoundComponent: NotFoundComponent,
+    errorComponent: ErrorComponent,
+  },
+);
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function () {
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
           var root = document.documentElement;
           var os = matchMedia("(prefers-color-scheme: dark)");
           function apply(mode) {
@@ -185,7 +199,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
           apply(saved === "dark" || saved === "light" ? saved : "system");
           os.addEventListener("change", function () { apply(root.dataset.mode); });
           window.addEventListener("portfolio-theme-change", function (event) { apply(event.detail); });
-        })()` }} />
+        })()`,
+          }}
+        />
         <HeadContent />
       </head>
       <body className="flex min-h-screen flex-col bg-surface font-body text-on-surface antialiased">
@@ -204,6 +220,7 @@ function RootComponent() {
       <MotionConfig reducedMotion="user">
         <SiteContentContext.Provider value={Route.useLoaderData()}>
           <Outlet />
+          <Zaini />
         </SiteContentContext.Provider>
       </MotionConfig>
       <Toaster position="top-right" richColors />
