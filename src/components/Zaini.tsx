@@ -84,13 +84,11 @@ function Chat({ path }: { path: string }) {
           lang: de ? "de" : "en",
           page: path,
           job,
-          previous: turns
-            .slice(-4)
-            .map((t) => ({
-              question: t.question,
-              reply: t.reply?.message.slice(0, 1200) || "",
-              sources: t.reply?.links.map((l) => l.label.slice(0, 200)) || [],
-            })),
+          previous: turns.slice(-4).map((t) => ({
+            question: t.question,
+            reply: t.reply?.message.slice(0, 1200) || "",
+            sources: t.reply?.links.map((l) => l.label.slice(0, 200)) || [],
+          })),
         },
       });
       if (token === request.current)
@@ -368,7 +366,11 @@ function Chat({ path }: { path: string }) {
                                   />
                                 )}
                                 <span>
-                                  {l.label} ↗︎
+                                  {l.label}{" "}
+                                  <ArrowUpRight
+                                    size={14}
+                                    style={{ display: "inline" }}
+                                  />
                                   <small>{l.tools.join(" · ")}</small>
                                 </span>
                               </a>
@@ -378,7 +380,11 @@ function Chat({ path }: { path: string }) {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
-                                  {de ? "Dashboard öffnen" : "Open dashboard"} ↗︎
+                                  {de ? "Dashboard öffnen" : "Open dashboard"}{" "}
+                                  <ArrowUpRight
+                                    size={14}
+                                    style={{ display: "inline" }}
+                                  />
                                 </a>
                               )}
                             </article>
@@ -389,7 +395,11 @@ function Chat({ path }: { path: string }) {
                               rel="noopener noreferrer"
                               href={l.href}
                             >
-                              {l.label} ↗︎
+                              {l.label}{" "}
+                              <ArrowUpRight
+                                size={14}
+                                style={{ display: "inline" }}
+                              />
                             </a>
                           ),
                         )}

@@ -137,7 +137,7 @@ export function ZainiBrief({
         <input type="checkbox" name="consent" required />
         {t(
           "I agree that Zain can store these details and contact me about this enquiry. Chat messages are excluded.",
-          "Zain darf diese Angaben speichern und mich zur Anfrage kontaktieren. Der Chat bleibt privat.",
+          "Zain darf diese Angaben speichern und mich zur Anfrage kontaktieren. Der Chat wird nicht mitgesendet.",
         )}
       </label>
       {state === "error" && (

@@ -394,3 +394,35 @@ html:has(.zaini[open]) {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 550px) {
+  .zaini-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+  .zaini-links button {
+    justify-content: center;
+  }
+  .zaini-links a,
+  .zaini-links button {
+    min-height: 38px;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zaini-links:has(:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-height: 500px) {
+  .zaini-links {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: start;
+  }
+  .zaini-links > * {
+    flex-shrink: 0;
+  }
+}
